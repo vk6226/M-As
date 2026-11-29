@@ -1,10 +1,5 @@
 import { useEffect, type RefObject } from 'react';
 
-/**
- * Global pointer spotlight: sets --mx / --my on whichever `.glass-panel`
- * (or `[data-spotlight]`) element the pointer is over. One listener for the
- * whole app keeps this cheap regardless of how many cards are on screen.
- */
 export function useSpotlight() {
   useEffect(() => {
     if (window.matchMedia('(hover: none)').matches) return;
@@ -28,11 +23,6 @@ export function useSpotlight() {
   }, []);
 }
 
-/**
- * Scroll-reveal for every `.glass-panel` inside the container. Panels that
- * enter the viewport together are staggered; panels added later (filtering,
- * new targets) animate in as well.
- */
 export function useAutoReveal(containerRef: RefObject<HTMLElement | null>, key: unknown) {
   useEffect(() => {
     const root = containerRef.current;
@@ -49,7 +39,6 @@ export function useAutoReveal(containerRef: RefObject<HTMLElement | null>, key: 
             el.style.setProperty('--reveal-delay', `${Math.min(i, 10) * 55}ms`);
             el.classList.add('is-revealed');
             io.unobserve(el);
-            // Clear the delay once revealed so hover transitions stay snappy.
             window.setTimeout(() => el.style.removeProperty('--reveal-delay'), 1200);
           });
       },

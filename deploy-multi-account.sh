@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# AURA M&A Intelligence Platform - 3-Account Multi-Account Deployment Engine
-# Deploys 20 AWS Services across 3 Accounts ($100 credits each / Triple Free Tier)
-# ==============================================================================
 
 set -e
 export AWS_DEFAULT_OUTPUT=json
@@ -25,9 +21,6 @@ echo "  Region:                              [$REGION]"
 echo "  Alert Email for Credit Safety:       [$ALERT_EMAIL]"
 echo "=========================================================================="
 
-# ------------------------------------------------------------------------------
-# Preflight: Verify AWS CLI & Credentials for all 3 accounts
-# ------------------------------------------------------------------------------
 echo ""
 echo "🔍 [Preflight] Verifying credentials across all 3 accounts..."
 
@@ -47,9 +40,6 @@ ACC1_ID=$(aws sts get-caller-identity --profile "$PROFILE1" --query "Account" --
 ACC2_ID=$(aws sts get-caller-identity --profile "$PROFILE2" --query "Account" --output text)
 ACC3_ID=$(aws sts get-caller-identity --profile "$PROFILE3" --query "Account" --output text)
 
-# ------------------------------------------------------------------------------
-# STEP 1: Deploy Account 1 (Edge, Frontend, WAF, Cognito)
-# ------------------------------------------------------------------------------
 echo ""
 echo "🚀 [Step 1/5] Deploying Account 1 (Edge, Frontend, WAF, Cognito User Pool)..."
 STACK1_NAME="aura-mna-frontend-stack"
@@ -70,9 +60,6 @@ CF_URL=$(aws cloudformation describe-stacks --stack-name "$STACK1_NAME" --profil
 
 echo "  ✅ Account 1 Ready! CloudFront: $CF_URL"
 
-# ------------------------------------------------------------------------------
-# STEP 2: Deploy Account 3 (Pipelines, SQS, Step Functions, SNS, CloudWatch, Budgets)
-# ------------------------------------------------------------------------------
 echo ""
 echo "🚀 [Step 2/5] Deploying Account 3 (Orchestration, Step Functions, SQS, Alerts, Budgets)..."
 STACK3_NAME="aura-mna-ops-stack"
@@ -88,9 +75,6 @@ aws cloudformation deploy \
 SNS_TOPIC_ARN=$(aws cloudformation describe-stacks --stack-name "$STACK3_NAME" --profile "$PROFILE3" --region "$REGION" --query "Stacks[0].Outputs[?OutputKey=='DealAlertsTopicArn'].OutputValue" --output text)
 echo "  ✅ Account 3 Ready! Deal Alerts Topic: $SNS_TOPIC_ARN"
 
-# ------------------------------------------------------------------------------
-# STEP 3: Deploy Account 2 (Core Deal Engine, DynamoDB, Lambda, API Gateway, Bedrock)
-# ------------------------------------------------------------------------------
 echo ""
 echo "🚀 [Step 3/5] Deploying Account 2 (Core Engine, DynamoDB, Bedrock, API Gateway)..."
 STACK2_NAME="aura-mna-core-stack"
@@ -106,9 +90,6 @@ aws cloudformation deploy \
 API_ENDPOINT=$(aws cloudformation describe-stacks --stack-name "$STACK2_NAME" --profile "$PROFILE2" --region "$REGION" --query "Stacks[0].Outputs[?OutputKey=='ApiEndpoint'].OutputValue" --output text)
 echo "  ✅ Account 2 Ready! REST API: $API_ENDPOINT"
 
-# ------------------------------------------------------------------------------
-# STEP 4: Build Web Application with Cross-Account Environment Variables
-# ------------------------------------------------------------------------------
 echo ""
 echo "📦 [Step 4/5] Building production frontend bundle configured for Account 2 API & Account 1 Cognito..."
 
@@ -121,9 +102,6 @@ EOF
 
 npm run build
 
-# ------------------------------------------------------------------------------
-# STEP 5: Deploy Frontend to Account 1 S3 & Invalidate CloudFront CDN
-# ------------------------------------------------------------------------------
 echo ""
 echo "🌐 [Step 5/5] Uploading web app to Account 1 S3 ($S3_UI_BUCKET) and purging CloudFront cache..."
 
@@ -137,9 +115,6 @@ INVALIDATION_ID=$(aws cloudfront create-invalidation \
 
 echo "  ✅ Cache Invalidation Created: $INVALIDATION_ID"
 
-# ------------------------------------------------------------------------------
-# Complete!
-# ------------------------------------------------------------------------------
 echo ""
 echo "=========================================================================="
 echo "🎉 DEPLOYMENT COMPLETE! 20 SERVICES DEPLOYED ACROSS 3 ACCOUNTS"

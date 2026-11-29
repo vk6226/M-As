@@ -12,10 +12,10 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
   const { acquirer } = useDealflow();
 
   const [simState, setSimState] = useState<SynergySimulatorState>({
-    crossSellUptakePct: 15, // 15% revenue cross sell
-    pricingPowerIncreasePct: 5, // 5% pricing power uplift
-    cogsSavingsPct: 12, // 12% hosting & infrastructure consolidation
-    sgaConsolidationPct: 18, // 18% corporate overhead elimination
+    crossSellUptakePct: 15,
+    pricingPowerIncreasePct: 5,
+    cogsSavingsPct: 12,
+    sgaConsolidationPct: 18,
     dealFinancing: {
       cashPct: 40,
       debtPct: 40,
@@ -27,7 +27,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
   const result = calculateSynergyModel(acquirer, target, simState);
 
   const handleCashChange = (newCashPct: number) => {
-    // Keep total at 100%
     const remaining = 100 - newCashPct;
     const debtRatio = simState.dealFinancing.debtPct / Math.max(1, (simState.dealFinancing.debtPct + simState.dealFinancing.equityPct));
     const newDebt = Math.round(remaining * debtRatio);
@@ -46,7 +45,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      {/* Intro Context Banner */}
       <div style={{
         background: 'linear-gradient(135deg, rgba(var(--violet-rgb), 0.1) 0%, rgba(var(--accent-rgb), 0.1) 100%)',
         border: '1px solid rgba(var(--violet-rgb), 0.3)',
@@ -91,13 +89,11 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
         </div>
       </div>
 
-      {/* Main Grid: Sliders on Left, Live Pro Forma Model on Right */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
         gap: '24px',
       }}>
-        {/* Left Column: Interactive Levers */}
         <div style={{
           background: 'rgba(var(--surface-rgb), 0.7)',
           padding: '20px',
@@ -112,7 +108,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
             <h4 style={{ fontSize: '0.9rem', fontWeight: 700 }}>Value Creation Levers</h4>
           </div>
 
-          {/* Revenue Cross-Sell */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '6px' }}>
               <span style={{ color: 'var(--text-main)', fontWeight: 500 }}>Customer Base Cross-Sell Uplift</span>
@@ -134,7 +129,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
             </div>
           </div>
 
-          {/* Pricing Power Uplift */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '6px' }}>
               <span style={{ color: 'var(--text-main)', fontWeight: 500 }}>Pricing Realization & Packaging Uplift</span>
@@ -156,7 +150,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
             </div>
           </div>
 
-          {/* COGS Savings */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '6px' }}>
               <span style={{ color: 'var(--text-main)', fontWeight: 500 }}>Cloud & Tech Infrastructure Consolidation</span>
@@ -178,7 +171,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
             </div>
           </div>
 
-          {/* SG&A Consolidation */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '6px' }}>
               <span style={{ color: 'var(--text-main)', fontWeight: 500 }}>SG&A Redundancy Elimination</span>
@@ -200,7 +192,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
             </div>
           </div>
 
-          {/* Financing Structure */}
           <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '16px' }}>
             <h5 style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '12px' }}>
               Deal Consideration Mix (% Cash / Debt / Equity)
@@ -228,7 +219,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
           </div>
         </div>
 
-        {/* Right Column: Calculated Impact */}
         <div style={{
           background: 'rgba(var(--surface-rgb), 0.7)',
           padding: '20px',
@@ -244,7 +234,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
               <h4 style={{ fontSize: '0.9rem', fontWeight: 700 }}>Pro-Forma Underwriting Outputs</h4>
             </div>
 
-            {/* Accretion Highlight Box */}
             <div style={{
               background: result.estimatedNetIncomeAccretionPct >= 0 ? 'rgba(var(--emerald-rgb), 0.12)' : 'rgba(244, 63, 94, 0.12)',
               border: `1px solid ${result.estimatedNetIncomeAccretionPct >= 0 ? 'rgba(var(--emerald-rgb), 0.3)' : 'rgba(244, 63, 94, 0.3)'}`,
@@ -272,7 +261,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
               </div>
             </div>
 
-            {/* Metrics Breakdown Table */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.825rem', padding: '6px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Annual Pre-Tax Synergies:</span>
@@ -315,7 +303,6 @@ export const SynergySimulator: React.FC<SynergySimulatorProps> = ({ target }) =>
             </div>
           </div>
 
-          {/* Underwriting Conclusion Tag */}
           <div style={{
             marginTop: '20px',
             padding: '12px',

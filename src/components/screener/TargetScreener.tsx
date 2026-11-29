@@ -22,9 +22,7 @@ export const TargetScreener: React.FC = () => {
   const [aiPromptInput, setAiPromptInput] = useState('');
   const [isPromptBatchLoading, setIsPromptBatchLoading] = useState(false);
 
-  // Filter logic
   const filteredTargets = targets.filter((target) => {
-    // Search query (name, codeName, sector, subSector, techStack)
     if (filterState.searchQuery.trim()) {
       const q = filterState.searchQuery.toLowerCase();
       const matchName = target.name.toLowerCase().includes(q);
@@ -37,7 +35,6 @@ export const TargetScreener: React.FC = () => {
       }
     }
 
-    // Sector Filter
     if (filterState.sectors.length > 0 && !filterState.sectors.includes(target.sector)) {
       return false;
     }
@@ -45,7 +42,6 @@ export const TargetScreener: React.FC = () => {
       return false;
     }
 
-    // Numerical criteria
     if (target.financials.arr < filterState.minArr) return false;
     if (target.financials.revenueGrowthYoY < filterState.minRevenueGrowth) return false;
     if (target.financials.ruleOf40 < filterState.minRuleOf40) return false;
@@ -55,7 +51,6 @@ export const TargetScreener: React.FC = () => {
     return true;
   });
 
-  // Sort logic
   const sortedTargets = [...filteredTargets].sort((a, b) => {
     switch (sortBy) {
       case 'fitScore':
@@ -67,7 +62,7 @@ export const TargetScreener: React.FC = () => {
       case 'ev':
         return b.valuation.targetEnterpriseValue - a.valuation.targetEnterpriseValue;
       case 'multiple':
-        return a.valuation.evArrMultiple - b.valuation.evArrMultiple; // lower multiple first
+        return a.valuation.evArrMultiple - b.valuation.evArrMultiple;
       case 'synergy':
         return b.strategicFit.potentialSynergiesRunRateM - a.strategicFit.potentialSynergiesRunRateM;
       default:
@@ -87,7 +82,6 @@ export const TargetScreener: React.FC = () => {
       try {
         confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
       } catch (e) {
-        // ignore
       }
     }, 600);
   };
@@ -102,7 +96,6 @@ export const TargetScreener: React.FC = () => {
       try {
         confetti({ particleCount: 140, spread: 100, origin: { y: 0.5 } });
       } catch (e) {
-        // ignore
       }
     }, 800);
   };
@@ -124,7 +117,6 @@ export const TargetScreener: React.FC = () => {
       try {
         confetti({ particleCount: 110, spread: 90, origin: { y: 0.5 } });
       } catch (e) {
-        // ignore
       }
     }, 700);
   };

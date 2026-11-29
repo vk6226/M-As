@@ -1,18 +1,3 @@
-/**
- * Server-side upstream proxies for live market data.
- *
- * Shared by:
- *   - vite.config.ts      (npm run dev / npm run preview)
- *   - server/index.mjs    (production Node server, used by the Dockerfile)
- *   - lambda/data_proxy.mjs (AWS Lambda behind CloudFront)
- *
- * SEC EDGAR: needs a User-Agent with a contact email; sends no CORS headers.
- * NSE India: needs browser-like headers and session cookies obtained by first
- *            loading an NSE page. NSE moved its site from nseindia.com to
- *            nseindia.in in 2026; the host is configurable via NSE_HOST.
- *
- * Only allow-listed hosts and paths are reachable, so this is not an open proxy.
- */
 
 const SEC_ROUTES = [
   { prefix: '/api/sec/data/', origin: 'https://data.sec.gov/', ttl: 600 },
@@ -25,7 +10,6 @@ const NSE_ALLOWED = /^\/(NextApi\/(apiClient\/GetQuoteApi|globalSearch\/[a-z]+)|
 const BROWSER_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36';
 
-/* ---------------- NSE session (cookie jar) ---------------- */
 const nse = { cookies: '', fetchedAt: 0, priming: null };
 
 function nseOrigin() {
@@ -74,7 +58,6 @@ async function fetchNse(apiPath, query) {
     const res = await fetch(url, { headers: nseHeaders({ Cookie: nse.cookies }) });
     const body = await res.text();
     const type = res.headers.get('content-type') ?? '';
-    // NSE answers blocked or cookie-less requests with 401/403 or an HTML page.
     if ((res.status === 401 || res.status === 403 || !type.includes('json')) && attempt === 0) {
       nse.fetchedAt = 0;
       continue;
@@ -100,7 +83,6 @@ async function fetchSec(path, query) {
   return { status: res.status, body: await res.text(), type: res.headers.get('content-type') ?? 'application/json', ttl: route.ttl };
 }
 
-/** Returns a response for /api/sec/* and /api/nse/* paths, or null if the path is not handled. */
 export async function handleDataRequest(pathname, query) {
   try {
     if (pathname.startsWith('/api/sec/')) return await fetchSec(pathname, query);
@@ -111,7 +93,6 @@ export async function handleDataRequest(pathname, query) {
   }
 }
 
-/** Connect/Express-style middleware (used by Vite and the Node server). */
 export function dataMiddleware() {
   return async (req, res, next) => {
     if (!req.url?.startsWith('/api/sec/') && !req.url?.startsWith('/api/nse/')) return next();

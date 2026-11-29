@@ -99,7 +99,6 @@ export const CommandPalette: React.FC<Props> = ({ open, onClose }) => {
   const exec = (c?: Cmd) => {
     if (!c) return;
     onClose();
-    // Let the palette exit before heavy view work starts.
     setTimeout(c.run, 60);
   };
 

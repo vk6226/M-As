@@ -33,10 +33,10 @@ export type PriorityLevel = 'Critical' | 'High' | 'Medium' | 'Watchlist';
 
 export interface FinancialYear {
   year: string;
-  revenue: number; // in $M
-  ebitda: number; // in $M
-  grossProfit: number; // in $M
-  fcf: number; // in $M
+  revenue: number;
+  ebitda: number;
+  grossProfit: number;
+  fcf: number;
 }
 
 export interface RiskItem {
@@ -61,7 +61,7 @@ export interface SynergyItem {
 export interface TargetCompany {
   id: string;
   name: string;
-  codeName: string; // M&A Project Confidential Name (e.g., "Project Cerberus")
+  codeName: string;
   ticker?: string;
   foundedYear: number;
   headcount: number;
@@ -75,7 +75,6 @@ export interface TargetCompany {
   ownership: OwnershipType;
   dealReadiness: DealReadiness;
   
-  // Executive Overview
   tagline: string;
   executiveSummary: string;
   investmentThesis: string;
@@ -83,45 +82,42 @@ export interface TargetCompany {
   techStack: string[];
   patentsCount: number;
 
-  // Financial Metrics (in Millions USD or Percentages)
   financials: {
-    arr: number; // Annual Recurring Revenue $M
-    revenueLTM: number; // Last Twelve Months Revenue $M
-    revenueGrowthYoY: number; // YoY Growth %
-    grossMargin: number; // Gross Margin %
-    ebitdaLTM: number; // EBITDA $M
-    ebitdaMargin: number; // EBITDA Margin %
-    fcfLTM: number; // Free Cash Flow $M
-    ruleOf40: number; // Growth % + EBITDA Margin %
-    netDollarRetention: number; // NDR %
-    cacPaybackMonths: number; // Months
-    ltvCac: number; // Ratio e.g., 4.2x
+    arr: number;
+    revenueLTM: number;
+    revenueGrowthYoY: number;
+    grossMargin: number;
+    ebitdaLTM: number;
+    ebitdaMargin: number;
+    fcfLTM: number;
+    ruleOf40: number;
+    netDollarRetention: number;
+    cacPaybackMonths: number;
+    ltvCac: number;
     customerCount: number;
-    top3CustomerConcentration: number; // % of total revenue
+    top3CustomerConcentration: number;
   };
 
-  // Valuation Benchmarks
   valuation: {
-    evArrMultiple: number; // Enterprise Value / ARR
-    evEbitdaMultiple: number; // EV / EBITDA
-    targetEnterpriseValue: number; // Target EV in $M
-    dcfImpliedEv: number; // DCF implied EV $M
-    precedentTransactionMultiple: number; // EV/ARR multiple benchmark
+    evArrMultiple: number;
+    evEbitdaMultiple: number;
+    targetEnterpriseValue: number;
+    dcfImpliedEv: number;
+    precedentTransactionMultiple: number;
     suggestedOfferRange: {
-      low: number; // $M
-      midpoint: number; // $M
-      high: number; // $M
+      low: number;
+      midpoint: number;
+      high: number;
     };
   };
 
-  // Strategic Fit & Proprietary Scoring (0-100)
   strategicFit: {
     overallScore: number;
     techStackSynergy: number;
     marketExpansion: number;
     culturalCompatibility: number;
     talentIPRetention: number;
-    potentialSynergiesRunRateM: number; // Estimated annual value creation in $M
+    potentialSynergiesRunRateM: number;
   };
 
   historicalFinancials: FinancialYear[];
@@ -154,7 +150,7 @@ export interface AcquirerProfile {
   ebitdaMargin: number;
   cashAndEquivalentsM: number;
   creditFacilityAvailableM: number;
-  maxLeverageMultiple: number; // Debt / EBITDA ceiling
+  maxLeverageMultiple: number;
   strategicMandate: string;
   targetSectors: Sector[];
 }
@@ -176,10 +172,10 @@ export interface ScreenerFilterState {
 }
 
 export interface SynergySimulatorState {
-  crossSellUptakePct: number; // 0% - 30%
-  pricingPowerIncreasePct: number; // 0% - 15%
-  cogsSavingsPct: number; // 0% - 25%
-  sgaConsolidationPct: number; // 0% - 35%
+  crossSellUptakePct: number;
+  pricingPowerIncreasePct: number;
+  cogsSavingsPct: number;
+  sgaConsolidationPct: number;
   dealFinancing: {
     cashPct: number;
     equityPct: number;

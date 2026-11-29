@@ -1,10 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
 
-/* ---------------------------------------------------------------------------
-   Shared layout primitives. Every page is built from these so spacing,
-   typography and motion stay identical across the product.
-   ------------------------------------------------------------------------- */
 
 export const PageContainer: React.FC<{ children: React.ReactNode; wide?: boolean }> = ({ children, wide }) => (
   <div className={`page-container${wide ? ' page-container--wide' : ''}`}>{children}</div>

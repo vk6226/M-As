@@ -183,10 +183,8 @@ export const AwsDeploymentGuide: React.FC = () => {
       </div>
 
       <div key={activeTab} className="tab-panel">
-      {/* TAB 1: THE 12 SERVICES ARCHITECTURE */}
       {activeTab === '12-services' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          {/* Architecture Visual Grid */}
           <div className="glass-panel" style={{ padding: '24px' }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-strong)' }}>
               Full Enterprise Architecture Topology (12 Integrated AWS Services)
@@ -237,7 +235,6 @@ export const AwsDeploymentGuide: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 2: $100 BUDGET CALCULATOR */}
       {activeTab === 'budget-calc' && (
         <div className="glass-panel" style={{ padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
@@ -339,7 +336,6 @@ export const AwsDeploymentGuide: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 3: 3-ACCOUNT MULTI-ACCOUNT STRATEGY */}
       {activeTab === 'multi-account' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div className="glass-panel" style={{ padding: '24px' }}>
@@ -355,7 +351,6 @@ export const AwsDeploymentGuide: React.FC = () => {
               gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
               gap: '16px',
             }}>
-              {/* Account 1 */}
               <div style={{ background: 'var(--bg-inset)', padding: '18px', borderRadius: 'var(--radius-md)', border: '1px solid rgba(var(--accent-rgb), 0.3)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                   <strong style={{ color: 'var(--accent-cyan)', fontSize: '0.95rem' }}>Account 1: Edge, Frontend & Identity</strong>
@@ -375,7 +370,6 @@ export const AwsDeploymentGuide: React.FC = () => {
                 </ul>
               </div>
 
-              {/* Account 2 */}
               <div style={{ background: 'var(--bg-inset)', padding: '18px', borderRadius: 'var(--radius-md)', border: '1px solid rgba(var(--violet-rgb), 0.3)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                   <strong style={{ color: 'var(--violet)', fontSize: '0.95rem' }}>Account 2: Core Deal Engine & GenAI</strong>
@@ -395,7 +389,6 @@ export const AwsDeploymentGuide: React.FC = () => {
                 </ul>
               </div>
 
-              {/* Account 3 */}
               <div style={{ background: 'var(--bg-inset)', padding: '18px', borderRadius: 'var(--radius-md)', border: '1px solid rgba(var(--emerald-rgb), 0.3)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                   <strong style={{ color: 'var(--accent-emerald)', fontSize: '0.95rem' }}>Account 3: Pipelines & Governance</strong>
@@ -437,7 +430,6 @@ export const AwsDeploymentGuide: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 4: DEPLOY SCRIPT */}
       {activeTab === 's3-cloudfront' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div className="glass-panel" style={{ padding: '20px' }}>

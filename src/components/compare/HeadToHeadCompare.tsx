@@ -104,7 +104,6 @@ export const HeadToHeadCompare: React.FC = () => {
         }
       />
 
-      {/* Company headers */}
       <div className="compare-heads" style={{ gridTemplateColumns: `220px repeat(${cols}, minmax(220px, 1fr))` }}>
         <div className="compare-heads__label desktop-only">
           {leader && (
@@ -176,7 +175,6 @@ export const HeadToHeadCompare: React.FC = () => {
         })}
       </div>
 
-      {/* Metrics table */}
       <div className="glass-panel" style={{ padding: 0, overflowX: 'auto', marginTop: 16 }} data-no-reveal>
         <table className="data-table compare-table" style={{ tableLayout: 'fixed', minWidth: 220 + cols * 220 }}>
           <colgroup>

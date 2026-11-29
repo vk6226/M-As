@@ -12,9 +12,6 @@ Parameters:
     AllowedValues: ['prod', 'staging', 'dev']
 
 Resources:
-  # ============================================================================
-  # 1. Amazon S3 - Static Web App Bucket (Locked Private)
-  # ============================================================================
   WebAppBucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -29,9 +26,6 @@ Resources:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: AES256
 
-  # ============================================================================
-  # 2. CloudFront Origin Access Control (OAC)
-  # ============================================================================
   CloudFrontOriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
     Properties:
@@ -41,9 +35,6 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
-  # ============================================================================
-  # 3. AWS WAF - Web Application Firewall (Perimeter DDoS & Bot Protection)
-  # ============================================================================
   FrontendWebACL:
     Type: AWS::WAFv2::WebACL
     Properties:
@@ -81,9 +72,6 @@ Resources:
             CloudWatchMetricsEnabled: true
             MetricName: RateLimitMetric
 
-  # ============================================================================
-  # 4. Amazon CloudFront - Global CDN
-  # ============================================================================
   CloudFrontDistribution:
     Type: AWS::CloudFront::Distribution
     Properties:
@@ -136,9 +124,6 @@ Resources:
               StringEquals:
                 AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}'
 
-  # ============================================================================
-  # 5. Amazon Cognito - User Pool & Deal Team Authentication
-  # ============================================================================
   CognitoUserPool:
     Type: AWS::Cognito::UserPool
     Properties:

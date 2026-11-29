@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Search, ChevronDown, Menu, X, Plus } from 'lucide-react';
+import { Search, ChevronDown, Menu, X, Plus, Building2 } from 'lucide-react';
 import { useDealflow } from '../../context/DealflowContext';
 import { NAV_ITEMS } from './navConfig';
 
@@ -21,7 +21,7 @@ const Mark: React.FC = () => (
 );
 
 export const TopNav: React.FC<{ onOpenPalette: () => void }> = ({ onOpenPalette }) => {
-  const { currentView, setCurrentView, setIsAddTargetOpen, pipeline, compareTargets } = useDealflow();
+  const { currentView, setCurrentView, setIsAddTargetOpen, acquirer, setIsAcquirerModalOpen, pipeline, compareTargets } = useDealflow();
   const [scrolled, setScrolled] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -98,6 +98,16 @@ export const TopNav: React.FC<{ onOpenPalette: () => void }> = ({ onOpenPalette 
         </nav>
 
         <div className="topnav__actions">
+          <button
+            className="ghost-pill desktop-only"
+            onClick={() => setIsAcquirerModalOpen(true)}
+            id="btn-header-switch-acquirer"
+            title={`Active Buy-Side Acquirer: ${acquirer.name} (${acquirer.shortCode}). Click to switch or customize mandate.`}
+            style={{ gap: 6, borderColor: 'rgba(99, 102, 241, 0.35)', background: 'rgba(99, 102, 241, 0.08)', color: '#c7d2fe' }}
+          >
+            <Building2 size={13} style={{ color: 'var(--accent)' }} />
+            <span style={{ fontWeight: 600 }}>{acquirer.shortCode}</span>
+          </button>
           <button className="round-btn" onClick={onOpenPalette} aria-label="Search (Ctrl K)" title="Search · Ctrl K">
             <Search size={15} />
           </button>

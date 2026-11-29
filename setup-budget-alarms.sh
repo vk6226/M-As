@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# AURA M&A - 3-Account Credit Protection & Budget Enforcer
-# Sets up $80 alarms on all 3 accounts to safeguard the $100 credits
-# ==============================================================================
 
 set -e
 

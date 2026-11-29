@@ -1,16 +1,6 @@
-/* ==========================================================================
-   SEC EDGAR client
-   --------------------------------------------------------------------------
-   All requests go through a same-origin proxy (/api/sec/*) because the SEC
-   APIs do not send CORS headers and require a descriptive User-Agent, which
-   browsers are not allowed to set. The proxy is configured in:
-     - vite.config.ts           (local dev + `vite preview`)
-     - nginx.conf               (Docker / self-hosted)
-     - lambda/sec_proxy.mjs     (AWS Lambda behind CloudFront)
-   SEC fair-access policy: at most 10 requests per second. We stay below that.
-   ========================================================================== */
 
 const BASE = (import.meta.env?.VITE_SEC_PROXY_BASE as string | undefined) ?? '/api/sec';
+const CLOUD_PROXY_BASE = 'https://wif4j5rdr7vdbwgn6vxwiu3z2y0nsxqb.lambda-url.us-east-1.on.aws/api/sec';
 
 export class SecError extends Error {
   status?: number;
@@ -20,7 +10,6 @@ export class SecError extends Error {
   }
 }
 
-/* ---------- Rate-limited, cached fetch ---------- */
 const MAX_PER_SECOND = 8;
 const stamps: number[] = [];
 const memCache = new Map<string, { at: number; data: unknown }>();
@@ -46,10 +35,25 @@ async function getJson<T>(path: string, ttlMs = 10 * 60 * 1000): Promise<T> {
 
   const p = (async () => {
     await throttle();
-    let res: Response;
+    let res: Response | null = null;
     try {
       res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' } });
     } catch {
+      res = null;
+    }
+
+    const isBad = !res || !res.ok || !(res.headers.get('content-type') ?? '').includes('json');
+    if (isBad && CLOUD_PROXY_BASE) {
+      try {
+        const cloudRes = await fetch(`${CLOUD_PROXY_BASE}${path}`, { headers: { Accept: 'application/json' } });
+        if (cloudRes.ok && (cloudRes.headers.get('content-type') ?? '').includes('json')) {
+          res = cloudRes;
+        }
+      } catch {
+      }
+    }
+
+    if (!res) {
       throw new SecError('Could not reach the SEC data service. Check your connection or the /api/sec proxy.');
     }
     if (res.status === 404) throw new SecError('Not found in SEC EDGAR.', 404);
@@ -72,9 +76,8 @@ async function getJson<T>(path: string, ttlMs = 10 * 60 * 1000): Promise<T> {
 export const padCik = (cik: string | number) => String(cik).replace(/\D/g, '').padStart(10, '0');
 const stripCik = (cik: string | number) => String(Number(String(cik).replace(/\D/g, '')));
 
-/* ---------- Company directory (ticker / name search) ---------- */
 export interface CompanyRef {
-  cik: string; // 10-digit
+  cik: string;
   ticker: string;
   name: string;
 }
@@ -82,8 +85,47 @@ export interface CompanyRef {
 let directory: CompanyRef[] | null = null;
 let directoryPromise: Promise<CompanyRef[]> | null = null;
 
+const FALLBACK_DIRECTORY: CompanyRef[] = [
+  { cik: '0001837835', ticker: 'S', name: 'SentinelOne, Inc.' },
+  { cik: '0001321655', ticker: 'PLTR', name: 'Palantir Technologies Inc.' },
+  { cik: '0001640147', ticker: 'SNOW', name: 'Snowflake Inc.' },
+  { cik: '0001535527', ticker: 'CRWD', name: 'CrowdStrike Holdings, Inc.' },
+  { cik: '0001561550', ticker: 'DDOG', name: 'Datadog, Inc.' },
+  { cik: '0001477333', ticker: 'NET', name: 'Cloudflare, Inc.' },
+  { cik: '0001869888', ticker: 'GTLB', name: 'GitLab Inc.' },
+  { cik: '0001703644', ticker: 'ESTC', name: 'Elastic N.V.' },
+  { cik: '0001660134', ticker: 'OKTA', name: 'Okta, Inc.' },
+  { cik: '0001713683', ticker: 'ZS', name: 'Zscaler, Inc.' },
+  { cik: '0000320193', ticker: 'AAPL', name: 'Apple Inc.' },
+  { cik: '0000789019', ticker: 'MSFT', name: 'Microsoft Corporation' },
+  { cik: '0001652044', ticker: 'GOOGL', name: 'Alphabet Inc.' },
+  { cik: '0001045810', ticker: 'NVDA', name: 'NVIDIA Corporation' },
+  { cik: '0001018724', ticker: 'AMZN', name: 'Amazon.com, Inc.' },
+  { cik: '0001318605', ticker: 'TSLA', name: 'Tesla, Inc.' },
+  { cik: '0001108524', ticker: 'CRM', name: 'Salesforce, Inc.' },
+  { cik: '0000796343', ticker: 'ADBE', name: 'Adobe Inc.' },
+  { cik: '0001373715', ticker: 'NOW', name: 'ServiceNow, Inc.' },
+  { cik: '0001327567', ticker: 'PANW', name: 'Palo Alto Networks, Inc.' },
+  { cik: '0000858877', ticker: 'CSCO', name: 'Cisco Systems, Inc.' },
+  { cik: '0000051143', ticker: 'IBM', name: 'International Business Machines Corp' },
+  { cik: '0001341439', ticker: 'ORCL', name: 'Oracle Corporation' },
+  { cik: '0001543151', ticker: 'UBER', name: 'Uber Technologies, Inc.' },
+  { cik: '0001559720', ticker: 'ABNB', name: 'Airbnb, Inc.' },
+  { cik: '0001639920', ticker: 'SPOT', name: 'Spotify Technology S.A.' },
+  { cik: '0001577552', ticker: 'TEAM', name: 'Atlassian Corporation' },
+  { cik: '0001594462', ticker: 'SHOP', name: 'Shopify Inc.' },
+  { cik: '0001326801', ticker: 'META', name: 'Meta Platforms, Inc.' },
+  { cik: '0001065280', ticker: 'NFLX', name: 'Netflix, Inc.' },
+  { cik: '0001467858', ticker: 'WDAY', name: 'Workday, Inc.' },
+  { cik: '0001585521', ticker: 'ZM', name: 'Zoom Video Communications, Inc.' },
+  { cik: '0001618835', ticker: 'MDB', name: 'MongoDB, Inc.' },
+  { cik: '0001447669', ticker: 'TWLO', name: 'Twilio Inc.' },
+  { cik: '0001404655', ticker: 'HUBS', name: 'HubSpot, Inc.' },
+  { cik: '0001067491', ticker: 'INFY', name: 'Infosys Limited' },
+];
+
 export async function loadDirectory(): Promise<CompanyRef[]> {
-  if (directory) return directory;
+  if (directory && directory.length > 0) return directory;
   if (!directoryPromise) {
     directoryPromise = getJson<Record<string, { cik_str: number; ticker: string; title: string }>>('/www/files/company_tickers.json', 24 * 3600 * 1000)
       .then((raw) => {
@@ -91,8 +133,9 @@ export async function loadDirectory(): Promise<CompanyRef[]> {
         return directory;
       })
       .catch((e) => {
-        directoryPromise = null;
-        throw e;
+        console.warn('Could not fetch full SEC company tickers index, using benchmark directory:', e);
+        directory = FALLBACK_DIRECTORY;
+        return directory;
       });
   }
   return directoryPromise;
@@ -118,7 +161,6 @@ export function searchDirectory(list: CompanyRef[], query: string, limit = 8): C
     else if (n.includes(q)) s = 30;
     if (s) scored.push({ c, s });
   }
-  // One row per CIK (companies can have several share classes)
   const seen = new Set<string>();
   return scored
     .sort((a, b) => b.s - a.s)
@@ -127,7 +169,6 @@ export function searchDirectory(list: CompanyRef[], query: string, limit = 8): C
     .map((x) => x.c);
 }
 
-/* ---------- Submissions (profile + filing history) ---------- */
 export interface Filing {
   accession: string;
   form: string;
@@ -225,7 +266,6 @@ export async function getCompanyProfile(cik: string): Promise<CompanyProfile> {
   };
 }
 
-/* ---------- Filing categories relevant to M&A ---------- */
 export type FilingCategory = 'Financial reports' | 'Deal & merger' | 'Ownership & control' | 'Material events' | 'Governance' | 'Capital raising' | 'Other';
 
 const FORM_CATEGORY: [RegExp, FilingCategory][] = [
@@ -239,7 +279,6 @@ const FORM_CATEGORY: [RegExp, FilingCategory][] = [
 
 export const categorizeForm = (form: string): FilingCategory => FORM_CATEGORY.find(([re]) => re.test(form))?.[1] ?? 'Other';
 
-/** 8-K items that matter for M&A diligence. */
 export const ITEM_LABELS: Record<string, string> = {
   '1.01': 'Entry into a material agreement',
   '1.02': 'Termination of a material agreement',
@@ -264,7 +303,6 @@ export const ITEM_LABELS: Record<string, string> = {
 
 export const MA_RELEVANT_ITEMS = new Set(['1.01', '1.02', '1.03', '2.01', '2.03', '2.04', '2.05', '2.06', '3.01', '4.01', '4.02', '5.01']);
 
-/* ---------- XBRL financial statements ---------- */
 interface FactPoint {
   start?: string;
   end: string;
@@ -327,7 +365,6 @@ type MetricKey =
   | 'sharesOutstanding'
   | 'dilutedShares';
 
-/** Concept fallbacks, in priority order. `ns:Concept`. */
 const CONCEPTS: Record<MetricKey, { kind: 'duration' | 'instant'; unit: string; names: string[] }> = {
   revenue: { kind: 'duration', unit: 'USD', names: ['us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax', 'us-gaap:Revenues', 'us-gaap:SalesRevenueNet', 'us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax', 'us-gaap:RevenuesNetOfInterestExpense', 'ifrs-full:Revenue'] },
   costOfRevenue: { kind: 'duration', unit: 'USD', names: ['us-gaap:CostOfRevenue', 'us-gaap:CostOfGoodsAndServicesSold', 'us-gaap:CostOfGoodsSold', 'ifrs-full:CostOfSales'] },
@@ -371,7 +408,6 @@ const days = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 86_400_
 
 function unitPoints(concept: Concept, unit: string): FactPoint[] {
   if (concept.units[unit]) return concept.units[unit];
-  // Foreign filers report in their own currency (EUR, JPY, INR...). Take the first currency-like unit.
   if (unit === 'USD') {
     const k = Object.keys(concept.units).find((u) => /^[A-Z]{3}$/.test(u));
     if (k) return concept.units[k];
@@ -398,12 +434,9 @@ function currencyOf(facts: CompanyFacts): string {
   return 'USD';
 }
 
-/** Annual series keyed by fiscal period end date, newest first. Later filings (restatements) win. */
 function annualSeries(facts: CompanyFacts, key: MetricKey): Map<string, number> {
   const spec = CONCEPTS[key];
   const out = new Map<string, number>();
-  // Higher-priority tags win for a given period; lower-priority tags only fill gaps
-  // (companies often switch tags, e.g. Revenues -> RevenueFromContractWithCustomer... in 2018).
   for (const full of spec.names) {
     const [ns, name] = full.split(':');
     const concept = facts.facts[ns]?.[name];
@@ -427,7 +460,6 @@ function annualSeries(facts: CompanyFacts, key: MetricKey): Map<string, number> 
   return new Map([...out.entries()].sort((a, b) => b[0].localeCompare(a[0])));
 }
 
-/** Latest instant value from any form (10-Q included), for up-to-date balance sheet items. */
 function latestInstant(facts: CompanyFacts, key: MetricKey): { val: number; end: string } | null {
   const spec = CONCEPTS[key];
   let best: { val: number; end: string; filed: string } | null = null;
@@ -472,9 +504,9 @@ export interface AnnualPeriod {
 export interface FinancialStatements {
   currency: string;
   entityName: string;
-  annual: AnnualPeriod[]; // newest first
+  annual: AnnualPeriod[];
   latestBalance: { asOf: string; cash?: number; totalDebt?: number; sharesOutstanding?: number; equity?: number };
-  coverage: number; // 0..1 share of core metrics found
+  coverage: number;
 }
 
 const safeDiv = (a?: number, b?: number) => (a === undefined || b === undefined || b === 0 ? undefined : a / b);
@@ -483,13 +515,11 @@ export function buildStatements(facts: CompanyFacts, years = 5): FinancialStatem
   const keys = Object.keys(CONCEPTS) as MetricKey[];
   const series = Object.fromEntries(keys.map((k) => [k, annualSeries(facts, k)])) as Record<MetricKey, Map<string, number>>;
 
-  // Period ends come from revenue, falling back to net income or assets.
   const anchor = [series.revenue, series.netIncome, series.totalAssets].find((m) => m.size > 0) ?? new Map();
   const ends = [...anchor.keys()].slice(0, years + 1);
 
   const pick = (m: Map<string, number>, end: string): number | undefined => {
     if (m.has(end)) return m.get(end);
-    // Tolerate a few days' difference in period-end dates between tags.
     for (const [k, v] of m) if (Math.abs(days(k, end)) <= 10) return v;
     return undefined;
   };
@@ -528,7 +558,6 @@ export function buildStatements(facts: CompanyFacts, years = 5): FinancialStatem
       fcfMargin: fcfMargin !== undefined ? fcfMargin * 100 : undefined,
       roe: (safeDiv(v.netIncome, v.equity) ?? NaN) * 100 || undefined,
       currentRatio: safeDiv(v.currentAssets, v.currentLiabilities),
-      // Net debt / EBITDA (negative = net cash). Falls back to gross debt when cash is not reported.
       debtToEbitda: ebitda && ebitda > 0 ? safeDiv(netDebt ?? debt, ebitda) : undefined,
       interestCoverage: v.interestExpense ? safeDiv(v.operatingIncome, Math.abs(v.interestExpense)) : undefined,
       ruleOf40: growth !== undefined && fcfMargin !== undefined ? growth + fcfMargin * 100 : undefined,
@@ -561,7 +590,6 @@ export function buildStatements(facts: CompanyFacts, years = 5): FinancialStatem
   };
 }
 
-/* ---------- Full-text search (merger agreements, M&A activity) ---------- */
 export interface FtsHit {
   accession: string;
   form: string;
@@ -602,7 +630,6 @@ interface FtsResponse {
   };
 }
 
-/** "Acme Corp  (ACME, ACMW)  (CIK 0000123456)" -> name + first ticker */
 export function parseDisplayName(dn: string): { name: string; ticker: string } {
   const name = dn.replace(/\s*\(CIK[^)]*\)\s*$/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
   const m = dn.match(/\(([A-Z0-9.\-, ]+)\)\s*\(CIK/);
@@ -656,7 +683,6 @@ export async function fullTextSearch(query: FtsQuery): Promise<{ total: number; 
   return { total: res.hits.total?.value ?? hits.length, hits };
 }
 
-/** Executed merger / purchase agreements filed by (or about) a company. */
 export function findDealAgreements(cik: string) {
   return fullTextSearch({
     q: '"agreement and plan of merger" OR "stock purchase agreement" OR "asset purchase agreement" OR "share purchase agreement"',

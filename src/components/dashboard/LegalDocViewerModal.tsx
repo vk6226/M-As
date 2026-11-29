@@ -53,7 +53,6 @@ export const LegalDocViewerModal: React.FC<LegalDocViewerModalProps> = ({ docume
     try {
       confetti({ particleCount: 40, spread: 60, origin: { y: 0.85 } });
     } catch (e) {
-      // ignore
     }
   };
 
@@ -108,7 +107,6 @@ export const LegalDocViewerModal: React.FC<LegalDocViewerModalProps> = ({ docume
           overflow: 'hidden',
         }}
       >
-        {/* Header */}
         <div style={{
           padding: '20px 28px',
           borderBottom: '1px solid var(--border-subtle)',
@@ -184,7 +182,6 @@ export const LegalDocViewerModal: React.FC<LegalDocViewerModalProps> = ({ docume
           </button>
         </div>
 
-        {/* Metadata Strip */}
         <div style={{
           padding: '12px 28px',
           background: 'var(--bg-primary)',
@@ -215,7 +212,6 @@ export const LegalDocViewerModal: React.FC<LegalDocViewerModalProps> = ({ docume
           </div>
         </div>
 
-        {/* Tab Selector & Action Toolbar */}
         <div style={{
           padding: '12px 28px',
           display: 'flex',
@@ -269,7 +265,6 @@ export const LegalDocViewerModal: React.FC<LegalDocViewerModalProps> = ({ docume
           </div>
         </div>
 
-        {/* Tab Content Body */}
         <div style={{
           padding: '24px 28px',
           overflowY: 'auto',
@@ -277,7 +272,6 @@ export const LegalDocViewerModal: React.FC<LegalDocViewerModalProps> = ({ docume
         }}>
           {activeTab === 'contract' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-              {/* Executive Preamble */}
               <div style={{
                 background: 'rgba(var(--surface-rgb), 0.7)',
                 padding: '18px 20px',
@@ -293,7 +287,6 @@ export const LegalDocViewerModal: React.FC<LegalDocViewerModalProps> = ({ docume
                 </p>
               </div>
 
-              {/* Key Commercial Terms Highlight Grid */}
               <div>
                 <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-strong)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Award size={15} color="var(--accent-amber)" />
@@ -325,7 +318,6 @@ export const LegalDocViewerModal: React.FC<LegalDocViewerModalProps> = ({ docume
                 </div>
               </div>
 
-              {/* Detailed Articles / Clauses */}
               <div>
                 <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-strong)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Scale size={15} color="var(--accent-cyan)" />
@@ -364,7 +356,6 @@ export const LegalDocViewerModal: React.FC<LegalDocViewerModalProps> = ({ docume
                 </div>
               </div>
 
-              {/* Signatures & Execution Attestation Block */}
               <div>
                 <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-strong)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <UserCheck size={15} color="var(--accent-emerald)" />

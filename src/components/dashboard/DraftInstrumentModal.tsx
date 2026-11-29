@@ -93,7 +93,6 @@ export const DraftInstrumentModal: React.FC<DraftInstrumentModalProps> = ({
     try {
       confetti({ particleCount: 50, spread: 70, origin: { y: 0.7 } });
     } catch (err) {
-      // ignore
     }
     onClose();
   };

@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { TargetCompany, PipelineDeal, DealStage, PriorityLevel, AcquirerProfile, ScreenerFilterState } from '../types/mna';
+import { TargetCompany, PipelineDeal, DealStage, PriorityLevel, AcquirerProfile, ScreenerFilterState, Sector } from '../types/mna';
 import { MOCK_TARGETS } from '../data/mockTargets';
 import { CURRENT_ACQUIRER, INITIAL_PIPELINE } from '../data/acquirerProfile';
+import { REAL_WORLD_KNOWLEDGE_BASE } from '../utils/aiCompanyGenerator';
 
-export type ResearchMarket = 'us' | 'in' | 'in-private';
+export type ResearchMarket = 'us' | 'in';
 
-export type AppView = 'home' | 'dashboard' | 'screener' | 'pipeline' | 'compare' | 'research' | 'activity' | 'documents' | 'aws-guide';
+export type AppView = 'home' | 'dashboard' | 'screener' | 'pipeline' | 'compare' | 'research' | 'activity' | 'documents';
 
 interface ToastMessage {
   id: string;
@@ -18,6 +19,11 @@ interface DealflowContextType {
   targets: TargetCompany[];
   pipeline: PipelineDeal[];
   acquirer: AcquirerProfile;
+  setAcquirer: (acquirer: AcquirerProfile) => void;
+  updateAcquirer: (updates: Partial<AcquirerProfile>) => void;
+  resetAcquirer: () => void;
+  isAcquirerModalOpen: boolean;
+  setIsAcquirerModalOpen: (open: boolean) => void;
   currentView: AppView;
   setCurrentView: (view: AppView) => void;
   researchCik: string | null;
@@ -32,27 +38,23 @@ interface DealflowContextType {
   addToCompare: (target: TargetCompany) => void;
   removeFromCompare: (targetId: string) => void;
   clearCompare: () => void;
-  
-  // Target Ingestion & Management
+
   addTarget: (target: TargetCompany) => void;
   importTargets: (imported: TargetCompany[]) => void;
   resetTargets: () => void;
   isAddTargetOpen: boolean;
   setIsAddTargetOpen: (open: boolean) => void;
 
-  // Pipeline management
   addToPipeline: (targetId: string, stage?: DealStage, priority?: PriorityLevel) => void;
   updateDealStage: (pipelineId: string, newStage: DealStage) => void;
   updateDealPriority: (pipelineId: string, newPriority: PriorityLevel) => void;
   addDealNote: (pipelineId: string, noteText: string) => void;
   removeFromPipeline: (pipelineId: string) => void;
 
-  // Filters
   filterState: ScreenerFilterState;
   setFilterState: React.Dispatch<React.SetStateAction<ScreenerFilterState>>;
   resetFilters: () => void;
 
-  // Toasts
   toasts: ToastMessage[];
   showToast: (type: 'success' | 'info' | 'warning', title: string, message: string) => void;
   dismissToast: (id: string) => void;
@@ -76,16 +78,74 @@ const DEFAULT_FILTERS: ScreenerFilterState = {
 
 const DealflowContext = createContext<DealflowContextType | undefined>(undefined);
 
+function sanitizeTarget(target: TargetCompany): TargetCompany {
+  const cleanKey = target.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+  for (const [key, profile] of Object.entries(REAL_WORLD_KNOWLEDGE_BASE)) {
+    if (cleanKey.includes(key) || key.includes(cleanKey)) {
+      return {
+        ...target,
+        name: profile.name || target.name,
+        sector: (profile.sector || target.sector) as Sector,
+        subSector: profile.subSector || target.subSector,
+        tagline: profile.tagline || target.tagline,
+        executiveSummary: profile.executiveSummary || target.executiveSummary,
+        investmentThesis: profile.investmentThesis || target.investmentThesis,
+        techStack: profile.techStack || target.techStack,
+        keyCustomers: profile.keyCustomers || target.keyCustomers,
+        headquarters: profile.headquarters || target.headquarters,
+        logoColor: profile.logoColor || target.logoColor,
+        logoAccent: profile.logoAccent || target.logoAccent,
+      };
+    }
+  }
+  return target;
+}
+
 export const DealflowProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [targets, setTargets] = useState<TargetCompany[]>(() => {
-    const saved = localStorage.getItem('aura_mna_targets');
-    return saved ? JSON.parse(saved) : MOCK_TARGETS;
+    const saved = localStorage.getItem('aura_mna_targets_v5') || localStorage.getItem('aura_mna_targets_v4');
+    const raw: TargetCompany[] = saved ? JSON.parse(saved) : MOCK_TARGETS;
+    return raw.map(sanitizeTarget);
   });
   const [pipeline, setPipeline] = useState<PipelineDeal[]>(() => {
-    const saved = localStorage.getItem('aura_mna_pipeline');
+    const saved = localStorage.getItem('aura_mna_pipeline_v3');
     return saved ? JSON.parse(saved) : INITIAL_PIPELINE;
   });
-  const [acquirer] = useState<AcquirerProfile>(CURRENT_ACQUIRER);
+  const [acquirer, setAcquirerState] = useState<AcquirerProfile>(() => {
+    const saved = localStorage.getItem('aura_mna_acquirer');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed.name && parsed.name !== 'Apex Strategic Enterprise Group' && parsed.shortCode === 'APEX') {
+          parsed.shortCode = parsed.name.trim().slice(0, 5).toUpperCase() || 'CUSTOM';
+        }
+        return parsed;
+      } catch {
+      }
+    }
+    return CURRENT_ACQUIRER;
+  });
+  const [isAcquirerModalOpen, setIsAcquirerModalOpen] = useState(false);
+
+  const setAcquirer = (newAcquirer: AcquirerProfile) => {
+    setAcquirerState(newAcquirer);
+    localStorage.setItem('aura_mna_acquirer', JSON.stringify(newAcquirer));
+    showToast('success', 'Acquirer Mandate Updated', `Active buyer set to ${newAcquirer.name} (${newAcquirer.shortCode}).`);
+  };
+
+  const updateAcquirer = (updates: Partial<AcquirerProfile>) => {
+    setAcquirerState((prev) => {
+      const updated = { ...prev, ...updates };
+      localStorage.setItem('aura_mna_acquirer', JSON.stringify(updated));
+      return updated;
+    });
+  };
+
+  const resetAcquirer = () => {
+    setAcquirerState(CURRENT_ACQUIRER);
+    localStorage.removeItem('aura_mna_acquirer');
+    showToast('info', 'Acquirer Mandate Reset', 'Restored default Apex Strategic Enterprise Group profile.');
+  };
   const [currentView, setCurrentView] = useState<AppView>('home');
   const [researchCik, setResearchCik] = useState<string | null>(null);
   const [researchMarket, setResearchMarket] = useState<ResearchMarket>('us');
@@ -107,11 +167,11 @@ export const DealflowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [isAddTargetOpen, setIsAddTargetOpen] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem('aura_mna_targets', JSON.stringify(targets));
+    localStorage.setItem('aura_mna_targets_v5', JSON.stringify(targets));
   }, [targets]);
 
   useEffect(() => {
-    localStorage.setItem('aura_mna_pipeline', JSON.stringify(pipeline));
+    localStorage.setItem('aura_mna_pipeline_v3', JSON.stringify(pipeline));
   }, [pipeline]);
 
   const showToast = (type: 'success' | 'info' | 'warning', title: string, message: string) => {
@@ -210,10 +270,10 @@ export const DealflowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       prev.map((deal) =>
         deal.id === pipelineId
           ? {
-              ...deal,
-              notes: [noteText.trim(), ...deal.notes],
-              lastUpdated: new Date().toISOString().slice(0, 10),
-            }
+            ...deal,
+            notes: [noteText.trim(), ...deal.notes],
+            lastUpdated: new Date().toISOString().slice(0, 10),
+          }
           : deal
       )
     );
@@ -241,7 +301,8 @@ export const DealflowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const resetTargets = () => {
     setTargets(MOCK_TARGETS);
-    localStorage.removeItem('aura_mna_targets');
+    localStorage.removeItem('aura_mna_targets_v5');
+    localStorage.removeItem('aura_mna_targets_v4');
     showToast('info', 'Universe Reset', 'Restored default benchmark targets.');
   };
 
@@ -251,6 +312,11 @@ export const DealflowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         targets,
         pipeline,
         acquirer,
+        setAcquirer,
+        updateAcquirer,
+        resetAcquirer,
+        isAcquirerModalOpen,
+        setIsAcquirerModalOpen,
         currentView,
         setCurrentView,
         researchCik,

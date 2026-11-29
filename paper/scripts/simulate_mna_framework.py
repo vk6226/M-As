@@ -17,15 +17,9 @@ import matplotlib.pyplot as plt
 
 np.random.seed(42)
 
-# --- 1. AHP WEIGHT DERIVATION ---
-# Criteria: [Growth, Rule of 40, NDR, LTV/CAC, EV/ARR, Tech Fit, Customer Conc]
-# Benefit: Growth(+), R40(+), NDR(+), LTV/CAC(+), TechFit(+)
-# Cost: EV/ARR(-), Customer Conc(-)
 criteria_names = ['Growth', 'Rule of 40', 'NDR', 'LTV/CAC', 'EV/ARR', 'Tech Fit', 'Customer Conc']
 is_benefit = [True, True, True, True, False, True, False]
 
-# 7x7 Pairwise comparison matrix consistent with Table II weights
-# Favoring Rule of 40, Tech Fit, NDR
 A = np.array([
     [1.0,   1/2,   1/2,   2.0,   2.0,   1/2,   3.0],
     [2.0,   1.0,   1.0,   3.0,   3.0,   1.0,   4.0],
@@ -36,13 +30,11 @@ A = np.array([
     [1/3,   1/4,   1/4,   1/2,   1/2,   1/4,   1.0]
 ])
 
-# Principal eigenvector
 eigvals, eigvecs = np.linalg.eig(A)
 max_eigval = np.real(eigvals[np.argmax(eigvals)])
 weights = np.real(eigvecs[:, np.argmax(eigvals)])
 weights = weights / np.sum(weights)
 
-# Consistency Index & Ratio
 n_crit = len(criteria_names)
 RI_dict = {1: 0.0, 2: 0.0, 3: 0.58, 4: 0.90, 5: 1.12, 6: 1.24, 7: 1.32, 8: 1.41, 9: 1.45}
 CI = (max_eigval - n_crit) / (n_crit - 1)
@@ -53,7 +45,6 @@ print(f"Consistency Index (CI): {CI:.4f}, Consistency Ratio (CR): {CR:.4f}")
 for name, w in zip(criteria_names, weights):
     print(f"  {name:15s}: {w:.3f}")
 
-# Target data (Table I from paper)
 targets = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8']
 data = np.array([
     [38, 52, 118, 4.1,  9.5, 8.2, 18],
@@ -67,11 +58,9 @@ data = np.array([
 ])
 
 def run_topsis(X, w, benefit_mask):
-    # Vector normalization
     norm = np.sqrt(np.sum(X**2, axis=0))
     V = (X / norm) * w
     
-    # Ideal solutions
     v_pos = np.zeros(V.shape[1])
     v_neg = np.zeros(V.shape[1])
     for j in range(V.shape[1]):
@@ -82,14 +71,11 @@ def run_topsis(X, w, benefit_mask):
             v_pos[j] = np.min(V[:, j])
             v_neg[j] = np.max(V[:, j])
             
-    # Euclidean distances
     d_pos = np.sqrt(np.sum((V - v_pos)**2, axis=1))
     d_neg = np.sqrt(np.sum((V - v_neg)**2, axis=1))
     
-    # Closeness coefficient
     C = d_neg / (d_pos + d_neg)
     
-    # Distance attribution share s_ij
     sq_dist_to_ideal = (V - v_pos)**2
     s_ij = sq_dist_to_ideal / np.sum(sq_dist_to_ideal, axis=1, keepdims=True)
     
@@ -103,12 +89,11 @@ for r, idx in enumerate(rankings):
     print(f"Rank {r+1}: {targets[idx]} | C = {C[idx]:.3f} | d+ = {d_pos[idx]:.4f} | d- = {d_neg[idx]:.4f}")
 
 print("\n--- DISTANCE DECOMPOSITION s_ij (TOP 2 TARGETS) ---")
-for t_idx in [4, 2]: # T5 and T3
+for t_idx in [4, 2]:
     print(f"\nTarget {targets[t_idx]} (C = {C[t_idx]:.3f}):")
     for j, cname in enumerate(criteria_names):
         print(f"  {cname:15s}: {s_ij[t_idx, j]*100:5.1f}%")
 
-# --- 2. DIRICHLET WEIGHT PERTURBATION (N=10,000) ---
 N_pert = 10000
 concentration = 60.0
 dirichlet_alphas = concentration * weights
@@ -140,30 +125,25 @@ for idx in rankings:
 print(f"Mean Spearman Rank Correlation: {np.mean(spearman_corrs):.3f}")
 print(f"5th Percentile Spearman: {np.percentile(spearman_corrs, 5):.3f}")
 
-# --- 3. MONTE CARLO SYNERGY VALUATION (N=20,000) ---
 N_mc = 20000
-# Target T5 Parameters
-ARR = 70.0 # $70M
-EV = ARR * 10.5 # $735M
-mu = 0.70 # contribution margin
-kg = 0.25 # COGS cost base share
-ks = 0.40 # SG&A cost base share
-r = 0.11 # discount rate 11%
-g = 0.03 # terminal growth 3%
-theta = 0.60 # execution risk haircut 60%
+ARR = 70.0
+EV = ARR * 10.5
+mu = 0.70
+kg = 0.25
+ks = 0.40
+r = 0.11
+g = 0.03
+theta = 0.60
 
-# Triangular distributions
-ux = np.random.triangular(0.02, 0.06, 0.12, size=N_mc) # Cross-sell uplift
-up = np.random.triangular(0.00, 0.02, 0.04, size=N_mc) # Pricing uplift
-cg = np.random.triangular(0.01, 0.03, 0.06, size=N_mc) # COGS reduction fraction
-cs = np.random.triangular(0.02, 0.05, 0.10, size=N_mc) # SG&A reduction fraction
-integration_mult = np.random.triangular(0.5, 1.0, 2.0, size=N_mc) # x 10% ARR
+ux = np.random.triangular(0.02, 0.06, 0.12, size=N_mc)
+up = np.random.triangular(0.00, 0.02, 0.04, size=N_mc)
+cg = np.random.triangular(0.01, 0.03, 0.06, size=N_mc)
+cs = np.random.triangular(0.02, 0.05, 0.10, size=N_mc)
+integration_mult = np.random.triangular(0.5, 1.0, 2.0, size=N_mc)
 I = integration_mult * (0.10 * ARR)
 
-# Run-rate synergy S
 S = ARR * ((ux + up) * mu + cg * kg + cs * ks)
 
-# Present value of synergies VS
 V_S = (theta * S) / (r - g) - I
 
 mean_VS = np.mean(V_S)
@@ -183,15 +163,12 @@ for p in premiums:
     p_covers.append(prob)
     print(f"P(V_S > {int(p*100)}% Premium [${req:.1f}M]) = {prob:.3f}")
 
-# Synergy correlation with drivers
 corr_ux = np.corrcoef(ux, V_S)[0, 1]
 corr_up = np.corrcoef(up, V_S)[0, 1]
 corr_cs = np.corrcoef(cs, V_S)[0, 1]
 corr_cg = np.corrcoef(cg, V_S)[0, 1]
 print(f"Correlation with V_S: Cross-sell={corr_ux:.2f}, Overhead={corr_cs:.2f}, Pricing={corr_up:.2f}, COGS={corr_cg:.2f}")
 
-# --- 4. EMPIRICAL BENCHMARKING: 25 HISTORICAL & MARKET TECH ACQUISITIONS ---
-# Comparing Compensatory TOPSIS vs Rigid Filter Screening
 deals = [
     {"name": "Slack (Salesforce)", "growth": 39, "r40": 48, "ndr": 125, "ltv_cac": 4.8, "ev_arr": 24.5, "fit": 9.4, "conc": 12, "synergy_success": True},
     {"name": "Cloudcraft (Datadog)", "growth": 52, "r40": 58, "ndr": 118, "ltv_cac": 5.2, "ev_arr": 9.2, "fit": 9.1, "conc": 14, "synergy_success": True},
@@ -201,7 +178,7 @@ deals = [
     {"name": "Tableau (Salesforce)", "growth": 15, "r40": 32, "ndr": 105, "ltv_cac": 3.4, "ev_arr": 10.8, "fit": 8.8, "conc": 11, "synergy_success": True},
     {"name": "AppDynamics (Cisco)", "growth": 48, "r40": 44, "ndr": 120, "ltv_cac": 4.2, "ev_arr": 15.5, "fit": 8.9, "conc": 22, "synergy_success": True},
     {"name": "Qualtrics (SAP)", "growth": 42, "r40": 38, "ndr": 115, "ltv_cac": 3.9, "ev_arr": 14.5, "fit": 7.8, "conc": 24, "synergy_success": False},
-    {"name": "Figma (Adobe - Term.)", "growth": 70, "r40": 68, "ndr": 135, "ltv_cac": 6.5, "ev_arr": 38.0, "fit": 9.8, "conc": 8, "synergy_success": False}, # Reg block
+    {"name": "Figma (Adobe - Term.)", "growth": 70, "r40": 68, "ndr": 135, "ltv_cac": 6.5, "ev_arr": 38.0, "fit": 9.8, "conc": 8, "synergy_success": False},
     {"name": "Bastion IAM (Syn-1)", "growth": 36, "r40": 49, "ndr": 116, "ltv_cac": 4.0, "ev_arr": 8.8, "fit": 8.4, "conc": 19, "synergy_success": True},
     {"name": "TraceOps APM (Syn-2)", "growth": 44, "r40": 53, "ndr": 122, "ltv_cac": 4.7, "ev_arr": 10.2, "fit": 8.7, "conc": 17, "synergy_success": True},
     {"name": "KubeGrid Infra (Syn-3)", "growth": 28, "r40": 34, "ndr": 109, "ltv_cac": 3.2, "ev_arr": 6.5, "fit": 7.5, "conc": 31, "synergy_success": False},
@@ -223,16 +200,12 @@ deals = [
 deal_matrix = np.array([[d["growth"], d["r40"], d["ndr"], d["ltv_cac"], d["ev_arr"], d["fit"], d["conc"]] for d in deals])
 deal_success = np.array([d["synergy_success"] for d in deals])
 
-# Run TOPSIS on benchmark universe
 C_deals, _, _, _, _, _, _ = run_topsis(deal_matrix, weights, is_benefit)
 top_10_topsis = np.argsort(-C_deals)[:10]
 
-# Rigid screen: EV/ARR <= 10x AND Rule of 40 >= 40% (Standard corp dev heuristic)
 rigid_mask = (deal_matrix[:, 4] <= 10.0) & (deal_matrix[:, 1] >= 40.0)
 rigid_selected = np.where(rigid_mask)[0]
 
-# Calculate False Rejections of high-synergy targets
-# Targets that were high value (synergy_success=True) but rejected by rigid screen
 false_negatives = [i for i in range(len(deals)) if deal_success[i] and not rigid_mask[i]]
 topsis_captured = [i for i in top_10_topsis if deal_success[i]]
 
@@ -245,8 +218,6 @@ for fn_idx in false_negatives[:3]:
     print(f"    - {deals[fn_idx]['name']}: Growth={deals[fn_idx]['growth']}%, R40={deals[fn_idx]['r40']}%, EV/ARR={deals[fn_idx]['ev_arr']}x")
 print(f"TOPSIS Top 10 High-Value Precision: {len(topsis_captured)} / 10 ({len(topsis_captured)*10}%)")
 
-# --- 5. GENERATE PUBLICATION FIGURES ---
-# Figure 1: Synergy PDF & Premium Thresholds
 plt.figure(figsize=(6, 3.4), dpi=300)
 count, bins, ignored = plt.hist(V_S, bins=60, density=True, alpha=0.65, color='#2563eb', edgecolor='#1d4ed8', label='Simulated $V_S$ PDF')
 kde = stats.gaussian_kde(V_S)
@@ -268,9 +239,8 @@ plt.savefig('paper/figures/synergy_distribution.png')
 plt.close()
 print("Saved paper/figures/synergy_distribution.pdf")
 
-# Figure 2: Distance Decomposition & Sensitivity
 plt.figure(figsize=(6, 3.2), dpi=300)
-top_indices = [4, 2, 0, 7] # T5, T3, T1, T8
+top_indices = [4, 2, 0, 7]
 x_pos = np.arange(len(top_indices))
 bottom = np.zeros(len(top_indices))
 

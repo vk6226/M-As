@@ -16,9 +16,6 @@ Parameters:
     Description: 'Credit safety limit in USD (triggers alert before $100 credit expires)'
 
 Resources:
-  # ============================================================================
-  # 1. Amazon SNS - Dealflow Milestone & High-Priority Deal Alerts
-  # ============================================================================
   DealAlertsTopic:
     Type: AWS::SNS::Topic
     Properties:
@@ -32,14 +29,11 @@ Resources:
       Protocol: email
       Endpoint: !Ref AdminAlertEmail
 
-  # ============================================================================
-  # 2. Amazon SQS - CIM Ingestion & OCR Processing Queue
-  # ============================================================================
   CimIngestionDeadLetterQueue:
     Type: AWS::SQS::Queue
     Properties:
       QueueName: !Sub '${ProjectName}-cim-ingestion-dlq'
-      MessageRetentionPeriod: 1209600 # 14 days
+      MessageRetentionPeriod: 1209600
 
   CimIngestionQueue:
     Type: AWS::SQS::Queue
@@ -50,9 +44,6 @@ Resources:
         deadLetterTargetArn: !GetAtt CimIngestionDeadLetterQueue.Arn
         maxReceiveCount: 3
 
-  # ============================================================================
-  # 3. AWS Step Functions - Due Diligence State Machine Orchestrator
-  # ============================================================================
   StepFunctionsExecutionRole:
     Type: AWS::IAM::Role
     Properties:
@@ -113,24 +104,18 @@ Resources:
           }
         }
 
-  # ============================================================================
-  # 4. Amazon EventBridge - Daily Market Check Cron Rule
-  # ============================================================================
   DailyMarketCheckRule:
     Type: AWS::Events::Rule
     Properties:
       Name: !Sub '${ProjectName}-daily-market-cron'
       Description: 'Triggers daily market multiple updates & SEC EDGAR scans'
-      ScheduleExpression: 'cron(0 6 * * ? *)' # 6 AM UTC every day
+      ScheduleExpression: 'cron(0 6 * * ? *)'
       State: ENABLED
       Targets:
         - Arn: !Ref DealAlertsTopic
           Id: 'DailyAlertNotification'
           Input: '{"source": "AURA M&A", "action": "Daily Market Check Triggered"}'
 
-  # ============================================================================
-  # 5. AWS Secrets Manager - Third-Party Financial API Credentials
-  # ============================================================================
   SecEdgarApiSecret:
     Type: AWS::SecretsManager::Secret
     Properties:
@@ -138,9 +123,6 @@ Resources:
       Description: 'API credentials for SEC EDGAR and financial feeds'
       SecretString: '{"api_key": "DEMO_KEY_CONFIGURED", "user_agent": "AuraMNA Intelligence deals@auramna.internal"}'
 
-  # ============================================================================
-  # 6. Amazon CloudWatch - Centralized Logging & Error Alarms
-  # ============================================================================
   CentralLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
@@ -165,9 +147,6 @@ Resources:
       AlarmActions:
         - !Ref DealAlertsTopic
 
-  # ============================================================================
-  # 7. AWS Budgets - $80 Credit Protection Kill-Switch
-  # ============================================================================
   CreditProtectionBudget:
     Type: AWS::Budgets::Budget
     Properties:

@@ -10,12 +10,12 @@ import { DealOverviewDashboard } from './components/dashboard/DealOverviewDashbo
 import { TargetScreener } from './components/screener/TargetScreener';
 import { DealPipelineKanban } from './components/pipeline/DealPipelineKanban';
 import { HeadToHeadCompare } from './components/compare/HeadToHeadCompare';
-import { AwsDeploymentGuide } from './components/aws/AwsDeploymentGuide';
 import { CompanyResearch } from './components/research/CompanyResearch';
 import { MaActivity } from './components/research/MaActivity';
 import { DealDocuments } from './components/documents/DealDocuments';
 import { TargetDossierModal } from './components/dossier/TargetDossierModal';
 import { AddTargetModal } from './components/screener/AddTargetModal';
+import { AcquirerMandateModal } from './components/acquirer/AcquirerMandateModal';
 import { useAutoReveal, useSpotlight } from './hooks/useInteractionFx';
 
 const VIEWS: Record<AppView, React.FC> = {
@@ -27,15 +27,14 @@ const VIEWS: Record<AppView, React.FC> = {
   research: CompanyResearch,
   activity: MaActivity,
   documents: DealDocuments,
-  'aws-guide': AwsDeploymentGuide,
 };
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 const pageVariants = {
-  initial: (dir: number) => ({ opacity: 0, x: dir * 36, filter: 'blur(6px)' }),
-  animate: { opacity: 1, x: 0, filter: 'blur(0px)', transition: { duration: 0.55, ease }, transitionEnd: { filter: 'none' } },
-  exit: (dir: number) => ({ opacity: 0, x: dir * -24, filter: 'blur(4px)', transition: { duration: 0.22, ease } }),
+  initial: (dir: number) => ({ opacity: 0, x: dir * 20 }),
+  animate: { opacity: 1, x: 0, transition: { duration: 0.3, ease } },
+  exit: (dir: number) => ({ opacity: 0, x: dir * -16, transition: { duration: 0.2, ease } }),
 };
 
 const Ambient: React.FC = () => (
@@ -100,7 +99,6 @@ const MainAppContent: React.FC = () => {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
 
-  // Direction-aware page transitions
   const prevIdx = useRef(viewIndex(currentView));
   const idx = viewIndex(currentView);
   const direction = idx >= prevIdx.current ? 1 : -1;
@@ -133,7 +131,6 @@ const MainAppContent: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <Ambient />
 
-      {/* Route progress shimmer */}
       <motion.div
         key={`progress-${currentView}`}
         className="route-progress"
@@ -146,7 +143,7 @@ const MainAppContent: React.FC = () => {
         <TopNav onOpenPalette={() => setPaletteOpen(true)} />
 
         <main className="page" ref={pageRef}>
-          <AnimatePresence mode="wait" custom={direction} initial={false}>
+          <AnimatePresence initial={false}>
             <motion.div key={currentView} custom={direction} variants={pageVariants} initial="initial" animate="animate" exit="exit">
               <View />
             </motion.div>
@@ -171,6 +168,7 @@ const MainAppContent: React.FC = () => {
 
       <TargetDossierModal />
       <AddTargetModal />
+      <AcquirerMandateModal />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <Toasts />
     </MotionConfig>

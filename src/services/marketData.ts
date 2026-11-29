@@ -1,10 +1,3 @@
-/* ==========================================================================
-   Optional live market data (share price) via Finnhub.
-   Finnhub's free tier supports browser requests (CORS) with a personal key.
-   The key is stored only in this browser's localStorage. Without a key the
-   app asks for the share price manually and computes everything else from
-   SEC data.
-   ========================================================================== */
 
 const KEY_STORAGE = 'aura_finnhub_key';
 
@@ -21,7 +14,6 @@ export const setMarketKey = (key: string) => {
     if (key) localStorage.setItem(KEY_STORAGE, key.trim());
     else localStorage.removeItem(KEY_STORAGE);
   } catch {
-    /* storage unavailable */
   }
 };
 

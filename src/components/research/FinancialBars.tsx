@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 
-/** Grouped bar chart: one group per fiscal year, one bar per series. Validated palette (dark surface). */
 export const SERIES_COLORS = ['#6d78f5', '#0d9488', '#c2780a'];
 
 interface Props {
-  years: string[]; // oldest -> newest
+  years: string[];
   series: { name: string; values: (number | undefined)[] }[];
   format: (n: number) => string;
   height?: number;
@@ -17,7 +16,7 @@ export const FinancialBars: React.FC<Props> = ({ years, series, format, height =
   const max = Math.max(0, ...all);
   const min = Math.min(0, ...all);
   const range = max - min || 1;
-  const zeroPct = (max / range) * 100; // distance of the zero line from the top
+  const zeroPct = (max / range) * 100;
 
   return (
     <div>

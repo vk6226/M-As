@@ -5,7 +5,6 @@ import { AnimatedNumber } from '../ui/AnimatedNumber';
 
 const fmtM = (n: number) => (n >= 1000 ? `$${(n / 1000).toFixed(2)}B` : `$${n.toFixed(1)}M`);
 
-/** Deterministic pseudo-sparkline so each tile has a stable, unique shape. */
 const spark = (seed: number, n = 14) => {
   const out: number[] = [];
   let v = 0.45;
@@ -18,27 +17,25 @@ const spark = (seed: number, n = 14) => {
 };
 
 export const MetricRibbon: React.FC = () => {
-  const { targets, pipeline, acquirer } = useDealflow();
+  const { targets, acquirer } = useDealflow();
 
   const m = useMemo(() => {
-    const count = Math.max(targets.length, 1);
     const totalEv = targets.reduce((a, t) => a + t.valuation.targetEnterpriseValue, 0);
-    const synergies = targets.reduce((a, t) => a + t.strategicFit.potentialSynergiesRunRateM, 0);
-    const pipeEv = pipeline.reduce((a, p) => a + p.expectedValuationM, 0);
-    const avgFit = targets.reduce((a, t) => a + t.strategicFit.overallScore, 0) / count;
-    const avgMult = targets.reduce((a, t) => a + t.valuation.evArrMultiple, 0) / count;
-    const sectors = new Set(targets.map((t) => t.sector)).size;
-    const powder = acquirer.cashAndEquivalentsM + acquirer.creditFacilityAvailableM;
-    return { totalEv, synergies, pipeEv, avgFit, avgMult, sectors, powder };
-  }, [targets, pipeline, acquirer]);
+    const rev = acquirer.annualRevenueM || 0;
+    const ebitda = (rev * (acquirer.ebitdaMargin || 0)) / 100;
+    const powder = (acquirer.cashAndEquivalentsM || 0) + (acquirer.creditFacilityAvailableM || 0);
+    const maxDebt = ebitda * (acquirer.maxLeverageMultiple || 3.5);
+    const mandateCount = targets.filter((t) => acquirer.targetSectors.includes(t.sector)).length;
+    return { rev, ebitda, powder, maxDebt, totalEv, mandateCount };
+  }, [targets, acquirer]);
 
   const tiles = [
-    { label: 'Targets monitored', value: targets.length, fmt: (n: number) => Math.round(n).toString(), sub: `Across ${m.sectors} tech sectors`, icon: Target, color: 'var(--accent)', rgb: 'var(--accent-rgb)' },
-    { label: 'Dealflow universe', value: m.totalEv, fmt: fmtM, sub: `Avg ${m.avgMult.toFixed(1)}x EV / ARR`, icon: DollarSign, color: 'var(--emerald)', rgb: 'var(--emerald-rgb)' },
-    { label: 'Annual synergies', value: m.synergies, fmt: fmtM, sub: 'Pre-tax run-rate EBITDA', icon: Sparkles, color: 'var(--violet)', rgb: 'var(--violet-rgb)' },
-    { label: 'Active pipeline', value: pipeline.length, fmt: (n: number) => Math.round(n).toString(), suffix: 'deals', sub: `${fmtM(m.pipeEv)} committed`, icon: Activity, color: 'var(--amber)', rgb: 'var(--amber-rgb)' },
-    { label: 'Mean strategic fit', value: m.avgFit, fmt: (n: number) => n.toFixed(1), suffix: '/100', sub: 'Thesis alignment score', icon: ShieldCheck, color: 'var(--accent)', rgb: 'var(--accent-rgb)' },
-    { label: 'M&A firepower', value: m.powder, fmt: fmtM, sub: `$${acquirer.cashAndEquivalentsM}M cash + $${acquirer.creditFacilityAvailableM}M credit`, icon: TrendingUp, color: 'var(--emerald)', rgb: 'var(--emerald-rgb)' },
+    { label: `${acquirer.name} Revenue`, value: m.rev, fmt: fmtM, sub: `$${m.ebitda.toFixed(0)}M EBITDA (${acquirer.ebitdaMargin}% margin)`, icon: DollarSign, color: 'var(--accent)', rgb: 'var(--accent-rgb)' },
+    { label: 'Deployable firepower', value: m.powder, fmt: fmtM, sub: `$${acquirer.cashAndEquivalentsM}M cash + $${acquirer.creditFacilityAvailableM}M credit`, icon: TrendingUp, color: 'var(--emerald)', rgb: 'var(--emerald-rgb)' },
+    { label: 'Max borrowing limit', value: m.maxDebt, fmt: fmtM, sub: `${acquirer.maxLeverageMultiple}x Debt / EBITDA covenant`, icon: ShieldCheck, color: 'var(--violet)', rgb: 'var(--violet-rgb)' },
+    { label: 'Market capitalization', value: acquirer.marketCapM, fmt: fmtM, sub: `${(acquirer.marketCapM / (m.rev || 1)).toFixed(1)}x EV / Revenue baseline`, icon: Activity, color: 'var(--amber)', rgb: 'var(--amber-rgb)' },
+    { label: 'Mandate focus matches', value: m.mandateCount, fmt: (n: number) => Math.round(n).toString(), suffix: 'targets', sub: `In ${acquirer.targetSectors.length} strategic sectors`, icon: Target, color: 'var(--accent)', rgb: 'var(--accent-rgb)' },
+    { label: 'Target universe value', value: m.totalEv, fmt: fmtM, sub: `${targets.length} screened targets`, icon: Sparkles, color: 'var(--emerald)', rgb: 'var(--emerald-rgb)' },
   ];
 
   return (

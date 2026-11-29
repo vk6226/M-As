@@ -1,6 +1,3 @@
-/* Point-cloud generators for the hero scene. Every shape returns exactly `n`
-   points (x, y, z) so the GPU can morph between them particle-for-particle.
-   Units: roughly a 4 x 4 x 4 box centred at the origin, base at y = -1.6. */
 
 export type Rng = () => number;
 
@@ -23,7 +20,6 @@ const gauss = (r: Rng) => {
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 };
 
-/** Shuffle so that any prefix is a uniform sample (lets us drop points on mobile). */
 function shuffle(arr: Float32Array, r: Rng) {
   const n = arr.length / 3;
   for (let i = n - 1; i > 0; i--) {
@@ -37,7 +33,6 @@ function shuffle(arr: Float32Array, r: Rng) {
   return arr;
 }
 
-/* ---------- 1. Global deal flow: a globe with latitude bands and deal arcs ---------- */
 export function globe(n: number, seed = 1): Float32Array {
   const r = mulberry32(seed);
   const out = new Float32Array(n * 3);
@@ -46,7 +41,6 @@ export function globe(n: number, seed = 1): Float32Array {
   const surface = Math.floor(n * 0.62);
   const arcs = Math.floor(n * 0.26);
   let i = 0;
-  // Surface, denser on "continents" using a cheap noise mask.
   while (i < surface) {
     const u = r() * 2 - 1;
     const th = r() * Math.PI * 2;
@@ -61,7 +55,6 @@ export function globe(n: number, seed = 1): Float32Array {
     out[i * 3 + 2] = z * R * jitter;
     i++;
   }
-  // Great-circle arcs between hubs, lifted off the surface.
   const hubs = Array.from({ length: 14 }, () => {
     const u = r() * 1.4 - 0.7;
     const th = r() * Math.PI * 2;
@@ -86,7 +79,6 @@ export function globe(n: number, seed = 1): Float32Array {
     out[i * 3 + 2] = z;
     i++;
   }
-  // Atmosphere halo.
   while (i < n) {
     const u = r() * 2 - 1;
     const th = r() * Math.PI * 2;
@@ -100,7 +92,6 @@ export function globe(n: number, seed = 1): Float32Array {
   return shuffle(out, r);
 }
 
-/* ---------- 2. Market depth: a rising 3D bar chart with a trend ribbon ---------- */
 export function marketBars(n: number, seed = 2): Float32Array {
   const r = mulberry32(seed);
   const out = new Float32Array(n * 3);
@@ -121,14 +112,12 @@ export function marketBars(n: number, seed = 2): Float32Array {
     const c = Math.floor(k / rows);
     const d = k % rows;
     const h = heights[k];
-    // Weight by bar surface area so tall bars get more points.
     if (r() > h / 3.2 + 0.15) continue;
     const x0 = -width / 2 + c * (w + gap);
     const z0 = -depth / 2 + d * (w + gap);
     const face = r();
     let x: number, y: number, z: number;
     if (face < 0.5) {
-      // Vertical edges and top rim read as crisp columns.
       const e = Math.floor(r() * 4);
       const ex = e === 0 || e === 3 ? x0 : x0 + w;
       const ez = e < 2 ? z0 : z0 + w;
@@ -146,9 +135,9 @@ export function marketBars(n: number, seed = 2): Float32Array {
     } else if (face < 0.62) {
       x = x0 + r() * w;
       y = base + h;
-      z = z0 + r() * w; // top cap
+      z = z0 + r() * w;
     } else {
-      y = base + Math.pow(r(), 0.7) * h; // faces, denser near the top
+      y = base + Math.pow(r(), 0.7) * h;
       const side = Math.floor(r() * 4);
       const t = r() * w;
       x = side === 0 ? x0 : side === 1 ? x0 + w : x0 + t;
@@ -159,7 +148,6 @@ export function marketBars(n: number, seed = 2): Float32Array {
     out[i * 3 + 2] = z;
     i++;
   }
-  // Trend ribbon above the bars.
   while (i < n) {
     const t = r();
     const x = -width / 2 + t * width;
@@ -173,7 +161,6 @@ export function marketBars(n: number, seed = 2): Float32Array {
   return shuffle(out, r);
 }
 
-/* ---------- 3. Group structure: a branching tree (holding company -> subsidiaries) ---------- */
 export function groupTree(n: number, seed = 3): Float32Array {
   const r = mulberry32(seed);
   type Seg = { a: number[]; b: number[]; w: number };
@@ -214,7 +201,6 @@ export function groupTree(n: number, seed = 3): Float32Array {
       out[i * 3 + 2] = g.a[2] + (g.b[2] - g.a[2]) * t + Math.sin(ang) * rad;
     }
   }
-  // Canopy clusters around the tips (the "subsidiaries").
   while (i < n) {
     const tip = tips[Math.floor(r() * tips.length)];
     const s = 0.2 + r() * 0.16;
@@ -223,7 +209,6 @@ export function groupTree(n: number, seed = 3): Float32Array {
     out[i * 3 + 2] = tip[2] + gauss(r) * s;
     i++;
   }
-  // Fit into the frame.
   let maxY = -Infinity;
   for (let k = 0; k < n; k++) maxY = Math.max(maxY, out[k * 3 + 1]);
   const scale = 3.55 / (maxY + 1.45);
@@ -235,7 +220,6 @@ export function groupTree(n: number, seed = 3): Float32Array {
   return shuffle(out, r);
 }
 
-/* ---------- Pedestal: a softly lit plinth the object rests on ---------- */
 export function pedestal(n: number, seed = 4): Float32Array {
   const r = mulberry32(seed);
   const out = new Float32Array(n * 3);

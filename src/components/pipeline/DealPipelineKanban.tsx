@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, LayoutGroup } from 'motion/react';
 import { useDealflow } from '../../context/DealflowContext';
 import { DealStage, PriorityLevel } from '../../types/mna';
@@ -30,6 +30,9 @@ export const DealPipelineKanban: React.FC = () => {
 
   const [activeNoteInputDealId, setActiveNoteInputDealId] = useState<string | null>(null);
   const [noteText, setNoteText] = useState('');
+  const [dragOverStage, setDragOverStage] = useState<DealStage | null>(null);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const draggingDealIdRef = useRef<string | null>(null);
 
   const handleMoveStage = (dealId: string, currentStage: DealStage, direction: 'prev' | 'next') => {
     const currentIndex = PIPELINE_STAGES.findIndex((s) => s.stage === currentStage);
@@ -39,7 +42,6 @@ export const DealPipelineKanban: React.FC = () => {
       const nextStage = PIPELINE_STAGES[targetIndex].stage;
       updateDealStage(dealId, nextStage);
 
-      // Trigger celebration if reaching Closing & SPA
       if (nextStage === 'Closing & SPA') {
         try {
           confetti({
@@ -49,23 +51,32 @@ export const DealPipelineKanban: React.FC = () => {
             colors: ['#34d399', '#7c87ff', '#b48cff', '#fbbf24'],
           });
         } catch (e) {
-          // ignore
         }
       }
     }
   };
 
-  const [dragOverStage, setDragOverStage] = useState<DealStage | null>(null);
-  const [draggingId, setDraggingId] = useState<string | null>(null);
-
-  const handleDrop = (stage: DealStage) => {
-    const deal = pipeline.find((d) => d.id === draggingId);
+  const handleDrop = (stage: DealStage, droppedDealId?: string | null) => {
+    const id = droppedDealId || draggingDealIdRef.current || draggingId;
     setDragOverStage(null);
     setDraggingId(null);
+    draggingDealIdRef.current = null;
+    
+    if (!id) return;
+    const deal = pipeline.find((d) => d.id === id);
     if (!deal || deal.stage === stage) return;
+    
     updateDealStage(deal.id, stage);
     if (stage === 'Closing & SPA') {
-      confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#34d399', '#7c87ff', '#b48cff', '#fbbf24'] });
+      try {
+        confetti({ 
+          particleCount: 120, 
+          spread: 80, 
+          origin: { y: 0.6 }, 
+          colors: ['#34d399', '#7c87ff', '#b48cff', '#fbbf24'] 
+        });
+      } catch (e) {
+      }
     }
   };
 
@@ -114,22 +125,34 @@ export const DealPipelineKanban: React.FC = () => {
           {PIPELINE_STAGES.map((col, colIdx) => {
             const deals = pipeline.filter((d) => d.stage === col.stage);
             const stageEv = deals.reduce((a, d) => a + d.expectedValuationM, 0);
+            const isTargetCol = dragOverStage === col.stage;
+            const isDraggingActive = Boolean(draggingId || draggingDealIdRef.current);
+            const isCurrentDealInThisCol = deals.some((d) => d.id === (draggingId || draggingDealIdRef.current));
+
             return (
               <div
                 key={col.stage}
-                data-reveal-item
-                className={`kanban-col${dragOverStage === col.stage ? ' is-drop-target' : ''}`}
+                data-no-reveal
+                className={`kanban-col${isTargetCol ? ' is-drop-target' : ''}`}
                 style={{ ['--col-color' as string]: col.color }}
                 onDragOver={(e) => {
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = 'move';
+                  if (dragOverStage !== col.stage) setDragOverStage(col.stage);
+                }}
+                onDragEnter={(e) => {
                   e.preventDefault();
                   if (dragOverStage !== col.stage) setDragOverStage(col.stage);
                 }}
                 onDragLeave={(e) => {
-                  if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragOverStage(null);
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                    if (dragOverStage === col.stage) setDragOverStage(null);
+                  }
                 }}
                 onDrop={(e) => {
                   e.preventDefault();
-                  handleDrop(col.stage);
+                  const dataId = e.dataTransfer.getData('text/plain');
+                  handleDrop(col.stage, dataId);
                 }}
               >
                 <div className="kanban-col__head">
@@ -142,24 +165,34 @@ export const DealPipelineKanban: React.FC = () => {
                 </div>
 
                 <div className="kanban-col__body">
+                  {isTargetCol && isDraggingActive && !isCurrentDealInThisCol && (
+                    <div className="kanban-drop-placeholder" style={{ borderColor: col.color }}>
+                      <span>Drop deal into {col.label}</span>
+                    </div>
+                  )}
+
                   {deals.map((deal) => {
                     const target = targets.find((t) => t.id === deal.targetId);
                     if (!target) return null;
                     const notesOpen = activeNoteInputDealId === deal.id;
+                    const isCardDragging = draggingId === deal.id;
+
                     return (
                       <motion.div
                         key={deal.id}
-                        layoutId={`deal-${deal.id}`}
-                        layout
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className={`glass-panel kanban-card${draggingId === deal.id ? ' is-dragging' : ''}`}
+                        layout="position"
+                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                        className={`glass-panel kanban-card${isCardDragging ? ' is-dragging' : ''}`}
                         data-no-reveal
                         draggable
                         onDragStartCapture={(e: React.DragEvent) => {
+                          e.dataTransfer.setData('text/plain', deal.id);
                           e.dataTransfer.effectAllowed = 'move';
+                          draggingDealIdRef.current = deal.id;
                           setDraggingId(deal.id);
                         }}
                         onDragEndCapture={() => {
+                          draggingDealIdRef.current = null;
                           setDraggingId(null);
                           setDragOverStage(null);
                         }}
@@ -239,7 +272,7 @@ export const DealPipelineKanban: React.FC = () => {
                     );
                   })}
 
-                  {deals.length === 0 && (
+                  {deals.length === 0 && !isTargetCol && (
                     <div className="kanban-empty">
                       <Inbox size={18} />
                       <span>Drop a deal here</span>

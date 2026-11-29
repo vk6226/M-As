@@ -8,7 +8,6 @@ import { AnimatedNumber } from '../ui/AnimatedNumber';
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/* World-space anchor points for the hotspots on each form. */
 const ANCHORS: [number, number, number][][] = [
   [[0.2, 1.85, 0.6], [1.35, 0.35, 0.4], [-0.1, -1.3, 1.1]],
   [[-1.0, 0.1, 0.8], [0.6, 0.9, 0.6], [0.1, -1.35, 1.1]],
@@ -32,21 +31,17 @@ export const HomeHero: React.FC = () => {
   const heroRef = useRef<HTMLElement>(null);
   const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Auto-advance through the three forms.
   useEffect(() => {
     if (paused || reduce || open !== null) return;
     const id = setInterval(() => setShape((s) => (s + 1) % SHAPES.length), 8000);
     return () => clearInterval(id);
   }, [paused, reduce, open, shape]);
 
-  // Hotspots follow the rotating object: write transforms straight to the DOM
-  // each frame instead of re-rendering React 60 times a second.
   const onAnchors = useCallback((a: SceneAnchor[]) => {
     a.forEach((p, i) => {
       const el = spotRefs.current[i];
       if (!el) return;
       el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
-      // Keep hotspots clear of the headline block and the viewport edge.
       const host = el.parentElement;
       const w = host?.clientWidth ?? window.innerWidth;
       const small = w < 760;
@@ -87,7 +82,6 @@ export const HomeHero: React.FC = () => {
   ];
   const spots = HOTSPOTS[shape];
 
-  // Sparkline for the multiples widget.
   const spark = useMemo(() => {
     const vals = m.mults.length ? m.mults : [1, 2];
     const min = Math.min(...vals);
@@ -113,7 +107,6 @@ export const HomeHero: React.FC = () => {
 
       <ParticleScene className="hero__canvas" shape={shape} anchors={ANCHORS} onAnchors={onAnchors} />
 
-      {/* Copy */}
       <div className="hero__copy">
         <motion.h1 className="hero__title" initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1.1, ease, delay: 0.15 }}>
           A closer look
@@ -151,15 +144,19 @@ export const HomeHero: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Widgets */}
       <div className="hero__widgets">
         <motion.div className="widget" drag dragConstraints={heroRef} dragElastic={0.08} dragMomentum={false} initial={{ opacity: 0, y: 20, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.9, ease, delay: 0.6 }}>
           <div className="widget__head">
-            <span>
-              Deployable
-              <br />
-              capital
-            </span>
+            <div>
+              <span>
+                Deployable
+                <br />
+                capital
+              </span>
+              <div style={{ fontSize: '0.66rem', color: 'var(--accent)', marginTop: 3, maxWidth: 90, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={`Active Buyer: ${acquirer.name}`}>
+                {acquirer.name}
+              </div>
+            </div>
             <span className="widget__tools">
               <GripVertical size={13} />
               <button className="widget__go" onClick={() => setCurrentView('dashboard')} aria-label="Open overview" onPointerDown={(e) => e.stopPropagation()}>
@@ -189,9 +186,10 @@ export const HomeHero: React.FC = () => {
               );
             })}
           </svg>
-          <div className="widget__value">
+          <div className="widget__value" style={{ display: 'flex', alignItems: 'baseline' }}>
+            <span style={{ fontSize: '0.82em', opacity: 0.9, marginRight: 2 }}>$</span>
             <AnimatedNumber value={m.powder} format={(n) => Math.round(n).toLocaleString()} />
-            <small>$M</small>
+            <small style={{ marginLeft: 2 }}>M</small>
           </div>
         </motion.div>
 
@@ -221,7 +219,6 @@ export const HomeHero: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Hotspots following the 3D object */}
       <div className="hero__hotspots">
         {spots.map((s, i) => {
           return (
@@ -252,7 +249,6 @@ export const HomeHero: React.FC = () => {
         })}
       </div>
 
-      {/* Form switcher */}
       <div className="hero__switcher">
         <button aria-label="Previous form" onClick={() => setShape((s) => (s + SHAPES.length - 1) % SHAPES.length)}>
           <ChevronLeft size={14} />

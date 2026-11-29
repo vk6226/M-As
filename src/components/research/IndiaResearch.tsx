@@ -165,7 +165,6 @@ export const IndiaResearch: React.FC = () => {
   );
 };
 
-/* ======================================================================== */
 
 const twoYearsAgo = () => new Date(Date.now() - 730 * 86_400_000);
 
@@ -221,7 +220,7 @@ const IndiaWorkspace: React.FC<{ symbol: string }> = ({ symbol }) => {
 
   const addToUniverse = () => {
     const base = generateCompanyWithAi(profile.name);
-    const toM = (n?: number) => (n === undefined ? undefined : n / 1e6 / 83); // ₹ → US$ M for the shared universe (approx. FX)
+    const toM = (n?: number) => (n === undefined ? undefined : n / 1e6 / 83);
     const ttm = results?.ttm;
     addTarget({
       ...base,
@@ -316,7 +315,6 @@ const IndiaWorkspace: React.FC<{ symbol: string }> = ({ symbol }) => {
   );
 };
 
-/* ---------- Overview ---------- */
 const OverviewTab: React.FC<{ profile: NseProfile; results: NseResults | null; promoter?: number; anns: NseAnnouncement[] }> = ({ profile, results, promoter, anns }) => {
   const q = results?.quarters ?? [];
   const latest = q[0];
@@ -432,7 +430,6 @@ export const AnnouncementList: React.FC<{ anns: NseAnnouncement[]; empty: string
     </div>
   );
 
-/* ---------- Results ---------- */
 const RESULT_ROWS: { label: string; get: (q: NseQuarter) => number | undefined; kind?: 'pct' | 'eps' | 'x'; strong?: boolean }[] = [
   { label: 'Revenue from operations', get: (q) => q.revenue, strong: true },
   { label: 'Other income', get: (q) => q.otherIncome },
@@ -518,7 +515,6 @@ const ResultsTab: React.FC<{ profile: NseProfile; results: NseResults | null }> 
   );
 };
 
-/* ---------- Valuation & open offer ---------- */
 const ValuationTab: React.FC<{ profile: NseProfile; results: NseResults | null }> = ({ profile, results }) => {
   const [premium, setPremium] = useState(25);
   const [netDebtCr, setNetDebtCr] = useState('');
@@ -601,7 +597,6 @@ const ValuationTab: React.FC<{ profile: NseProfile; results: NseResults | null }
   );
 };
 
-/* ---------- Shareholding ---------- */
 const ShareholdingTab: React.FC<{ holding: NseShareholding[] | null }> = ({ holding }) => {
   if (!holding) return <div className="skeleton" style={{ height: 240 }} />;
   if (!holding.length) return <EmptyState icon={<Info size={22} />} title="No shareholding data" description="NSE returned no shareholding pattern filings for this company." />;
@@ -635,7 +630,6 @@ const ShareholdingTab: React.FC<{ holding: NseShareholding[] | null }> = ({ hold
   );
 };
 
-/* ---------- Filings & documents ---------- */
 const FilingsTab: React.FC<{ profile: NseProfile; anns: NseAnnouncement[] | null }> = ({ profile, anns }) => {
   const { showToast } = useDealflow();
   const [results, setResults] = useState<Awaited<ReturnType<typeof getNseResultFilings>> | null>(null);
@@ -721,7 +715,6 @@ ${sections.map((s) => `## ${s.title}\n\n${s.items.length ? s.items.map((i) => `-
   );
 };
 
-/* ---------- Disclosures ---------- */
 const DisclosuresTab: React.FC<{ anns: NseAnnouncement[] | null }> = ({ anns }) => {
   const [onlyMa, setOnlyMa] = useState<'ma' | 'all'>('ma');
   if (!anns) return <div className="skeleton" style={{ height: 240 }} />;

@@ -32,7 +32,6 @@ export const ICMemoTeaser: React.FC<ICMemoTeaserProps> = ({ target }) => {
     try {
       confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 } });
     } catch (e) {
-      // ignore
     }
   };
 
@@ -62,7 +61,6 @@ export const ICMemoTeaser: React.FC<ICMemoTeaserProps> = ({ target }) => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Header with quick actions */}
       <div style={{
         display: 'flex',
         alignItems: 'center',
@@ -116,7 +114,6 @@ export const ICMemoTeaser: React.FC<ICMemoTeaserProps> = ({ target }) => {
         </div>
       </div>
 
-      {/* Styled Rendered Preview Container */}
       <div style={{
         background: 'var(--bg-primary)',
         borderRadius: 'var(--radius-lg)',

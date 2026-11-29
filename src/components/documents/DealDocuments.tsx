@@ -70,7 +70,6 @@ export const DealDocuments: React.FC = () => {
     try {
       localStorage.setItem(STORAGE, JSON.stringify(rooms));
     } catch {
-      /* ignore */
     }
   }, [rooms]);
 
@@ -129,7 +128,6 @@ export const DealDocuments: React.FC = () => {
         }
       />
 
-      {/* Deal configuration */}
       <Panel title="Transaction set-up" subtitle="Changing these updates the checklist instantly" icon={<FileSignature size={16} />}>
         <div className="docs-config">
           <label className="field">
@@ -197,7 +195,6 @@ export const DealDocuments: React.FC = () => {
       </Panel>
 
       <div className="docs-layout">
-        {/* Progress rail */}
         <aside className="docs-rail">
           <div className="glass-panel" style={{ padding: 18 }} data-no-reveal>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -244,7 +241,6 @@ export const DealDocuments: React.FC = () => {
           </div>
         </aside>
 
-        {/* Checklist */}
         <div style={{ minWidth: 0 }}>
           <div className="results-toolbar" style={{ marginTop: 0 }}>
             <div className="results-count">
@@ -376,7 +372,6 @@ export const DealDocuments: React.FC = () => {
   );
 };
 
-/* ---------- Precedent agreements from SEC EDGAR ---------- */
 const PrecedentSearch: React.FC = () => {
   const [q, setQ] = useState('');
   const [kind, setKind] = useState<'merger' | 'spa' | 'apa'>('merger');
@@ -392,7 +387,6 @@ const PrecedentSearch: React.FC = () => {
     setError('');
     try {
       const res = await fullTextSearch({ q: `${phrase}${q.trim() ? ` ${q.trim()}` : ''}`, forms: ['8-K', '8-K/A'], startdt: isoDaysAgo(365 * 3) });
-      // Keep exhibits only (the agreement itself), not the 8-K cover.
       const ex = res.hits.filter((h) => /ex-?2|ex-?10|ex2|ex10/i.test(h.fileName) || /EX-2|EX-10/i.test(h.description));
       setHits(ex.length ? ex : res.hits);
       setTotal(res.total);

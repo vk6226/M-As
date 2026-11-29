@@ -91,7 +91,6 @@ export const MaActivity: React.FC = () => {
     fullTextSearch(def.query(isoDaysAgo(Number(range))))
       .then((r) => {
         if (!alive) return;
-        // One row per company+filing (exhibits of the same filing collapse).
         const seen = new Set<string>();
         const rows = r.hits.filter((h) => {
           const k = `${h.cik}-${h.accession}`;
@@ -106,7 +105,6 @@ export const MaActivity: React.FC = () => {
     };
   }, [feed, range, reload, def, market]);
 
-  // Lazily load headline financials for each company, a few at a time.
   const companies = useMemo(() => [...new Set((hits ?? []).map((h) => h.cik))], [hits]);
   useEffect(() => {
     let cancelled = false;
@@ -138,8 +136,6 @@ export const MaActivity: React.FC = () => {
     return () => {
       cancelled = true;
     };
-    // snapshots intentionally omitted: we only enqueue new companies.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [companies]);
 
   return (

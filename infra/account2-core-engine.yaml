@@ -20,9 +20,6 @@ Conditions:
   HasAccount3: !Not [!Equals [!Ref Account3Id, '']]
 
 Resources:
-  # ============================================================================
-  # 1. AWS KMS - Customer Managed Encryption Key (CMEK)
-  # ============================================================================
   DealDataKmsKey:
     Type: AWS::KMS::Key
     Properties:
@@ -55,9 +52,6 @@ Resources:
       AliasName: !Sub 'alias/${ProjectName}-deal-key'
       TargetKeyId: !Ref DealDataKmsKey
 
-  # ============================================================================
-  # 2. Amazon S3 - Virtual Data Room (VDR) & Confidential Documents Store
-  # ============================================================================
   VirtualDataRoomBucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -80,9 +74,6 @@ Resources:
               - TransitionInDays: 90
                 StorageClass: GLACIER
 
-  # ============================================================================
-  # 3. Amazon DynamoDB - Target Records & Pipeline Deals (On-Demand / $0 Idle)
-  # ============================================================================
   TargetsMasterTable:
     Type: AWS::DynamoDB::Table
     Properties:
@@ -133,9 +124,6 @@ Resources:
           Projection:
             ProjectionType: ALL
 
-  # ============================================================================
-  # 4. AWS Lambda - M&A Underwriting & Scoring Engine
-  # ============================================================================
   LambdaExecutionRole:
     Type: AWS::IAM::Role
     Properties:
@@ -215,9 +203,6 @@ Resources:
                   'body': json.dumps({'status': 'online', 'service': 'AURA M&A Core Intelligence Engine v3.4'})
               }
 
-  # ============================================================================
-  # 5. Amazon API Gateway - REST API
-  # ============================================================================
   ApiGatewayRestApi:
     Type: AWS::ApiGateway::RestApi
     Properties:

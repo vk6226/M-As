@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Sparkles, LayoutDashboard, ScanSearch, KanbanSquare, Scale, CloudCog, Building2, Radio, FileSignature } from 'lucide-react';
+import { Sparkles, LayoutDashboard, ScanSearch, KanbanSquare, Scale, Building2, Radio, FileSignature } from 'lucide-react';
 import type { AppView } from '../../context/DealflowContext';
 
 export interface NavItem {
@@ -9,7 +9,6 @@ export interface NavItem {
   description: string;
   icon: (size?: number) => ReactNode;
   section: 'Workspace' | 'Live data' | 'Infrastructure';
-  /** Shown directly in the top navigation (others live under More). */
   primary?: boolean;
 }
 
@@ -83,14 +82,6 @@ export const NAV_ITEMS: NavItem[] = [
     description: 'Companies in a sale, merger or tender offer',
     icon: (s = 17) => <Radio size={s} strokeWidth={1.8} />,
     section: 'Live data',
-  },
-  {
-    id: 'aws-guide',
-    label: 'AWS hosting',
-    short: 'AWS',
-    description: 'Multi-account deployment guide',
-    icon: (s = 17) => <CloudCog size={s} strokeWidth={1.8} />,
-    section: 'Infrastructure',
   },
 ];
 

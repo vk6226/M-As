@@ -1,16 +1,6 @@
-/* ==========================================================================
-   NSE India client (listed Indian companies)
-   --------------------------------------------------------------------------
-   Talks to the same-origin proxy /api/nse/*, which holds the NSE cookie
-   session (see server/upstreams.mjs). Response shapes follow NSE's public
-   website APIs as used by the maintained open-source clients NseIndiaApi and
-   jugaad-data.
-
-   Units: NSE results are reported in ₹ lakhs. Everything is converted to
-   rupees here, so formatting is consistent across the app.
-   ========================================================================== */
 
 const BASE = (import.meta.env?.VITE_NSE_PROXY_BASE as string | undefined) ?? '/api/nse';
+const CLOUD_PROXY_BASE = 'https://wif4j5rdr7vdbwgn6vxwiu3z2y0nsxqb.lambda-url.us-east-1.on.aws/api/nse';
 const LAKH = 100_000;
 
 export class NseError extends Error {
@@ -31,14 +21,26 @@ async function getJson<T>(path: string, ttlMs = 5 * 60 * 1000): Promise<T> {
   const pending = inflight.get(path);
   if (pending) return pending as Promise<T>;
   const p = (async () => {
-    // NSE is sensitive to bursts: keep to ~3 requests per second.
     const wait = Math.max(0, lastCall + 340 - Date.now());
     lastCall = Date.now() + wait;
     if (wait) await new Promise((r) => setTimeout(r, wait));
-    let res: Response;
+    let res: Response | null = null;
     try {
       res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' } });
     } catch {
+      res = null;
+    }
+    const isBad = !res || !res.ok || !(res.headers.get('content-type') ?? '').includes('json');
+    if (isBad && CLOUD_PROXY_BASE) {
+      try {
+        const cloudRes = await fetch(`${CLOUD_PROXY_BASE}${path}`, { headers: { Accept: 'application/json' } });
+        if (cloudRes.ok && (cloudRes.headers.get('content-type') ?? '').includes('json')) {
+          res = cloudRes;
+        }
+      } catch {
+      }
+    }
+    if (!res) {
       throw new NseError('Could not reach the NSE data service. Check your connection or the /api/nse proxy.');
     }
     const type = res.headers.get('content-type') ?? '';
@@ -59,11 +61,9 @@ async function getJson<T>(path: string, ttlMs = 5 * 60 * 1000): Promise<T> {
 const q = (params: Record<string, string | number | undefined>) =>
   new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '') as [string, string][]).toString();
 
-/** dd-mm-yyyy, as NSE expects for date filters. */
 export const nseDate = (d: Date) => `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
 
 const MONTHS: Record<string, number> = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
-/** Parses "31-DEC-2024", "31-Dec-2024" and "18-Oct-2023 22:11:42" to ISO yyyy-mm-dd. */
 export function parseNseDate(s?: string | null): string {
   if (!s) return '';
   const m = s.trim().match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})/);
@@ -83,7 +83,6 @@ const lakhs = (v: unknown) => {
   return n === undefined ? undefined : n * LAKH;
 };
 
-/* ---------- Search ---------- */
 export interface NseRef {
   symbol: string;
   name: string;
@@ -102,7 +101,6 @@ export async function searchNse(text: string): Promise<NseRef[]> {
     .map((d) => ({ symbol: d.symbol, name: d.companyName, series: d.series ?? 'EQ' }));
 }
 
-/* ---------- Quote & profile ---------- */
 export interface NseProfile {
   symbol: string;
   name: string;
@@ -175,12 +173,11 @@ export async function getNseProfile(symbol: string, series = 'EQ'): Promise<NseP
   return mapQuote(first);
 }
 
-/* ---------- Quarterly results ---------- */
 export interface NseQuarter {
   from: string;
   to: string;
   audited: boolean;
-  revenue?: number; // revenue from operations (non-banks) or interest earned (banks)
+  revenue?: number;
   otherIncome?: number;
   totalIncome?: number;
   materials?: number;
@@ -214,7 +211,6 @@ export function mapResultRow(r: ResRow, bank: boolean): NseQuarter {
   const dep = lakhs(r.re_depr_und_exp);
   const exceptional = lakhs(r.re_excepn_items_new) ?? lakhs(r.re_excepn_items);
   const materials = [lakhs(r.re_rawmat_consump), lakhs(r.re_pur_trd_goods), lakhs(r.re_inc_dre_sttr)].reduce<number | undefined>((a, b) => (b === undefined ? a : (a ?? 0) + b), undefined);
-  // Operating EBITDA = PBT + finance costs + depreciation − other income − exceptional items (not meaningful for banks).
   const ebitda = !bank && pbt !== undefined && dep !== undefined ? pbt + (fin ?? 0) + dep - (otherIncome ?? 0) - (exceptional ?? 0) : undefined;
   const net = lakhs(r.re_net_profit) ?? lakhs(r.re_con_pro_loss) ?? lakhs(r.re_proloss_ord_act);
   return {
@@ -248,9 +244,9 @@ export function mapResultRow(r: ResRow, bank: boolean): NseQuarter {
 
 export interface NseResults {
   bank: boolean;
-  quarters: NseQuarter[]; // newest first
+  quarters: NseQuarter[];
   ttm?: { revenue?: number; ebitda?: number; netProfit?: number; eps?: number; periodEnd: string };
-  yoyRevenueGrowth?: number; // latest quarter vs same quarter a year earlier
+  yoyRevenueGrowth?: number;
 }
 
 export function buildResults(raw: { resCmpData?: ResRow[]; bankNonBnking?: string }): NseResults {
@@ -259,7 +255,6 @@ export function buildResults(raw: { resCmpData?: ResRow[]; bankNonBnking?: strin
     .map((r) => mapResultRow(r, bank))
     .filter((x) => x.to)
     .sort((a, b) => b.to.localeCompare(a.to));
-  // Keep one row per period (latest filing wins, which the sort above keeps first).
   const unique = quarters.filter((x, i, arr) => arr.findIndex((y) => y.to === x.to) === i);
   const last4 = unique.slice(0, 4);
   const sum = (k: keyof NseQuarter) => (last4.length === 4 && last4.every((x) => typeof x[k] === 'number') ? last4.reduce((a, x) => a + (x[k] as number), 0) : undefined);
@@ -280,7 +275,6 @@ export async function getNseResults(symbol: string): Promise<NseResults> {
   return buildResults(await getJson(`/results-comparision?${q({ symbol: symbol.toUpperCase() })}`, 30 * 60 * 1000));
 }
 
-/* ---------- Shareholding ---------- */
 export interface NseShareholding {
   date: string;
   promoter?: number;
@@ -300,7 +294,6 @@ export async function getNseShareholding(symbol: string): Promise<NseShareholdin
   }));
 }
 
-/* ---------- Announcements, filings, reports ---------- */
 export type IndiaDealCategory = 'Acquisition' | 'Merger / scheme' | 'Open offer / takeover' | 'Divestment' | 'Demerger' | 'Insolvency' | 'Delisting' | 'Fundraise';
 
 const CATEGORY_RULES: [IndiaDealCategory, RegExp][] = [
@@ -326,8 +319,8 @@ export interface NseAnnouncement {
   industry: string;
   subject: string;
   text: string;
-  date: string; // ISO date
-  time: string; // original timestamp
+  date: string;
+  time: string;
   url: string;
   category: IndiaDealCategory | null;
 }
@@ -427,7 +420,6 @@ export async function getNseBoardMeetings(symbol: string): Promise<NseBoardMeeti
   return (Array.isArray(r) ? r : []).map((x) => ({ date: parseNseDate(x.bm_date), purpose: x.bm_purpose, subject: x.bm_desc, url: x.attachment ?? '' }));
 }
 
-/* ---------- Formatting (₹ lakh / crore) ---------- */
 export function fmtInr(n?: number): string {
   if (n === undefined || Number.isNaN(n)) return '—';
   const sign = n < 0 ? '−' : '';

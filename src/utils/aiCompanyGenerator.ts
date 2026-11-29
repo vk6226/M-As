@@ -1,7 +1,6 @@
 import { TargetCompany, Sector, OwnershipType, DealReadiness } from '../types/mna';
 
-// Database of real-world iconic tech and finance companies with tailored institutional M&A metrics
-const REAL_WORLD_KNOWLEDGE_BASE: Record<string, Partial<TargetCompany>> = {
+export const REAL_WORLD_KNOWLEDGE_BASE: Record<string, Partial<TargetCompany>> = {
   'wiz': {
     name: 'Wiz, Inc.',
     codeName: 'Project CloudShield',
@@ -961,17 +960,782 @@ const REAL_WORLD_KNOWLEDGE_BASE: Record<string, Partial<TargetCompany>> = {
     },
     logoColor: '#06b6d4',
     logoAccent: '#22d3ee',
-  }
+  },
+
+  swiggy: {
+    name: "Swiggy Limited",
+    codeName: "Project QuickRoute",
+    sector: "Supply Chain & Logistics",
+    subSector: "Hyperlocal On-Demand Delivery, Quick Commerce (Instamart) & Urban Logistics",
+    headquarters: { city: "Bengaluru, Karnataka", country: "India", region: "APAC" },
+    ownership: "Public (Listed)",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "India’s Premier On-Demand Convenience Platform & Hyperlocal Logistics Network",
+    executiveSummary: "Swiggy is India’s leading consumer convenience platform operating across 600+ cities. It orchestrates a massive fleet of 350,000+ delivery partners delivering food, groceries via Instamart (10-minute quick commerce), dining out bookings via Dineout, and genie courier services, driven by real-time predictive batching algorithms and high-density dark store fulfillment.",
+    investmentThesis: "Acquiring or partnering with Swiggy provides unmatched platform scale across Indian consumer quick-commerce and urban last-mile delivery infrastructure. High order frequency (75M+ annual transacting users), dense dark store fulfillment network, and proprietary logistics routing algorithms create an impenetrable consumer distribution moat.",
+    keyCustomers: ["McDonalds", "Dominos", "KFC", "ITC", "Hindustan Unilever", "Procter & Gamble"],
+    techStack: ["Go", "Java", "Python", "Apache Kafka", "PostgreSQL", "Redis", "Kubernetes", "AWS Cloud"],
+    patentsCount: 14,
+    financials: {
+      arr: 1420.0,
+      revenueLTM: 1350.0,
+      revenueGrowthYoY: 34.0,
+      grossMargin: 42.0,
+      ebitdaLTM: -85.0,
+      ebitdaMargin: -6.3,
+      fcfLTM: -40.0,
+      ruleOf40: 27.7,
+      netDollarRetention: 118.0,
+      cacPaybackMonths: 11.0,
+      ltvCac: 4.8,
+      customerCount: 154000,
+      top3CustomerConcentration: 4.5,
+    },
+    valuation: {
+      evArrMultiple: 7.8,
+      evEbitdaMultiple: -1,
+      targetEnterpriseValue: 11076.0,
+      dcfImpliedEv: 10500.0,
+      precedentTransactionMultiple: 8.2,
+      suggestedOfferRange: { low: 10200.0, midpoint: 11076.0, high: 12000.0 },
+    },
+    strategicFit: {
+      overallScore: 92,
+      techStackSynergy: 89,
+      marketExpansion: 97,
+      culturalCompatibility: 90,
+      talentIPRetention: 91,
+      potentialSynergiesRunRateM: 320.0,
+    },
+    logoColor: "#fc8019",
+    logoAccent: "#ffa048",
+  },
+  zomato: {
+    name: "Zomato Limited",
+    codeName: "Project FoodMesh",
+    sector: "Supply Chain & Logistics",
+    subSector: "On-Demand Food Delivery, Blinkit Quick Commerce & Hyperpure B2B Supply",
+    headquarters: { city: "Gurugram, Haryana", country: "India", region: "APAC" },
+    ownership: "Public (Listed)",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "Global Pioneer in Food Delivery, 10-Minute Quick Commerce & Restaurant Logistics",
+    executiveSummary: "Zomato is an industry-defining on-demand platform commanding market leadership across restaurant discovery, food delivery, quick-commerce fulfillment (Blinkit), and farm-to-fork B2B restaurant supply (Hyperpure). The platform delivers 800M+ annual orders powered by proprietary algorithmic order bundling, dynamic dispatching, and dense micro-warehouse networks.",
+    investmentThesis: "Zomato delivers dominant scale in high-growth quick-commerce (Blinkit) and food delivery, boasting strong EBITDA-positive unit economics, a network of 400,000+ active restaurant partners, and high-frequency consumer engagement.",
+    keyCustomers: ["Burger King", "Subway", "Pizza Hut", "Haldirams", "Starbucks", "Chayos"],
+    techStack: ["Node.js", "Python", "Go", "Elasticsearch", "Kafka", "Kubernetes", "AWS Cloud"],
+    patentsCount: 19,
+    financials: {
+      arr: 1650.0,
+      revenueLTM: 1580.0,
+      revenueGrowthYoY: 68.0,
+      grossMargin: 46.0,
+      ebitdaLTM: 95.0,
+      ebitdaMargin: 6.0,
+      fcfLTM: 75.0,
+      ruleOf40: 74.0,
+      netDollarRetention: 125.0,
+      cacPaybackMonths: 8.5,
+      ltvCac: 6.2,
+      customerCount: 185000,
+      top3CustomerConcentration: 3.8,
+    },
+    valuation: {
+      evArrMultiple: 12.5,
+      evEbitdaMultiple: 217.0,
+      targetEnterpriseValue: 20625.0,
+      dcfImpliedEv: 19800.0,
+      precedentTransactionMultiple: 13.0,
+      suggestedOfferRange: { low: 19500.0, midpoint: 20625.0, high: 22000.0 },
+    },
+    strategicFit: {
+      overallScore: 94,
+      techStackSynergy: 92,
+      marketExpansion: 98,
+      culturalCompatibility: 91,
+      talentIPRetention: 94,
+      potentialSynergiesRunRateM: 410.0,
+    },
+    logoColor: "#cb202d",
+    logoAccent: "#ef4444",
+  },
+  postman: {
+    name: "Postman, Inc.",
+    codeName: "Project SchemaNet",
+    sector: "DevOps & Cloud Infra",
+    subSector: "Collaborative API Platform, Automated Contract Testing & Developer Ecosystem",
+    headquarters: { city: "San Francisco, CA", country: "United States", region: "North America" },
+    ownership: "VC Series B/C",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "The World’s Leading API Platform Used by 35M+ Developers and 500,000 Organizations",
+    executiveSummary: "Postman is the universal platform for building, testing, and managing APIs across the global software development lifecycle. Used by 98% of the Fortune 500, Postman provides automated mock servers, schema governance, security linting, CI/CD integrations, and the world’s largest public API network.",
+    investmentThesis: "Postman represents an insurmountable developer workflow moat with 35M+ active developers and unmatched API ecosystem gravity. Unlocks immediate monetization across enterprise API governance, security policy enforcement, and AI agent tool integration.",
+    keyCustomers: ["Microsoft", "Salesforce", "PayPal", "Cisco", "Stripe", "Twilio"],
+    techStack: ["TypeScript", "Node.js", "Rust", "GraphQL", "AWS Serverless", "PostgreSQL"],
+    patentsCount: 12,
+    financials: {
+      arr: 190.0,
+      revenueLTM: 175.0,
+      revenueGrowthYoY: 38.0,
+      grossMargin: 88.0,
+      ebitdaLTM: 15.0,
+      ebitdaMargin: 8.5,
+      fcfLTM: 22.0,
+      ruleOf40: 46.5,
+      netDollarRetention: 128.0,
+      cacPaybackMonths: 10.0,
+      ltvCac: 7.8,
+      customerCount: 12000,
+      top3CustomerConcentration: 6.2,
+    },
+    valuation: {
+      evArrMultiple: 18.0,
+      evEbitdaMultiple: 228.0,
+      targetEnterpriseValue: 3420.0,
+      dcfImpliedEv: 3300.0,
+      precedentTransactionMultiple: 19.0,
+      suggestedOfferRange: { low: 3100.0, midpoint: 3420.0, high: 3800.0 },
+    },
+    strategicFit: {
+      overallScore: 96,
+      techStackSynergy: 98,
+      marketExpansion: 95,
+      culturalCompatibility: 94,
+      talentIPRetention: 97,
+      potentialSynergiesRunRateM: 180.0,
+    },
+    logoColor: "#ff6c37",
+    logoAccent: "#ff8c5a",
+  },
+  freshworks: {
+    name: "Freshworks Inc.",
+    codeName: "Project UnifiedDesk",
+    sector: "Enterprise AI",
+    subSector: "AI-Powered Customer Experience (Freshdesk), CRM & IT Service Management (Freshservice)",
+    headquarters: { city: "San Mateo, CA", country: "United States", region: "North America" },
+    ownership: "Public (Listed)",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "AI-First Business Software for Customer Engagement, Omnichannel Support & IT Operations",
+    executiveSummary: "Freshworks delivers intuitive, modern SaaS software designed for customer service (Freshdesk) and IT service management (Freshservice), powered by its native Freddy AI generative platform. Serving 67,000+ businesses worldwide, Freshworks enables rapid time-to-value without legacy implementation overhead.",
+    investmentThesis: "Freshworks provides a capital-efficient customer support and ITSM platform competing directly with ServiceNow and Zendesk at a fraction of the total cost of ownership. High net expansion and rapid enterprise upmarket motion.",
+    keyCustomers: ["Bridgestone", "Databricks", "Klarna", "Vice Media", "American Express"],
+    techStack: ["Ruby on Rails", "Java", "Python", "AWS Cloud", "Kafka", "PostgreSQL"],
+    patentsCount: 22,
+    financials: {
+      arr: 680.0,
+      revenueLTM: 650.0,
+      revenueGrowthYoY: 20.0,
+      grossMargin: 83.0,
+      ebitdaLTM: 65.0,
+      ebitdaMargin: 10.0,
+      fcfLTM: 80.0,
+      ruleOf40: 30.0,
+      netDollarRetention: 107.0,
+      cacPaybackMonths: 13.0,
+      ltvCac: 5.6,
+      customerCount: 67000,
+      top3CustomerConcentration: 4.0,
+    },
+    valuation: {
+      evArrMultiple: 6.2,
+      evEbitdaMultiple: 64.9,
+      targetEnterpriseValue: 4216.0,
+      dcfImpliedEv: 4000.0,
+      precedentTransactionMultiple: 7.0,
+      suggestedOfferRange: { low: 3900.0, midpoint: 4216.0, high: 4600.0 },
+    },
+    strategicFit: {
+      overallScore: 91,
+      techStackSynergy: 90,
+      marketExpansion: 93,
+      culturalCompatibility: 92,
+      talentIPRetention: 90,
+      potentialSynergiesRunRateM: 140.0,
+    },
+    logoColor: "#e0533c",
+    logoAccent: "#f87171",
+  },
+  cred: {
+    name: "Dreamplug Technologies (CRED)",
+    codeName: "Project SovereignClub",
+    sector: "FinTech & Payments",
+    subSector: "High-Trust Consumer Credit Rails, Member Payments & High-Yield Wealth",
+    headquarters: { city: "Bengaluru, Karnataka", country: "India", region: "APAC" },
+    ownership: "VC Series B/C",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "India’s Premium Creditworthy Consumer Community & High-Trust Financial Ecosystem",
+    executiveSummary: "CRED is an invite-only financial platform serving India’s top 1% creditworthy individuals (credit scores > 750). The platform processes over 30% of all credit card bill payments in India, monetizing through merchant commerce (CRED Pay), vehicle management (CRED Garage), peer-to-peer lending (CRED Mint), and curated luxury brands.",
+    investmentThesis: "CRED delivers exclusive, defensible access to India’s most affluent consumer demographic, generating ultra-high average revenue per user (ARPU), premium merchant distribution, and high-margin credit cross-sell.",
+    keyCustomers: ["Visa", "Mastercard", "HDFC Bank", "ICICI Bank", "Axis Bank"],
+    techStack: ["Go", "Java", "Kotlin", "Kafka", "AWS Cloud", "PostgreSQL", "Redis"],
+    patentsCount: 11,
+    financials: {
+      arr: 290.0,
+      revenueLTM: 265.0,
+      revenueGrowthYoY: 66.0,
+      grossMargin: 68.0,
+      ebitdaLTM: -45.0,
+      ebitdaMargin: -17.0,
+      fcfLTM: -25.0,
+      ruleOf40: 49.0,
+      netDollarRetention: 135.0,
+      cacPaybackMonths: 9.0,
+      ltvCac: 7.0,
+      customerCount: 13000,
+      top3CustomerConcentration: 7.2,
+    },
+    valuation: {
+      evArrMultiple: 14.5,
+      evEbitdaMultiple: -1,
+      targetEnterpriseValue: 4205.0,
+      dcfImpliedEv: 4000.0,
+      precedentTransactionMultiple: 15.0,
+      suggestedOfferRange: { low: 3800.0, midpoint: 4205.0, high: 4600.0 },
+    },
+    strategicFit: {
+      overallScore: 93,
+      techStackSynergy: 91,
+      marketExpansion: 96,
+      culturalCompatibility: 92,
+      talentIPRetention: 93,
+      potentialSynergiesRunRateM: 160.0,
+    },
+    logoColor: "#1a1a1a",
+    logoAccent: "#3b82f6",
+  },
+  zerodha: {
+    name: "Zerodha Broking Limited",
+    codeName: "Project KiteForge",
+    sector: "FinTech & Payments",
+    subSector: "Discount Retail Brokerage, Capital Markets Infrastructure & Direct WealthTech",
+    headquarters: { city: "Bengaluru, Karnataka", country: "India", region: "APAC" },
+    ownership: "Founder-Led",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "India’s Largest and Most Profitable Retail Stock Brokerage & Investment Technology Platform",
+    executiveSummary: "Zerodha pioneered zero-brokerage discount investing in India, processing over 15% of all daily retail trading volumes on the National Stock Exchange (NSE). Its proprietary Kite trading platform and Coin mutual fund network serve 14M+ active investors with industry-leading capital efficiency and zero external VC funding.",
+    investmentThesis: "Zerodha is a cash-flow fortress with >70% operating profit margins, zero external debt, and dominant retail capital markets market share. Acquiring or integrating Zerodha’s Kite API unlocks immediate institutional wealth-tech distribution.",
+    keyCustomers: ["14M+ Retail Trading Clients", "Rainmatter Startups", "Fintech Institutional Partners"],
+    techStack: ["Go", "Python", "Vue.js", "PostgreSQL", "Redis", "AWS Cloud"],
+    patentsCount: 8,
+    financials: {
+      arr: 980.0,
+      revenueLTM: 940.0,
+      revenueGrowthYoY: 28.0,
+      grossMargin: 89.0,
+      ebitdaLTM: 620.0,
+      ebitdaMargin: 66.0,
+      fcfLTM: 580.0,
+      ruleOf40: 94.0,
+      netDollarRetention: 122.0,
+      cacPaybackMonths: 3.5,
+      ltvCac: 14.5,
+      customerCount: 14000000,
+      top3CustomerConcentration: 1.2,
+    },
+    valuation: {
+      evArrMultiple: 8.5,
+      evEbitdaMultiple: 12.9,
+      targetEnterpriseValue: 8330.0,
+      dcfImpliedEv: 8200.0,
+      precedentTransactionMultiple: 9.0,
+      suggestedOfferRange: { low: 7800.0, midpoint: 8330.0, high: 9000.0 },
+    },
+    strategicFit: {
+      overallScore: 97,
+      techStackSynergy: 95,
+      marketExpansion: 99,
+      culturalCompatibility: 95,
+      talentIPRetention: 98,
+      potentialSynergiesRunRateM: 280.0,
+    },
+    logoColor: "#387ed1",
+    logoAccent: "#60a5fa",
+  },
+  uber: {
+    name: "Uber Technologies, Inc.",
+    codeName: "Project FleetMesh",
+    sector: "Supply Chain & Logistics",
+    subSector: "Global Mobility, Autonomous Rideshare Orchestration & Delivery (Uber Eats)",
+    headquarters: { city: "San Francisco, CA", country: "United States", region: "North America" },
+    ownership: "Public (Listed)",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "The World’s Largest On-Demand Mobility and Last-Mile Delivery Network",
+    executiveSummary: "Uber operates the preeminent global mobility and delivery platform across 70+ countries. It connects 150M+ monthly active platform consumers with independent drivers and couriers, orchestrating 30M+ daily trips using dynamic pricing, automated fleet dispatch, and autonomous vehicle integration.",
+    investmentThesis: "Uber commands unmatched network density and platform liquidity across ride-hailing and delivery. Free cash flow inflection and global fleet scale create insurmountable unit-economic advantages.",
+    keyCustomers: ["Waymo", "Hertz", "Delta Air Lines", "Costco", "American Express"],
+    techStack: ["Go", "Java", "Python", "Apache Kafka", "Cassandra", "Kubernetes", "GCP & AWS"],
+    patentsCount: 1450,
+    financials: {
+      arr: 41200.0,
+      revenueLTM: 40500.0,
+      revenueGrowthYoY: 17.0,
+      grossMargin: 39.0,
+      ebitdaLTM: 5600.0,
+      ebitdaMargin: 13.8,
+      fcfLTM: 5200.0,
+      ruleOf40: 30.8,
+      netDollarRetention: 114.0,
+      cacPaybackMonths: 9.0,
+      ltvCac: 6.5,
+      customerCount: 156000000,
+      top3CustomerConcentration: 2.1,
+    },
+    valuation: {
+      evArrMultiple: 3.8,
+      evEbitdaMultiple: 27.5,
+      targetEnterpriseValue: 156560.0,
+      dcfImpliedEv: 152000.0,
+      precedentTransactionMultiple: 4.2,
+      suggestedOfferRange: { low: 148000.0, midpoint: 156560.0, high: 168000.0 },
+    },
+    strategicFit: {
+      overallScore: 95,
+      techStackSynergy: 94,
+      marketExpansion: 99,
+      culturalCompatibility: 93,
+      talentIPRetention: 95,
+      potentialSynergiesRunRateM: 850.0,
+    },
+    logoColor: "#000000",
+    logoAccent: "#3b82f6",
+  },
+  shopify: {
+    name: "Shopify Inc.",
+    codeName: "Project Omnichannel",
+    sector: "Supply Chain & Logistics",
+    subSector: "Global Merchant E-Commerce Infrastructure, Order Routing & Omnichannel POS",
+    headquarters: { city: "Ottawa, ON", country: "Canada", region: "North America" },
+    ownership: "Public (Listed)",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "The Essential Internet Infrastructure Powering Independent Commerce Worldwide",
+    executiveSummary: "Shopify powers over 2 million merchants across 175 countries, facilitating more than $230B in annual Gross Merchandise Volume (GMV). Provides complete online storefronts, integrated payments (Shop Pay), point-of-sale hardware, and intelligent fulfillment routing.",
+    investmentThesis: "Shopify is the premier anti-Amazon commerce alternative for direct-to-consumer and enterprise brands. Shop Pay conversion dominance and rapid enterprise B2B expansion drive consistent top-line growth.",
+    keyCustomers: ["Gymshark", "Heinz", "Netflix Shop", "Crate & Barrel", "Allbirds"],
+    techStack: ["Ruby on Rails", "TypeScript", "GraphQL", "Go", "MySQL", "GCP Cloud"],
+    patentsCount: 180,
+    financials: {
+      arr: 8200.0,
+      revenueLTM: 7800.0,
+      revenueGrowthYoY: 23.0,
+      grossMargin: 51.0,
+      ebitdaLTM: 1200.0,
+      ebitdaMargin: 15.4,
+      fcfLTM: 1100.0,
+      ruleOf40: 38.4,
+      netDollarRetention: 116.0,
+      cacPaybackMonths: 12.0,
+      ltvCac: 5.8,
+      customerCount: 2100000,
+      top3CustomerConcentration: 2.5,
+    },
+    valuation: {
+      evArrMultiple: 12.0,
+      evEbitdaMultiple: 78.0,
+      targetEnterpriseValue: 98400.0,
+      dcfImpliedEv: 94000.0,
+      precedentTransactionMultiple: 13.0,
+      suggestedOfferRange: { low: 92000.0, midpoint: 98400.0, high: 105000.0 },
+    },
+    strategicFit: {
+      overallScore: 94,
+      techStackSynergy: 93,
+      marketExpansion: 97,
+      culturalCompatibility: 93,
+      talentIPRetention: 94,
+      potentialSynergiesRunRateM: 450.0,
+    },
+    logoColor: "#95bf47",
+    logoAccent: "#a3e635",
+  },
+  amazon: {
+    name: "Amazon.com, Inc.",
+    codeName: "Project PrimeFlow",
+    sector: "Supply Chain & Logistics",
+    subSector: "Hyperscale Robotic Logistics, E-Commerce Infrastructure & AWS Cloud",
+    headquarters: { city: "Seattle, WA", country: "United States", region: "North America" },
+    ownership: "Public (Listed)",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "The Global Benchmark in Automated Fulfillment Logistics, E-Commerce & Cloud",
+    executiveSummary: "Amazon operates the most sophisticated robotic fulfillment and logistics network globally, processing billions of packages annually with same-day and next-day delivery, paired with AWS cloud computing and advertising platforms.",
+    investmentThesis: "Unrivaled logistics footprint comprising hundreds of fulfillment centers and proprietary air/ground fleet creates an insurmountable competitive moat, monetized through high-margin third-party seller services and AWS.",
+    keyCustomers: ["300M+ Active Consumers", "Global Enterprise Sellers", "Fortune 500 AWS Clients"],
+    techStack: ["Java", "C++", "Python", "AWS Native Architecture", "Rust", "DynamoDB"],
+    patentsCount: 15200,
+    financials: {
+      arr: 620000.0,
+      revenueLTM: 604000.0,
+      revenueGrowthYoY: 11.5,
+      grossMargin: 48.0,
+      ebitdaLTM: 112000.0,
+      ebitdaMargin: 18.5,
+      fcfLTM: 48000.0,
+      ruleOf40: 30.0,
+      netDollarRetention: 115.0,
+      cacPaybackMonths: 6.0,
+      ltvCac: 9.0,
+      customerCount: 310000000,
+      top3CustomerConcentration: 1.0,
+    },
+    valuation: {
+      evArrMultiple: 3.4,
+      evEbitdaMultiple: 18.8,
+      targetEnterpriseValue: 2108000.0,
+      dcfImpliedEv: 2050000.0,
+      precedentTransactionMultiple: 3.6,
+      suggestedOfferRange: { low: 2000000.0, midpoint: 2108000.0, high: 2250000.0 },
+    },
+    strategicFit: {
+      overallScore: 99,
+      techStackSynergy: 98,
+      marketExpansion: 99,
+      culturalCompatibility: 94,
+      talentIPRetention: 98,
+      potentialSynergiesRunRateM: 4500.0,
+    },
+    logoColor: "#ff9900",
+    logoAccent: "#f59e0b",
+  },
+  microsoft: {
+    name: "Microsoft Corporation",
+    codeName: "Project HyperscaleAI",
+    sector: "Enterprise AI",
+    subSector: "Hyperscale Cloud (Azure), Enterprise Generative AI (Copilot) & Productivity",
+    headquarters: { city: "Redmond, WA", country: "United States", region: "North America" },
+    ownership: "Public (Listed)",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "Global Pioneer in Cloud Infrastructure, Enterprise Computing & Generative AI Systems",
+    executiveSummary: "Microsoft powers the world’s enterprise productivity through Azure cloud infrastructure, Microsoft 365 Copilot, GitHub, LinkedIn, and exclusive partnership with OpenAI for commercial AI models.",
+    investmentThesis: "Pervasive enterprise presence across every Fortune 500 company, multi-decade software contracts, and market-leading positions in cloud computing, cybersecurity, and enterprise generative AI.",
+    keyCustomers: ["95% of Fortune 500", "US Department of Defense", "Global Tier-1 Banks"],
+    techStack: ["C#", "TypeScript", "C++", "Python", "Azure Hyperscale Cloud", "SQL Server"],
+    patentsCount: 42000,
+    financials: {
+      arr: 255000.0,
+      revenueLTM: 245000.0,
+      revenueGrowthYoY: 15.5,
+      grossMargin: 70.0,
+      ebitdaLTM: 125000.0,
+      ebitdaMargin: 51.0,
+      fcfLTM: 74000.0,
+      ruleOf40: 66.5,
+      netDollarRetention: 120.0,
+      cacPaybackMonths: 7.0,
+      ltvCac: 11.0,
+      customerCount: 15000000,
+      top3CustomerConcentration: 1.5,
+    },
+    valuation: {
+      evArrMultiple: 12.2,
+      evEbitdaMultiple: 24.8,
+      targetEnterpriseValue: 3111000.0,
+      dcfImpliedEv: 3050000.0,
+      precedentTransactionMultiple: 12.8,
+      suggestedOfferRange: { low: 2950000.0, midpoint: 3111000.0, high: 3300000.0 },
+    },
+    strategicFit: {
+      overallScore: 99,
+      techStackSynergy: 99,
+      marketExpansion: 99,
+      culturalCompatibility: 95,
+      talentIPRetention: 98,
+      potentialSynergiesRunRateM: 5200.0,
+    },
+    logoColor: "#00a4ef",
+    logoAccent: "#38bdf8",
+  },
+  nvidia: {
+    name: "NVIDIA Corporation",
+    codeName: "Project BlackWell",
+    sector: "Enterprise AI",
+    subSector: "Accelerated GPU Compute, CUDA Software Platform & AI Data Center Systems",
+    headquarters: { city: "Santa Clara, CA", country: "United States", region: "North America" },
+    ownership: "Public (Listed)",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "The Engine of the Global Generative AI Revolution & Accelerated Computing Platform",
+    executiveSummary: "Nvidia is the undisputed hardware and software architect of the modern AI era, providing GPUs (Blackwell, Hopper), networking (Quantum InfiniBand), and the proprietary CUDA software platform powering nearly all global AI training and inference.",
+    investmentThesis: "Near-monopoly market share in AI accelerator chips with an impenetrable CUDA software development moat, 75%+ gross margins, and multi-year data center demand visibility.",
+    keyCustomers: ["Microsoft", "Meta", "Amazon", "Alphabet", "OpenAI", "Tesla"],
+    techStack: ["CUDA", "C++", "Python", "NVLink", "TensorRT", "InfiniBand"],
+    patentsCount: 18500,
+    financials: {
+      arr: 122000.0,
+      revenueLTM: 115000.0,
+      revenueGrowthYoY: 122.0,
+      grossMargin: 75.0,
+      ebitdaLTM: 72000.0,
+      ebitdaMargin: 62.6,
+      fcfLTM: 60000.0,
+      ruleOf40: 184.6,
+      netDollarRetention: 145.0,
+      cacPaybackMonths: 4.0,
+      ltvCac: 18.0,
+      customerCount: 45000,
+      top3CustomerConcentration: 19.0,
+    },
+    valuation: {
+      evArrMultiple: 28.0,
+      evEbitdaMultiple: 47.4,
+      targetEnterpriseValue: 3416000.0,
+      dcfImpliedEv: 3300000.0,
+      precedentTransactionMultiple: 29.0,
+      suggestedOfferRange: { low: 3200000.0, midpoint: 3416000.0, high: 3600000.0 },
+    },
+    strategicFit: {
+      overallScore: 99,
+      techStackSynergy: 99,
+      marketExpansion: 99,
+      culturalCompatibility: 93,
+      talentIPRetention: 99,
+      potentialSynergiesRunRateM: 6000.0,
+    },
+    logoColor: "#76b900",
+    logoAccent: "#84cc16",
+  },
+  tesla: {
+    name: "Tesla, Inc.",
+    codeName: "Project OptimusDrive",
+    sector: "CleanTech & Energy",
+    subSector: "Autonomous Electric Vehicles, Full Self-Driving AI & Megapack Energy Storage",
+    headquarters: { city: "Austin, TX", country: "United States", region: "North America" },
+    ownership: "Public (Listed)",
+    dealReadiness: "Approachable (Warm Intro)",
+    tagline: "Accelerating the World’s Transition to Sustainable Energy, Robotics & Autonomous AI",
+    executiveSummary: "Tesla designs, manufactures, and deploys high-volume electric vehicles, stationary utility battery storage systems (Megapack), and end-to-end vision neural networks for Full Self-Driving (FSD) and humanoid robotics (Optimus).",
+    investmentThesis: "Unrivaled manufacturing cost efficiency, industry-leading vertical integration in battery software and power electronics, and massive scale real-world data collection for autonomous robotics.",
+    keyCustomers: ["Millions of Global Drivers", "Global Utility Grid Operators", "Commercial Fleet Owners"],
+    techStack: ["Python", "C++", "Rust", "PyTorch", "Custom Dojo Silicon", "Embedded Linux"],
+    patentsCount: 4800,
+    financials: {
+      arr: 98000.0,
+      revenueLTM: 95000.0,
+      revenueGrowthYoY: 9.0,
+      grossMargin: 18.0,
+      ebitdaLTM: 14000.0,
+      ebitdaMargin: 14.7,
+      fcfLTM: 6500.0,
+      ruleOf40: 23.7,
+      netDollarRetention: 108.0,
+      cacPaybackMonths: 8.0,
+      ltvCac: 7.2,
+      customerCount: 6500000,
+      top3CustomerConcentration: 1.5,
+    },
+    valuation: {
+      evArrMultiple: 9.2,
+      evEbitdaMultiple: 64.4,
+      targetEnterpriseValue: 901600.0,
+      dcfImpliedEv: 870000.0,
+      precedentTransactionMultiple: 9.8,
+      suggestedOfferRange: { low: 850000.0, midpoint: 901600.0, high: 960000.0 },
+    },
+    strategicFit: {
+      overallScore: 96,
+      techStackSynergy: 96,
+      marketExpansion: 97,
+      culturalCompatibility: 90,
+      talentIPRetention: 95,
+      potentialSynergiesRunRateM: 2100.0,
+    },
+    logoColor: "#e82127",
+    logoAccent: "#ef4444",
+  },
+
 };
 
-/**
- * AI Dynamic Company Intelligence Synthesizer
- * Given ANY company query, domain, or name, generates an institutional-grade TargetCompany object.
- */
+type TargetRegion = 'North America' | 'EMEA' | 'APAC' | 'LATAM';
+
+const KNOWN_COMPANY_LOCATIONS: Record<string, { city: string; country: string; region: TargetRegion }> = {
+  microsoft: { city: 'Redmond, WA', country: 'United States', region: 'North America' },
+  apple: { city: 'Cupertino, CA', country: 'United States', region: 'North America' },
+  google: { city: 'Mountain View, CA', country: 'United States', region: 'North America' },
+  alphabet: { city: 'Mountain View, CA', country: 'United States', region: 'North America' },
+  amazon: { city: 'Seattle, WA', country: 'United States', region: 'North America' },
+  meta: { city: 'Menlo Park, CA', country: 'United States', region: 'North America' },
+  facebook: { city: 'Menlo Park, CA', country: 'United States', region: 'North America' },
+  nvidia: { city: 'Santa Clara, CA', country: 'United States', region: 'North America' },
+  tesla: { city: 'Austin, TX', country: 'United States', region: 'North America' },
+  netflix: { city: 'Los Gatos, CA', country: 'United States', region: 'North America' },
+  salesforce: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  adobe: { city: 'San Jose, CA', country: 'United States', region: 'North America' },
+  oracle: { city: 'Austin, TX', country: 'United States', region: 'North America' },
+  cisco: { city: 'San Jose, CA', country: 'United States', region: 'North America' },
+  ibm: { city: 'Armonk, NY', country: 'United States', region: 'North America' },
+  intel: { city: 'Santa Clara, CA', country: 'United States', region: 'North America' },
+  amd: { city: 'Santa Clara, CA', country: 'United States', region: 'North America' },
+  servicenow: { city: 'Santa Clara, CA', country: 'United States', region: 'North America' },
+  workday: { city: 'Pleasanton, CA', country: 'United States', region: 'North America' },
+  intuit: { city: 'Mountain View, CA', country: 'United States', region: 'North America' },
+  uber: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  airbnb: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  zoom: { city: 'San Jose, CA', country: 'United States', region: 'North America' },
+  palantir: { city: 'Denver, CO', country: 'United States', region: 'North America' },
+  snowflake: { city: 'Bozeman, MT', country: 'United States', region: 'North America' },
+  crowdstrike: { city: 'Austin, TX', country: 'United States', region: 'North America' },
+  datadog: { city: 'New York, NY', country: 'United States', region: 'North America' },
+  cloudflare: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  gitlab: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  elastic: { city: 'New York, NY', country: 'United States', region: 'North America' },
+  okta: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  zscaler: { city: 'San Jose, CA', country: 'United States', region: 'North America' },
+  sentinelone: { city: 'New York, NY', country: 'United States', region: 'North America' },
+  snyk: { city: 'Boston, MA', country: 'United States', region: 'North America' },
+  paloalto: { city: 'Santa Clara, CA', country: 'United States', region: 'North America' },
+  panw: { city: 'Santa Clara, CA', country: 'United States', region: 'North America' },
+  mongodb: { city: 'New York, NY', country: 'United States', region: 'North America' },
+  twilio: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  hubspot: { city: 'Cambridge, MA', country: 'United States', region: 'North America' },
+  shopify: { city: 'Ottawa, ON', country: 'Canada', region: 'North America' },
+  spotify: { city: 'Stockholm', country: 'Sweden', region: 'EMEA' },
+  atlassian: { city: 'Sydney', country: 'Australia', region: 'APAC' },
+  canva: { city: 'Sydney', country: 'Australia', region: 'APAC' },
+  stripe: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  wiz: { city: 'New York, NY', country: 'United States', region: 'North America' },
+  openai: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  anthropic: { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+  spacex: { city: 'Starbase, TX', country: 'United States', region: 'North America' },
+  infosys: { city: 'Bengaluru, Karnataka', country: 'India', region: 'APAC' },
+  tcs: { city: 'Mumbai, Maharashtra', country: 'India', region: 'APAC' },
+  tataconsultancy: { city: 'Mumbai, Maharashtra', country: 'India', region: 'APAC' },
+  wipro: { city: 'Bengaluru, Karnataka', country: 'India', region: 'APAC' },
+  hcl: { city: 'Noida, Uttar Pradesh', country: 'India', region: 'APAC' },
+  hcltech: { city: 'Noida, Uttar Pradesh', country: 'India', region: 'APAC' },
+  techmahindra: { city: 'Pune, Maharashtra', country: 'India', region: 'APAC' },
+  reliance: { city: 'Mumbai, Maharashtra', country: 'India', region: 'APAC' },
+  jio: { city: 'Mumbai, Maharashtra', country: 'India', region: 'APAC' },
+  tatamotors: { city: 'Mumbai, Maharashtra', country: 'India', region: 'APAC' },
+  hdfc: { city: 'Mumbai, Maharashtra', country: 'India', region: 'APAC' },
+  icici: { city: 'Mumbai, Maharashtra', country: 'India', region: 'APAC' },
+  zomato: { city: 'Gurugram, Haryana', country: 'India', region: 'APAC' },
+  swiggy: { city: 'Bengaluru, Karnataka', country: 'India', region: 'APAC' },
+  paytm: { city: 'Noida, Uttar Pradesh', country: 'India', region: 'APAC' },
+  razorpay: { city: 'Bengaluru, Karnataka', country: 'India', region: 'APAC' },
+  ola: { city: 'Bengaluru, Karnataka', country: 'India', region: 'APAC' },
+  zerodha: { city: 'Bengaluru, Karnataka', country: 'India', region: 'APAC' },
+  cred: { city: 'Bengaluru, Karnataka', country: 'India', region: 'APAC' },
+  freshworks: { city: 'San Mateo, CA', country: 'United States', region: 'North America' },
+};
+
+function lookupHeadquarters(cleanKey: string): { city: string; country: string; region: TargetRegion } {
+  for (const [key, loc] of Object.entries(KNOWN_COMPANY_LOCATIONS)) {
+    if (cleanKey.includes(key) || key.includes(cleanKey)) {
+      return loc;
+    }
+  }
+  return { city: 'San Francisco, CA', country: 'United States', region: 'North America' };
+}
+
+
+export function inferCompanySector(query: string, sectorOverride?: Sector): {
+  sector: Sector;
+  subSector: string;
+  tagline: string;
+  summary: string;
+  thesis: string;
+} {
+  const q = query.toLowerCase();
+
+  if (
+    q.includes("swiggy") || q.includes("zomato") || q.includes("blinkit") || q.includes("zepto") ||
+    q.includes("instamart") || q.includes("doordash") || q.includes("delivery") || q.includes("deliver") ||
+    q.includes("food") || q.includes("grocery") || q.includes("logistics") || q.includes("freight") ||
+    q.includes("shipping") || q.includes("supply chain") || q.includes("warehouse") || q.includes("fulfillment") ||
+    q.includes("mobility") || q.includes("rideshare") || q.includes("fleet") || q.includes("uber") ||
+    q.includes("lyft") || q.includes("ola")
+  ) {
+    return {
+      sector: "Supply Chain & Logistics",
+      subSector: "Hyperlocal On-Demand Logistics, Quick Commerce & Urban Delivery Network",
+      tagline: "Leading On-Demand Convenience, Quick-Commerce & Hyperlocal Logistics Platform",
+      summary: `${query.trim()} operates an advanced on-demand delivery and hyperlocal logistics network. Its technology stack unifies dynamic order batching, predictive courier dispatch algorithms, and high-density dark store inventory management to provide rapid sub-30 minute fulfillment.`,
+      thesis: `Acquiring ${query.trim()} delivers dominant platform scale in urban logistics and quick-commerce fulfillment. High consumer order frequency, dense driver network liquidity, and proprietary route optimization create an impenetrable local distribution moat.`
+    };
+  }
+
+  if (
+    q.includes("pay") || q.includes("fintech") || q.includes("bank") || q.includes("credit") || q.includes("phonepe") || q.includes("bharatpe") || q.includes("paytm") || q.includes("groww") ||
+    q.includes("card") || q.includes("lending") || q.includes("broker") || q.includes("invest") ||
+    q.includes("wealth") || q.includes("crypto") || q.includes("checkout") || q.includes("pos") ||
+    q.includes("wallet") || q.includes("upi") || q.includes("razorpay") || q.includes("stripe")
+  ) {
+    return {
+      sector: "FinTech & Payments",
+      subSector: "High-Throughput Financial Rails, Payment Orchestration & Digital Transaction Infrastructure",
+      tagline: "Enterprise Financial Infrastructure, Unified Payment Gateways & Banking APIs",
+      summary: `${query.trim()} operates enterprise-grade digital financial rails. The platform unifies programmatic card processing, automated ISO 20022 messaging, multi-currency treasury settlement, and AI-driven fraud detection with sub-100ms transaction finality.`,
+      thesis: `Acquisition of ${query.trim()} accelerates market dominance across mission-critical financial infrastructure, capturing high-margin payment volume and unlocking extensive cross-sell opportunities across corporate treasury accounts.`
+    };
+  }
+
+  if (
+    q.includes("security") || q.includes("cyber") || q.includes("auth") || q.includes("threat") ||
+    q.includes("firewall") || q.includes("zero trust") || q.includes("endpoint") || q.includes("edr") ||
+    q.includes("siem") || q.includes("soc") || q.includes("shield") || q.includes("protect") || q.includes("guard")
+  ) {
+    return {
+      sector: "Cybersecurity",
+      subSector: "AI-Native Threat Prevention, Cloud Security Posture (CSPM) & Zero Trust SASE",
+      tagline: "Next-Generation Autonomous Threat Detection & Cloud Workload Protection",
+      summary: `${query.trim()} engineers a specialized security fabric. Its architecture deploys low-overhead kernel telemetry, continuous least-privilege identity verification, and autonomous vulnerability remediation across hybrid multi-cloud workloads.`,
+      thesis: `Acquiring ${query.trim()} gives undisputed defense dominance in enterprise security, creating an immediate cross-sell catalyst across Global 2000 accounts with high recurring ARR retention.`
+    };
+  }
+
+  if (
+    q.includes("devops") || q.includes("infra") || q.includes("cloud") || q.includes("database") ||
+    q.includes("api") || q.includes("cluster") || q.includes("kubernetes") || q.includes("docker") ||
+    q.includes("observability") || q.includes("monitoring") || q.includes("apm") || q.includes("serverless") ||
+    q.includes("postman") || q.includes("git")
+  ) {
+    return {
+      sector: "DevOps & Cloud Infra",
+      subSector: "Distributed Systems Infrastructure, Cloud Observability & Developer Tooling Platform",
+      tagline: "Mission-Critical Cloud Infrastructure, Scalable Observability & Developer Acceleration",
+      summary: `${query.trim()} architects mission-critical developer and infrastructure tooling. Its distributed systems topology automates cluster state orchestration, runtime cost telemetry, and continuous zero-downtime deployment pipelines.`,
+      thesis: `The acquisition of ${query.trim()} provides critical developer workflow gravity, deep infrastructure stickiness, and expanding consumption-based cloud revenue.`
+    };
+  }
+
+  if (
+    q.includes("health") || q.includes("bio") || q.includes("med") || q.includes("clinical") ||
+    q.includes("pharma") || q.includes("genom") || q.includes("diagnostic") || q.includes("patient") ||
+    q.includes("hospital") || q.includes("doctor") || q.includes("care")
+  ) {
+    return {
+      sector: "HealthTech & Bio",
+      subSector: "Clinical Data Intelligence, Precision Medicine & Healthcare Workflow Telemetry",
+      tagline: "HIPAA-Compliant Clinical Intelligence, Genomic Analytics & Patient Data Orchestration",
+      summary: `${query.trim()} deploys a privacy-preserving clinical data and discovery platform. Its HIPAA-compliant architecture unifies federated machine learning models, longitudinal patient cohort analysis, and accelerated clinical trial telemetry.`,
+      thesis: `Acquiring ${query.trim()} provides high-barrier proprietary clinical datasets, entrenched hospital EHR integrations, and mission-critical life sciences recurring software contracts.`
+    };
+  }
+
+  if (
+    q.includes("energy") || q.includes("clean") || q.includes("solar") || q.includes("battery") ||
+    q.includes("carbon") || q.includes("grid") || q.includes("climate") || q.includes("green") ||
+    q.includes("renew") || q.includes("storage")
+  ) {
+    return {
+      sector: "CleanTech & Energy",
+      subSector: "Industrial Clean Energy Telemetry, Battery Grid Arbitrage & Carbon Accounting",
+      tagline: "Industrial IoT Energy Optimization, Distributed Battery Analytics & Decarbonization",
+      summary: `${query.trim()} develops industrial-scale software dedicated to clean energy assets. The technology stack captures high-frequency energy telemetry across distributed assets, calculating audited Scope 1-3 carbon footprints and optimizing battery grid arbitrage in real time.`,
+      thesis: `Acquiring ${query.trim()} establishes immediate leadership in the global clean energy transition, monetizing high-retention enterprise sustainability and power management software.`
+    };
+  }
+
+  const sec = sectorOverride || "Enterprise AI";
+  return {
+    sector: sec,
+    subSector: `Autonomous ${sec} & Decision Intelligence Engine`,
+    tagline: `Enterprise-Grade Generative AI & Autonomous Workflow Automation`,
+    summary: `${query.trim()} operates an advanced enterprise software platform specialized in ${sec}. Its cloud-native microservices architecture provides automated telemetry, low-latency API integration, and strong customer retention.`,
+    thesis: `Acquisition of ${query.trim()} gives our enterprise suite immediate inorganic market dominance in ${sec}. The asset provides strong ARR accretion and defensible technology moats with high cross-sell synergy potential.`
+  };
+}
+
+
 export function generateCompanyWithAi(query: string, sectorOverride?: Sector): TargetCompany {
   const cleanKey = query.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-  // Check known real-world dictionary first
   for (const [key, knownData] of Object.entries(REAL_WORLD_KNOWLEDGE_BASE)) {
     if (cleanKey.includes(key) || key.includes(cleanKey)) {
       const targetArr = knownData.financials?.arr || 50;
@@ -981,9 +1745,9 @@ export function generateCompanyWithAi(query: string, sectorOverride?: Sector): T
         codeName: knownData.codeName || `Project ${query.slice(0, 4).toUpperCase()}`,
         foundedYear: knownData.foundedYear || 2019,
         headcount: knownData.headcount || Math.round(targetArr * 4),
-        sector: (sectorOverride || knownData.sector || 'Enterprise AI') as Sector,
+        sector: (knownData.sector || sectorOverride || 'Enterprise AI') as Sector,
         subSector: knownData.subSector || `${sectorOverride || 'Enterprise AI'} Platform`,
-        headquarters: knownData.headquarters || { city: 'San Francisco, CA', country: 'United States', region: 'North America' },
+        headquarters: knownData.headquarters || lookupHeadquarters(cleanKey),
         ownership: knownData.ownership || 'VC Series B/C',
         dealReadiness: knownData.dealReadiness || 'Approachable (Warm Intro)',
         tagline: knownData.tagline || `Specialized solutions by ${query}`,
@@ -1045,18 +1809,8 @@ export function generateCompanyWithAi(query: string, sectorOverride?: Sector): T
     }
   }
 
-  // Algorithmic synthesis for ANY unknown company query in the universe!
-  const sectors: Sector[] = [
-    'Enterprise AI',
-    'Cybersecurity',
-    'FinTech & Payments',
-    'HealthTech & Bio',
-    'Supply Chain & Logistics',
-    'CleanTech & Energy',
-    'DevOps & Cloud Infra',
-  ];
-
-  const assignedSector = sectorOverride || sectors[Math.abs(hashString(query)) % sectors.length];
+  const inferred = inferCompanySector(query, sectorOverride);
+  const assignedSector = inferred.sector;
   const targetArr = Math.max(12, Math.round(((Math.abs(hashString(query + '_arr')) % 85) + 15) * 10) / 10);
   const growth = Math.round(35 + (Math.abs(hashString(query + '_growth')) % 55));
   const ebitdaMargin = Math.round(((Math.abs(hashString(query + '_ebitda')) % 30) - 5));
@@ -1077,17 +1831,13 @@ export function generateCompanyWithAi(query: string, sectorOverride?: Sector): T
     foundedYear: 2020 + (Math.abs(hashString(query)) % 3),
     headcount: Math.round(targetArr * 4.2),
     sector: assignedSector,
-    subSector: `Autonomous ${assignedSector} & Data Intelligence`,
-    headquarters: {
-      city: 'San Francisco, CA',
-      country: 'United States',
-      region: 'North America',
-    },
+    subSector: inferred.subSector,
+    headquarters: lookupHeadquarters(cleanKey),
     ownership: 'VC Series B/C',
     dealReadiness: 'Approachable (Warm Intro)',
-    tagline: `AI-Accelerated Enterprise Architecture for Next-Generation ${assignedSector}`,
-    executiveSummary: `${query.trim()} has developed an industry-leading software footprint in ${assignedSector}. Its cloud-native microservices architecture provides automated telemetry and high customer retention.`,
-    investmentThesis: `Acquiring ${query.trim()} creates immediate inorganic market share expansion in ${assignedSector}, providing significant ARR accretion and valuable proprietary technology.`,
+    tagline: inferred.tagline,
+    executiveSummary: inferred.summary,
+    investmentThesis: inferred.thesis,
     keyCustomers: ['Fortune 100 Financial Leader', 'Global Enterprise Retailer', 'Tier-1 Healthcare Network'],
     techStack: ['Python', 'Rust', 'TypeScript', 'AWS ParallelCluster', 'PostgreSQL', 'Kubernetes'],
     patentsCount: 5 + (Math.abs(hashString(query)) % 10),
@@ -1186,11 +1936,6 @@ function hashString(str: any): number {
   return hash;
 }
 
-/**
- * AI Natural Language Universe Generator
- * Parses any user prompt (e.g. "Find all AI security companies" or "Top European scale-ups")
- * and synthesizes 5 to 10 matching institutional targets.
- */
 export function generateBatchFromPrompt(prompt: string): TargetCompany[] {
   const p = prompt.toLowerCase();
 
@@ -1204,8 +1949,8 @@ export function generateBatchFromPrompt(prompt: string): TargetCompany[] {
     targetNames = ['Stripe', 'Ramp', 'Plaid', 'Razorpay', 'Adyen', 'Brex', 'Klarna', 'Robinhood'];
     sectorFallback = 'FinTech & Payments';
   } else if (p.includes('india') || p.includes('bengaluru') || p.includes('upi')) {
-    targetNames = ['Razorpay', 'Postman', 'Cred', 'Pine Labs', 'Zerodha', 'Swiggy', 'Freshworks'];
-    sectorFallback = 'FinTech & Payments';
+    targetNames = ['Razorpay', 'Postman', 'Cred', 'Pine Labs', 'Zerodha', 'Swiggy', 'Freshworks', 'Zomato'];
+    sectorFallback = undefined as unknown as Sector;
   } else if (p.includes('europe') || p.includes('emea') || p.includes('paris') || p.includes('london')) {
     targetNames = ['Mistral AI', 'Spotify', 'Adyen', 'Klarna', 'Celonis', 'Supercell', 'DeepL'];
     sectorFallback = 'Enterprise AI';
@@ -1222,7 +1967,6 @@ export function generateBatchFromPrompt(prompt: string): TargetCompany[] {
     targetNames = ['OpenAI', 'Anthropic', 'Databricks', 'Palantir', 'Mistral AI', 'Scale AI', 'Perplexity', 'Hugging Face'];
     sectorFallback = 'Enterprise AI';
   } else {
-    // Arbitrary custom prompt - synthesize 6 thematic companies derived from the query words!
     const cleanWord = prompt.replace(/[^a-zA-Z ]/g, '').trim().split(' ')[0] || 'Alpha';
     const capitalized = cleanWord.charAt(0).toUpperCase() + cleanWord.slice(1);
     targetNames = [
@@ -1238,22 +1982,13 @@ export function generateBatchFromPrompt(prompt: string): TargetCompany[] {
   return targetNames.map((name) => generateCompanyWithAi(name, sectorFallback));
 }
 
-/**
- * Generates an extensive Global Mega-Universe of 40+ institutional companies across all sectors
- */
 export function generateGlobalMegaUniverse(): TargetCompany[] {
   const globalPioneers = [
-    // Enterprise AI
     'OpenAI', 'Anthropic', 'Databricks', 'Palantir', 'Mistral AI', 'Scale AI', 'Figma', 'Notion', 'Canva',
-    // Cybersecurity
     'Wiz', 'CrowdStrike', 'Palo Alto Networks', 'SentinelOne', 'Snyk', 'Cloudflare',
-    // FinTech & Payments
     'Stripe', 'Ramp', 'Plaid', 'Razorpay', 'Adyen', 'Brex', 'Klarna',
-    // DevOps & Cloud Infra
     'Datadog', 'Supabase', 'Snowflake', 'MongoDB', 'Vercel', 'GitLab',
-    // HealthTech & Bio
     'Tempus AI', 'Flatiron Health', 'Veeva Systems', 'Butterfly Network',
-    // CleanTech & Energy
     'Tesla Energy', 'Form Energy', 'Northvolt', 'Redwood Materials'
   ];
 

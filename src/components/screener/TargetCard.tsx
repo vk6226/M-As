@@ -34,7 +34,14 @@ export const TargetCard: React.FC<TargetCardProps> = ({ target }) => {
           {target.name.slice(0, 2).toUpperCase()}
         </div>
         <div style={{ minWidth: 0, flex: 1 }}>
-          <div className="tcard__name">{target.name}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <div className="tcard__name">{target.name}</div>
+            {target.ticker && (
+              <span className="badge badge-accent font-mono" style={{ fontSize: '0.68rem', padding: '1px 5px', borderRadius: 4 }}>
+                {target.ticker}
+              </span>
+            )}
+          </div>
           <div className="tcard__meta">
             <span className="font-mono" style={{ color: '#aab1ff', flexShrink: 0 }}>{target.codeName}</span>
             <span style={{ flexShrink: 0 }}>·</span>

@@ -1,9 +1,3 @@
-/**
- * Production server: serves the built app from dist/ and the live data
- * proxies (/api/sec/*, /api/nse/*). Zero dependencies; Node 20+.
- *
- *   npm run build && npm start        # http://localhost:8080
- */
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -33,7 +27,7 @@ async function serveStatic(req, res) {
   try {
     if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
   } catch {
-    file = join(ROOT, 'index.html'); // SPA fallback
+    file = join(ROOT, 'index.html');
   }
   try {
     let body = await readFile(file);

@@ -1,14 +1,3 @@
-/* ==========================================================================
-   M&A transaction document checklist
-   --------------------------------------------------------------------------
-   Every document typically needed to take a deal from first contact to
-   post-closing, tagged by deal structure, target type and jurisdiction so a
-   checklist can be tailored to a specific transaction.
-
-   This is a practitioner checklist, not legal advice. Requirements change
-   and depend on facts; every deal must be reviewed by qualified counsel in
-   each relevant jurisdiction.
-   ========================================================================== */
 
 export type DealStructure = 'stock-purchase' | 'asset-purchase' | 'merger' | 'tender-offer' | 'scheme' | 'slump-sale' | 'ibc';
 export type Jurisdiction = 'US' | 'UK' | 'EU' | 'IN';
@@ -67,7 +56,6 @@ export interface ChecklistDoc {
   critical?: boolean;
   references?: string[];
   template?: TemplateId;
-  /** When set, the document only applies if every listed condition matches. */
   when?: {
     structures?: DealStructure[];
     jurisdictions?: Jurisdiction[];
@@ -78,7 +66,6 @@ export interface ChecklistDoc {
 }
 
 export const CHECKLIST: ChecklistDoc[] = [
-  /* ---------------- Preparation ---------------- */
   { id: 'eng-fa', phase: 'Preparation', name: 'Financial adviser engagement letter', purpose: 'Scope, fees (retainer and success fee), exclusivity and indemnity for the investment bank or M&A adviser.', owner: 'Both parties' },
   { id: 'eng-legal', phase: 'Preparation', name: 'Legal counsel engagement letters', purpose: 'Engagement of deal counsel and any local counsel in each relevant jurisdiction.', owner: 'Both parties' },
   { id: 'nda', phase: 'Preparation', name: 'Non-disclosure agreement (NDA)', purpose: 'Protects confidential information shared in the process, restricts use to evaluating the deal, and usually includes non-solicitation of employees.', owner: 'Both parties', critical: true, template: 'nda' },
@@ -88,13 +75,11 @@ export const CHECKLIST: ChecklistDoc[] = [
   { id: 'process-letter', phase: 'Preparation', name: 'Process letter', purpose: 'Sets auction rules, bid deadlines and what bids must contain.', owner: 'Seller' },
   { id: 'ic-memo', phase: 'Preparation', name: 'Investment committee memo / board paper', purpose: 'Internal approval to spend money pursuing the deal: thesis, valuation range, risks and synergies.', owner: 'Buyer' },
 
-  /* ---------------- Preliminary terms ---------------- */
   { id: 'ioi', phase: 'Preliminary terms', name: 'Indication of interest (IOI)', purpose: 'Non-binding first-round bid with a valuation range and key assumptions.', owner: 'Buyer' },
   { id: 'loi', phase: 'Preliminary terms', name: 'Letter of intent / term sheet', purpose: 'Non-binding summary of price, structure, consideration, key conditions and timetable, with binding confidentiality, exclusivity and cost provisions.', owner: 'Both parties', critical: true, template: 'loi' },
   { id: 'exclusivity', phase: 'Preliminary terms', name: 'Exclusivity (no-shop) agreement', purpose: 'Seller agrees not to negotiate with other bidders for a set period while the buyer does diligence.', owner: 'Both parties', template: 'exclusivity', when: { targetTypes: ['private'] } },
   { id: 'rule-2-4', phase: 'Preliminary terms', name: 'Possible offer announcement (Rule 2.4) and put-up-or-shut-up deadline', purpose: 'Required if an approach leaks or is announced. Starts the 28-day deadline to announce a firm offer.', owner: 'Both parties', references: ['UK Takeover Code Rules 2.4 and 2.6'], when: { jurisdictions: ['UK'], targetTypes: ['public'] } },
 
-  /* ---------------- Due diligence ---------------- */
   { id: 'dd-request', phase: 'Due diligence', name: 'Due diligence request list', purpose: 'Itemised list of documents and information the buyer needs, organised by workstream.', owner: 'Buyer', critical: true, template: 'dd-request' },
   { id: 'vdr', phase: 'Due diligence', name: 'Virtual data room index', purpose: 'Indexed record of everything disclosed. Later used to define what the buyer is deemed to know.', owner: 'Seller' },
   { id: 'qoe', phase: 'Due diligence', name: 'Quality of earnings (QoE) report', purpose: 'Accounting review of normalised EBITDA, revenue quality, net working capital peg and debt-like items.', owner: 'Advisers', critical: true },
@@ -111,7 +96,6 @@ export const CHECKLIST: ChecklistDoc[] = [
   { id: 'insurance-dd', phase: 'Due diligence', name: 'Insurance review', purpose: 'Existing policies, claims history and whether coverage survives the change of control.', owner: 'Advisers' },
   { id: 'title-dd', phase: 'Due diligence', name: 'Asset title and lien searches', purpose: 'Confirms the seller owns the transferred assets free of liens (UCC searches in the US, charge register in UK/India).', owner: 'Advisers', when: { structures: ['asset-purchase', 'slump-sale'] } },
 
-  /* ---------------- Definitive agreements ---------------- */
   { id: 'spa', phase: 'Definitive agreements', name: 'Share / stock purchase agreement (SPA)', purpose: 'Price and adjustments, representations and warranties, covenants, conditions, indemnities, termination.', owner: 'Both parties', critical: true, when: { structures: ['stock-purchase'] } },
   { id: 'apa', phase: 'Definitive agreements', name: 'Asset purchase agreement (APA)', purpose: 'Defines purchased and excluded assets, assumed and excluded liabilities, price allocation and indemnities.', owner: 'Both parties', critical: true, when: { structures: ['asset-purchase'] } },
   { id: 'merger-agreement', phase: 'Definitive agreements', name: 'Agreement and plan of merger', purpose: 'Merger mechanics, consideration, treatment of equity awards, deal protections (no-shop, fiduciary out, break fees), conditions.', owner: 'Both parties', critical: true, when: { structures: ['merger'] }, references: ['DGCL s.251 (Delaware)'] },
@@ -130,7 +114,6 @@ export const CHECKLIST: ChecklistDoc[] = [
   { id: 'earnout', phase: 'Definitive agreements', name: 'Earn-out schedule', purpose: 'Contingent consideration tied to post-closing performance, with accounting definitions and dispute mechanics.', owner: 'Both parties', when: { targetTypes: ['private'] } },
   { id: 'real-estate', phase: 'Definitive agreements', name: 'Lease assignments and landlord consents', purpose: 'Transfer or consent for leased premises.', owner: 'Seller', when: { structures: ['asset-purchase', 'slump-sale'] } },
 
-  /* ---------------- Regulatory approvals ---------------- */
   { id: 'hsr', phase: 'Regulatory approvals', name: 'HSR premerger notification', purpose: 'Filing with the FTC and DOJ when the size-of-transaction threshold (adjusted every year) is met. Closing waits for the waiting period to end.', owner: 'Both parties', critical: true, references: ['Hart-Scott-Rodino Act, 15 U.S.C. §18a', '16 C.F.R. Parts 801–803'], when: { jurisdictions: ['US'] } },
   { id: 'cfius', phase: 'Regulatory approvals', name: 'CFIUS declaration or notice', purpose: 'National-security review of foreign investment in US businesses. Mandatory for some critical technology, infrastructure and sensitive data deals.', owner: 'Buyer', references: ['31 C.F.R. Parts 800–802'], when: { jurisdictions: ['US'], crossBorder: true } },
   { id: 'sec-8k', phase: 'Regulatory approvals', name: 'Form 8-K announcing the definitive agreement', purpose: 'Item 1.01 disclosure, filed within four business days of signing, with the agreement as an exhibit.', owner: 'Target', references: ['Form 8-K Item 1.01'], when: { jurisdictions: ['US'], targetTypes: ['public'] } },
@@ -153,7 +136,6 @@ export const CHECKLIST: ChecklistDoc[] = [
   { id: 'in-pn3', phase: 'Regulatory approvals', name: 'Government approval under Press Note 3 (2020)', purpose: 'Prior approval for investment by entities from countries sharing a land border with India.', owner: 'Buyer', references: ['DPIIT Press Note 3 (2020)'], when: { jurisdictions: ['IN'], crossBorder: true } },
   { id: 'sector-approvals', phase: 'Regulatory approvals', name: 'Sector regulator change-of-control approvals', purpose: 'Approvals from regulators of banking, insurance, telecom, energy, healthcare or defence businesses where applicable.', owner: 'Buyer' },
 
-  /* ---------------- Corporate approvals ---------------- */
   { id: 'board-buyer', phase: 'Corporate approvals', name: 'Buyer board resolutions', purpose: 'Approves the transaction, the definitive agreement, financing and authorised signatories.', owner: 'Buyer', critical: true, template: 'board-resolution' },
   { id: 'board-target', phase: 'Corporate approvals', name: 'Target / seller board resolutions', purpose: 'Approves the sale, declares it advisable and recommends it to shareholders where required.', owner: 'Target', critical: true, template: 'board-resolution' },
   { id: 'fairness', phase: 'Corporate approvals', name: 'Fairness opinion', purpose: 'Independent adviser\'s opinion that the consideration is fair, from a financial point of view, to shareholders.', owner: 'Advisers', when: { targetTypes: ['public'] } },
@@ -162,7 +144,6 @@ export const CHECKLIST: ChecklistDoc[] = [
   { id: 'warn', phase: 'Corporate approvals', name: 'WARN Act notices', purpose: '60-day notice to employees before qualifying plant closings or mass layoffs connected with the deal.', owner: 'Seller', references: ['Worker Adjustment and Retraining Notification Act, 29 U.S.C. §2101'], when: { jurisdictions: ['US'] } },
   { id: 'tupe', phase: 'Corporate approvals', name: 'TUPE information and consultation', purpose: 'Employees transfer automatically on an asset/business transfer. Employee representatives must be informed and consulted.', owner: 'Both parties', references: ['TUPE Regulations 2006'], when: { jurisdictions: ['UK'], structures: ['asset-purchase'] } },
 
-  /* ---------------- Financing ---------------- */
   { id: 'debt-commitment', phase: 'Financing', name: 'Debt commitment letter and fee letter', purpose: 'Lenders\' commitment to fund the acquisition debt, with conditions aligned to the purchase agreement.', owner: 'Lenders', when: { financed: true } },
   { id: 'equity-commitment', phase: 'Financing', name: 'Equity commitment letter and limited guarantee', purpose: 'Sponsor commitment to fund the equity, and guarantee of any reverse termination fee.', owner: 'Buyer', when: { financed: true } },
   { id: 'credit-agreement', phase: 'Financing', name: 'Credit agreement and security documents', purpose: 'Definitive loan documentation, guarantees and security over the combined group\'s assets.', owner: 'Lenders', when: { financed: true } },
@@ -170,7 +151,6 @@ export const CHECKLIST: ChecklistDoc[] = [
   { id: 'escrow-open-offer', phase: 'Financing', name: 'Open offer escrow account', purpose: 'Deposit of a percentage of the offer consideration in escrow before the detailed public statement.', owner: 'Buyer', references: ['SEBI SAST Regulations 2011, Reg. 17'], when: { jurisdictions: ['IN'], targetTypes: ['public'] } },
   { id: 'payoff', phase: 'Financing', name: 'Payoff letters and lien releases', purpose: 'Existing lenders confirm amounts due and release security on repayment at closing.', owner: 'Seller' },
 
-  /* ---------------- Closing ---------------- */
   { id: 'closing-checklist', phase: 'Closing', name: 'Closing checklist', purpose: 'Master list of every closing deliverable, signatory and status.', owner: 'Advisers', critical: true, template: 'closing-checklist' },
   { id: 'funds-flow', phase: 'Closing', name: 'Funds flow memorandum', purpose: 'Exact payments at closing: seller proceeds, debt payoff, fees, escrow deposits and wire instructions.', owner: 'Both parties', critical: true, template: 'funds-flow' },
   { id: 'closing-certs', phase: 'Closing', name: 'Officer\'s bring-down and secretary\'s certificates', purpose: 'Confirms representations are still true and conditions are met, and certifies resolutions and incumbency.', owner: 'Both parties' },
@@ -180,7 +160,6 @@ export const CHECKLIST: ChecklistDoc[] = [
   { id: 'resignations', phase: 'Closing', name: 'Director and officer resignations', purpose: 'Resignations of outgoing directors and officers effective at closing.', owner: 'Target' },
   { id: 'press', phase: 'Closing', name: 'Announcement press release and communications plan', purpose: 'Agreed public, customer and employee communications.', owner: 'Both parties' },
 
-  /* ---------------- Post-closing ---------------- */
   { id: 'closing-statement', phase: 'Post-closing', name: 'Closing statement and price adjustment', purpose: 'Final net working capital, cash and debt calculation against the agreed peg, and any true-up payment.', owner: 'Buyer', when: { targetTypes: ['private'] } },
   { id: 'sec-201', phase: 'Post-closing', name: 'Form 8-K Item 2.01 and pro forma financials', purpose: 'Completion of the acquisition, with target financial statements and pro forma information under Item 9.01 where significant.', owner: 'Buyer', references: ['Regulation S-X Rules 3-05 and Article 11'], when: { jurisdictions: ['US'] } },
   { id: 'delist', phase: 'Post-closing', name: 'Delisting and deregistration (Form 25 / Form 15)', purpose: 'Removes the target\'s shares from the exchange and ends its SEC reporting obligations.', owner: 'Target', when: { jurisdictions: ['US'], targetTypes: ['public'] } },
@@ -189,7 +168,6 @@ export const CHECKLIST: ChecklistDoc[] = [
   { id: 'indemnity-claims', phase: 'Post-closing', name: 'Indemnity / warranty claim notices', purpose: 'Formal notices for breaches discovered after closing, within the survival periods.', owner: 'Buyer', when: { targetTypes: ['private'] } },
   { id: 'in-post', phase: 'Post-closing', name: 'Post-closing filings with ROC, RBI and stock exchanges', purpose: 'Updated statutory registers and filings (e.g. Form INC-28 for the NCLT order, FC-TRS within 60 days).', owner: 'Target', when: { jurisdictions: ['IN'] } },
 
-  /* ---------------- India-specific ---------------- */
   { id: 'in-pit', phase: 'Preparation', name: 'Board approval and confidentiality for sharing UPSI in diligence', purpose: 'A listed target may share unpublished price-sensitive information for a transaction only with board approval, a confidentiality agreement and a trading restriction on the recipient.', owner: 'Target', critical: true, references: ['SEBI (Prohibition of Insider Trading) Regulations 2015, Reg. 3(4)'], when: { jurisdictions: ['IN'], targetTypes: ['public'] } },
   { id: 'in-dd-mca', phase: 'Due diligence', name: 'MCA / ROC filings review', purpose: 'AOC-4 financial statements, MGT-7 annual returns, charge filings (CHG-1/CHG-9), allotments (PAS-3), director changes (DIR-12) and significant beneficial ownership (BEN-2) from the MCA portal.', owner: 'Advisers', critical: true, references: ['Companies Act 2013'], when: { jurisdictions: ['IN'] } },
   { id: 'in-dd-tax', phase: 'Due diligence', name: 'Indian tax structuring memo', purpose: 'Capital gains and withholding on the price, carry-forward of losses after a change in shareholding, tax neutrality of amalgamations and demergers, slump-sale computation, and the need for a tax clearance on asset transfers during pending tax proceedings.', owner: 'Advisers', critical: true, references: ['Income-tax Act, 2025 (successor to the 1961 Act from 1 April 2026; confirm current section numbers)'], when: { jurisdictions: ['IN'] } },
@@ -211,7 +189,6 @@ export const CHECKLIST: ChecklistDoc[] = [
   { id: 'in-mps', phase: 'Post-closing', name: 'Minimum public shareholding compliance', purpose: 'If the buyer\'s holding exceeds 75% after the open offer, public shareholding must be restored to at least 25% within the permitted period, or the company delisted.', owner: 'Buyer', references: ['Securities Contracts (Regulation) Rules 1957, Rule 19A', 'SEBI SAST Regulations 2011, Reg. 7(4)'], when: { jurisdictions: ['IN'], targetTypes: ['public'] } },
   { id: 'in-delisting', phase: 'Post-closing', name: 'Delisting offer (if taking the company private)', purpose: 'Board and shareholder approvals, in-principle exchange approval, and a reverse book-building or fixed-price delisting offer.', owner: 'Buyer', references: ['SEBI (Delisting of Equity Shares) Regulations 2021'], when: { jurisdictions: ['IN'], targetTypes: ['public'] } },
 
-  /* ---------------- IBC resolution plans (India) ---------------- */
   { id: 'ibc-eoi', phase: 'Preliminary terms', name: 'Expression of interest (Form G response)', purpose: 'Response to the resolution professional\'s invitation, with eligibility documents and net-worth criteria.', owner: 'Buyer', critical: true, references: ['IBBI (Insolvency Resolution Process for Corporate Persons) Regulations 2016, Reg. 36A'], when: { structures: ['ibc'] } },
   { id: 'ibc-29a', phase: 'Due diligence', name: 'Section 29A eligibility affidavit', purpose: 'Undertaking that the resolution applicant and its connected persons are not disqualified (e.g. wilful defaulters, NPA-related persons).', owner: 'Buyer', critical: true, references: ['Insolvency and Bankruptcy Code 2016 s.29A'], when: { structures: ['ibc'] } },
   { id: 'ibc-ir', phase: 'Due diligence', name: 'Information memorandum and virtual data room review', purpose: 'Review of the information memorandum prepared by the resolution professional, which replaces seller warranties.', owner: 'Buyer', references: ['IBC 2016 s.29'], when: { structures: ['ibc'] } },
@@ -242,7 +219,6 @@ export function tailorChecklist(cfg: DealConfig): ChecklistDoc[] {
   });
 }
 
-/* ---------------- Due diligence request list ---------------- */
 export const DD_REQUEST_LIST: { area: string; items: string[] }[] = [
   {
     area: 'Corporate and capitalisation',

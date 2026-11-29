@@ -45,23 +45,18 @@ export function calculateSynergyModel(
   const acquirerRevenue = acquirer.annualRevenueM;
   const acquirerEbitda = (acquirer.annualRevenueM * acquirer.ebitdaMargin) / 100;
 
-  // Synergies
-  // Revenue cross-sell: applied to target revenue base + acquirer relevant base
   const revenueSynergyM = targetRevenue * (sim.crossSellUptakePct / 100) + targetRevenue * (sim.pricingPowerIncreasePct / 100);
   
-  // Cost synergies: COGS optimization + SG&A reduction
   const targetCogs = targetRevenue * (1 - target.financials.grossMargin / 100);
   const targetSga = targetRevenue - targetCogs - targetEbitda;
   const costSynergyM = Math.max(0, targetCogs * (sim.cogsSavingsPct / 100) + targetSga * (sim.sgaConsolidationPct / 100));
 
-  const totalRunRateSynergyM = revenueSynergyM * 0.7 + costSynergyM; // ~70% flow-through on revenue synergies to EBITDA
+  const totalRunRateSynergyM = revenueSynergyM * 0.7 + costSynergyM;
 
-  // Pro forma combined
   const postDealCombinedRevenueM = acquirerRevenue + targetRevenue + revenueSynergyM;
   const postDealCombinedEbitdaM = acquirerEbitda + targetEbitda + totalRunRateSynergyM;
   const postDealCombinedEbitdaMargin = (postDealCombinedEbitdaM / postDealCombinedRevenueM) * 100;
 
-  // Financing breakdown
   const purchasePriceM = target.valuation.targetEnterpriseValue;
   const cashUtilizedM = purchasePriceM * (sim.dealFinancing.cashPct / 100);
   const debtIncurredM = purchasePriceM * (sim.dealFinancing.debtPct / 100);
@@ -69,9 +64,8 @@ export function calculateSynergyModel(
 
   const annualInterestCostM = debtIncurredM * (sim.dealFinancing.debtInterestRatePct / 100);
 
-  // Accretion / Dilution estimation (Tax-adjusted at standard 21% US corporate rate)
   const corporateTaxRate = 0.21;
-  const acquirerStandaloneNetIncome = acquirerEbitda * 0.75 * (1 - corporateTaxRate); // rough proxy: D&A ~25%
+  const acquirerStandaloneNetIncome = acquirerEbitda * 0.75 * (1 - corporateTaxRate);
   const targetStandaloneNetIncome = (targetEbitda > 0 ? targetEbitda * 0.8 : targetEbitda) * (1 - corporateTaxRate);
   const postTaxSynergies = totalRunRateSynergyM * (1 - corporateTaxRate);
   const postTaxInterestCost = annualInterestCostM * (1 - corporateTaxRate);
@@ -79,7 +73,6 @@ export function calculateSynergyModel(
   const proFormaCombinedNetIncome =
     acquirerStandaloneNetIncome + targetStandaloneNetIncome + postTaxSynergies - postTaxInterestCost;
   
-  // Equity dilution adjustment
   const acquirerSharePriceProxy = 100;
   const acquirerBaseShares = acquirer.marketCapM / acquirerSharePriceProxy;
   const newSharesIssued = equityIssuedM / acquirerSharePriceProxy;
@@ -89,12 +82,10 @@ export function calculateSynergyModel(
   const proFormaEps = proFormaCombinedNetIncome / proFormaShares;
   const estimatedNetIncomeAccretionPct = ((proFormaEps - standaloneEps) / standaloneEps) * 100;
 
-  // Leverage
   const currentAcquirerNetDebt = Math.max(0, 450 - acquirer.cashAndEquivalentsM);
   const proFormaNetDebt = currentAcquirerNetDebt + debtIncurredM + cashUtilizedM;
   const proFormaNetDebtToEbitda = proFormaNetDebt / Math.max(1, postDealCombinedEbitdaM);
 
-  // Post-Synergy Effective Multiple
   const postSynergyEffectiveMultiple =
     purchasePriceM / Math.max(1, targetEbitda + totalRunRateSynergyM);
 

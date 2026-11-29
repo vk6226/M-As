@@ -8,7 +8,6 @@ interface Props {
   className?: string;
 }
 
-/** Counts up from 0 to `value` the first time it scrolls into view, then tweens between later values. */
 export const AnimatedNumber: React.FC<Props> = ({ value, format = (n) => Math.round(n).toString(), duration = 1.4, className }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });

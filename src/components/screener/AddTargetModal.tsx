@@ -7,16 +7,12 @@ import {
   Sparkles, 
   Upload, 
   PlusCircle, 
-  Database, 
   FileText, 
   Download, 
   Check, 
   AlertCircle, 
-  Globe, 
   Building2, 
   ArrowRight,
-  Cpu,
-  Layers,
   Zap
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -24,16 +20,14 @@ import { generateCompanyWithAi, generateGlobalMegaUniverse } from '../../utils/a
 
 export const AddTargetModal: React.FC = () => {
   const { isAddTargetOpen, setIsAddTargetOpen, addTarget, importTargets, showToast } = useDealflow();
-  const [activeTab, setActiveTab] = useState<'ai-profiler' | 'manual' | 'csv' | 'api-feeds'>('ai-profiler');
+  const [activeTab, setActiveTab] = useState<'ai-profiler' | 'manual' | 'csv'>('ai-profiler');
 
-  // AI Profiler State
   const [aiCompanyName, setAiCompanyName] = useState('');
   const [aiSector, setAiSector] = useState<Sector>('Cybersecurity');
   const [aiTagline, setAiTagline] = useState('');
   const [aiArrEstimate, setAiArrEstimate] = useState(35);
   const [isGenerating, setIsGenerating] = useState(false);
 
-  // Manual Form State
   const [name, setName] = useState('');
   const [codeName, setCodeName] = useState('');
   const [sector, setSector] = useState<Sector>('Enterprise AI');
@@ -52,7 +46,6 @@ export const AddTargetModal: React.FC = () => {
 
   if (!isAddTargetOpen) return null;
 
-  // Handle AI Target Synthesis
   const handleGenerateAiTarget = () => {
     if (!aiCompanyName.trim()) {
       showToast('warning', 'Missing Name', 'Please enter a target company name.');
@@ -70,7 +63,6 @@ export const AddTargetModal: React.FC = () => {
       try {
         confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } });
       } catch (e) {
-        // ignore
       }
     }, 600);
   };
@@ -87,12 +79,10 @@ export const AddTargetModal: React.FC = () => {
       try {
         confetti({ particleCount: 140, spread: 100, origin: { y: 0.5 } });
       } catch (e) {
-        // ignore
       }
     }, 800);
   };
 
-  // Handle Manual Target Creation
   const handleManualSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
@@ -120,8 +110,8 @@ export const AddTargetModal: React.FC = () => {
       ownership,
       dealReadiness: readiness,
       tagline: tagline.trim() || `Enterprise platform in ${sector}`,
-      executiveSummary: `${name.trim()} provides high-value capabilities in ${sector}.`,
-      investmentThesis: `Strategic acquisition targets strong accretion and footprint expansion in ${subSector}.`,
+      executiveSummary: `${name.trim()} provides high-value proprietary capabilities in ${subSector || sector}. Operating as a ${readiness.toLowerCase()} asset, it delivers automated workflow integration with ${targetArr ? `$${targetArr}M in ARR` : 'strong baseline ARR'} growing at ${growth}% YoY.`,
+      investmentThesis: `Acquiring ${name.trim()} directly expands our corporate presence within ${sector}. The transaction delivers immediate inorganic scale, strong customer retention, and attractive cross-sell margin expansion.`,
       keyCustomers: ['Enterprise Account 1', 'Global Tech Co', 'Mid-Market Partner'],
       techStack: ['Python', 'TypeScript', 'AWS Cloud', 'PostgreSQL'],
       patentsCount: 4,
@@ -194,7 +184,6 @@ export const AddTargetModal: React.FC = () => {
     setIsAddTargetOpen(false);
   };
 
-  // Handle CSV Upload
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -210,7 +199,6 @@ export const AddTargetModal: React.FC = () => {
         }
 
         const newImportedTargets: TargetCompany[] = [];
-        // Skip header
         for (let i = 1; i < lines.length; i++) {
           const cols = lines[i].split(',').map((c) => c.replace(/^"|"$/g, '').trim());
           if (cols.length < 5) continue;
@@ -239,8 +227,8 @@ export const AddTargetModal: React.FC = () => {
             ownership: 'VC Series B/C',
             dealReadiness: 'Approachable (Warm Intro)',
             tagline: `Imported target company in ${targetSector}`,
-            executiveSummary: `${companyName} is an enterprise target sourced via bulk import.`,
-            investmentThesis: `Strategic fit within ${targetSector} portfolio.`,
+            executiveSummary: `${companyName} delivers specialized enterprise technology in ${targetSector}. The company demonstrates a solid operational profile with $${targetArr}M in ARR, ${targetGrowth}% YoY top-line expansion, and an established client base.`,
+            investmentThesis: `Inorganic asset acquisition of ${companyName} establishes an immediate category foothold in ${targetSector}, driving customer cross-sell and accelerating software synergy run-rates.`,
             keyCustomers: ['Enterprise Client A', 'Partner B'],
             techStack: ['Python', 'TypeScript', 'AWS'],
             patentsCount: 3,
@@ -297,7 +285,6 @@ export const AddTargetModal: React.FC = () => {
           try {
             confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } });
           } catch (e) {
-            // ignore
           }
         } else {
           showToast('warning', 'Parsing Failed', 'Could not parse company rows from CSV.');
@@ -351,14 +338,11 @@ export const AddTargetModal: React.FC = () => {
               { value: 'ai-profiler', label: 'AI profile', icon: <Sparkles size={14} /> },
               { value: 'manual', label: 'Manual entry', icon: <PlusCircle size={14} /> },
               { value: 'csv', label: 'CSV / JSON import', icon: <Upload size={14} /> },
-              { value: 'api-feeds', label: 'Data feeds', icon: <Database size={14} /> },
             ]}
           />
         </div>
 
-        {/* Tab Content */}
         <div key={activeTab} className="tab-panel" style={{ padding: '28px', overflowY: 'auto' }}>
-          {/* TAB 1: AI INSTANT COMPANY PROFILER */}
           {activeTab === 'ai-profiler' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div style={{
@@ -387,7 +371,6 @@ export const AddTargetModal: React.FC = () => {
                     onChange={(e) => setAiCompanyName(e.target.value)}
                     className="input-text"
                   />
-                  {/* Quick Real-World Presets */}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
                     <span style={{ fontSize: '0.7rem', color: 'var(--text-subtle)' }}>Examples</span>
                     {['OpenAI', 'Databricks', 'Palantir', 'Snowflake', 'Wiz', 'Stripe', 'Ramp', 'Anthropic', 'Figma', 'Canva', 'Razorpay', 'Mistral AI', 'Palo Alto', 'Datadog'].map((preset) => (
@@ -493,7 +476,6 @@ export const AddTargetModal: React.FC = () => {
             </div>
           )}
 
-          {/* TAB 2: MANUAL DEAL ENTRY FORM */}
           {activeTab === 'manual' && (
             <form onSubmit={handleManualSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
@@ -544,7 +526,6 @@ export const AddTargetModal: React.FC = () => {
                 </div>
               </div>
 
-              {/* Financial Metrics */}
               <div style={{
                 background: 'var(--bg-inset)',
                 padding: '16px',
@@ -648,7 +629,6 @@ export const AddTargetModal: React.FC = () => {
             </form>
           )}
 
-          {/* TAB 3: BULK CSV / JSON IMPORT */}
           {activeTab === 'csv' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div style={{
@@ -706,72 +686,6 @@ export const AddTargetModal: React.FC = () => {
                   <Download size={13} />
                   <span>Download Template</span>
                 </button>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 4: PRODUCTION API FEEDS ARCHITECTURE */}
-          {activeTab === 'api-feeds' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-strong)' }}>
-                How Real-World M&A Platforms Continuously Ingest Companies
-              </h3>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-                In institutional private equity, corporate development, and investment banking, companies enter the discovery radar through <strong>4 primary automated ingestion channels</strong>:
-              </p>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
-                <div style={{ background: 'var(--bg-inset)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-cyan)', fontWeight: 700, fontSize: '0.85rem' }}>
-                    <Database size={16} />
-                    1. Financial Market APIs
-                  </div>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '6px', lineHeight: 1.5 }}>
-                    Connects to <strong>PitchBook API</strong>, <strong>S&P Capital IQ</strong>, <strong>Crunchbase Enterprise</strong>, or <strong>SEC EDGAR API</strong> to pull financials, cap tables, valuation rounds, and shareholder registries.
-                  </p>
-                </div>
-
-                <div style={{ background: 'var(--bg-inset)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-emerald)', fontWeight: 700, fontSize: '0.85rem' }}>
-                    <Globe size={16} />
-                    2. Web Crawlers & AI Extraction
-                  </div>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '6px', lineHeight: 1.5 }}>
-                    Automated web scrapers inspect B2B company homepages, docs, pricing pages, and customer testimonials, using LLMs to structure unstructured text into ARR and product tags.
-                  </p>
-                </div>
-
-                <div style={{ background: 'var(--bg-inset)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--violet)', fontWeight: 700, fontSize: '0.85rem' }}>
-                    <Cpu size={16} />
-                    3. Alternative Growth Signals
-                  </div>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '6px', lineHeight: 1.5 }}>
-                    Telemetry on job opening surges (headcount scaling), USPTO patent filings, open-source GitHub star velocity, and G2 customer reviews signals breakout candidates.
-                  </p>
-                </div>
-
-                <div style={{ background: 'var(--bg-inset)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-amber)', fontWeight: 700, fontSize: '0.85rem' }}>
-                    <Layers size={16} />
-                    4. Deal Room & Broker Integrations
-                  </div>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '6px', lineHeight: 1.5 }}>
-                    Direct CRM connectors (Salesforce, DealCloud) and Virtual Data Room (VDR) feeds (Datasite, Intralinks) where investment bankers submit Confidential Information Memos (CIMs).
-                  </p>
-                </div>
-              </div>
-
-              <div style={{
-                background: 'rgba(var(--accent-rgb), 0.08)',
-                border: '1px solid rgba(var(--accent-rgb), 0.25)',
-                padding: '14px 18px',
-                borderRadius: 'var(--radius-md)',
-                fontSize: '0.8rem',
-                color: 'var(--text-soft)',
-              }}>
-                <strong style={{ color: 'var(--accent-cyan)' }}>AWS Cloud Pipeline: </strong>
-                When hosted on AWS, you can configure an <strong>AWS Lambda function + Amazon API Gateway</strong> endpoint (`/api/targets/webhook`) that automatically receives inbound companies from any webhook and writes them into Amazon DynamoDB or S3.
               </div>
             </div>
           )}

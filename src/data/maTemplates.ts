@@ -1,15 +1,10 @@
-/* ==========================================================================
-   First-draft templates for core M&A documents.
-   Output is Markdown with [BRACKETED] placeholders. These are starting points
-   for counsel, not finished legal documents.
-   ========================================================================== */
 import { DD_REQUEST_LIST, JURISDICTIONS, PHASES, STRUCTURES, type ChecklistDoc, type DealConfig, type TemplateId } from './maDocumentChecklist';
 
 export interface DealParties {
   buyer: string;
   target: string;
   seller: string;
-  price: string; // free text, e.g. "$460.0M"
+  price: string;
   codeName: string;
 }
 

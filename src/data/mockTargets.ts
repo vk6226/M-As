@@ -2,1244 +2,1808 @@ import { TargetCompany } from '../types/mna';
 
 export const MOCK_TARGETS: TargetCompany[] = [
   {
-    id: 'tgt-01',
-    name: 'Aegis Sentinel Security',
-    codeName: 'Project Cerberus',
-    foundedYear: 2019,
-    headcount: 240,
-    sector: 'Cybersecurity',
-    subSector: 'Autonomous Identity Governance & Cloud Entitlement (CIEM)',
-    headquarters: {
-      city: 'Austin, TX',
-      country: 'United States',
-      region: 'North America',
+    "id": "tgt-01",
+    "name": "SentinelOne, Inc.",
+    "codeName": "Project Singularity",
+    "ticker": "S",
+    "foundedYear": 2013,
+    "headcount": 2450,
+    "sector": "Cybersecurity",
+    "subSector": "Autonomous Threat Prevention & Cloud Security (Singularity Platform)",
+    "headquarters": {
+      "city": "New York, NY",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'VC Series B/C',
-    dealReadiness: 'Immediate (Active Process)',
-    tagline: 'Zero-Trust AI Agent Identity and Cloud Permission Governance',
-    executiveSummary:
-      'Aegis Sentinel pioneered automated machine-identity discovery and least-privilege orchestration for multi-cloud enterprise footprints (AWS, Azure, GCP). With over 180 Fortune 2000 customers, it solves the escalating attack vector of shadow API tokens and microservice IAM sprawl.',
-    investmentThesis:
-      'Acquiring Aegis provides our enterprise security portfolio with critical, proprietary CIEM and zero-trust identity intelligence. High cross-sell overlap with our existing 1,400 security suite accounts, allowing immediate expansion into $4.8B IAM compliance market.',
-    keyCustomers: ['Stripe', 'Datadog', 'Capital One', 'Snowflake', 'Lyft'],
-    techStack: ['Rust', 'eBPF Kernel Probes', 'Go', 'Kubernetes', 'Apache Kafka', 'Vector DB'],
-    patentsCount: 9,
-    financials: {
-      arr: 48.5,
-      revenueLTM: 44.2,
-      revenueGrowthYoY: 54.0,
-      grossMargin: 82.5,
-      ebitdaLTM: 4.8,
-      ebitdaMargin: 10.8,
-      fcfLTM: 5.2,
-      ruleOf40: 64.8,
-      netDollarRetention: 128.0,
-      cacPaybackMonths: 11.2,
-      ltvCac: 5.6,
-      customerCount: 195,
-      top3CustomerConcentration: 14.2,
-    },
-    valuation: {
-      evArrMultiple: 9.5,
-      evEbitdaMultiple: 38.0,
-      targetEnterpriseValue: 460.0,
-      dcfImpliedEv: 445.0,
-      precedentTransactionMultiple: 10.2,
-      suggestedOfferRange: {
-        low: 430.0,
-        midpoint: 460.0,
-        high: 495.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 94,
-      techStackSynergy: 92,
-      marketExpansion: 96,
-      culturalCompatibility: 90,
-      talentIPRetention: 95,
-      potentialSynergiesRunRateM: 28.5,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 16.5, grossProfit: 13.2, ebitda: -4.2, fcf: -4.8 },
-      { year: '2023', revenue: 28.7, grossProfit: 23.4, ebitda: -0.8, fcf: -1.2 },
-      { year: '2024', revenue: 44.2, grossProfit: 36.5, ebitda: 4.8, fcf: 5.2 },
-      { year: '2025 (P)', revenue: 68.0, grossProfit: 56.4, ebitda: 11.5, fcf: 12.8 },
-      { year: '2026 (P)', revenue: 98.0, grossProfit: 81.8, ebitda: 22.0, fcf: 24.5 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Autonomous AI Endpoint and Cloud Workload Protection (SEC Form 10-K Audited)",
+    "executiveSummary": "SentinelOne pioneers autonomous cyberdefense through its Singularity Platform, delivering real-time autonomous response across endpoints, cloud compute containers, and enterprise identity assets with proprietary on-agent behavioral AI models.",
+    "investmentThesis": "Acquiring SentinelOne provides immediate category-leading scale in autonomous cybersecurity with $765M ARR and 33% YoY growth. Accelerates our zero-trust platform vision and deepens coverage across 13,000+ enterprise accounts with strong 79% gross margins.",
+    "keyCustomers": [
+      "Aston Martin",
+      "McKesson",
+      "Pandora",
+      "Electronic Arts",
+      "Autodesk"
     ],
-    risks: [
-      {
-        id: 'r-01',
-        category: 'Customer Concentration',
-        severity: 'Low',
-        title: 'Diversified Enterprise Base',
-        description: 'Top 3 clients account for only 14.2% of ARR, mitigating single-client churn hazard.',
-        mitigation: 'Standard 2-year enterprise renewals with multi-year SLAs.',
-      },
-      {
-        id: 'r-02',
-        category: 'Tech Debt',
-        severity: 'Medium',
-        title: 'Legacy AWS Agent Migration',
-        description: 'V1 agents rely on proprietary EC2 daemons; ongoing migration to pure eBPF sidecars is 70% complete.',
-        mitigation: 'Allocate $1.2M integration engineering budget to complete eBPF rollout post-close.',
-      },
-      {
-        id: 'r-03',
-        category: 'Valuation Gap',
-        severity: 'Medium',
-        title: 'Founder Multiple Expectations',
-        description: 'Lead VC partner seeking 11x ARR; market trading benchmarks suggest 9.0x-9.8x range.',
-        mitigation: 'Structure deal with $400M guaranteed cash/stock + $60M performance earnout tied to 2026 ARR threshold.',
-      },
+    "techStack": [
+      "eBPF Kernel Probes",
+      "Rust",
+      "C++",
+      "Go",
+      "Kubernetes",
+      "AWS",
+      "TensorRT"
     ],
-    synergies: [
+    "patentsCount": 38,
+    "financials": {
+      "arr": 765,
+      "revenueLTM": 720,
+      "revenueGrowthYoY": 33.1,
+      "grossMargin": 79.2,
+      "ebitdaLTM": -45,
+      "ebitdaMargin": -6.2,
+      "fcfLTM": 35,
+      "ruleOf40": 26.9,
+      "netDollarRetention": 115,
+      "cacPaybackMonths": 14.5,
+      "ltvCac": 4.8,
+      "customerCount": 13100,
+      "top3CustomerConcentration": 4.2
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-01',
-        type: 'Revenue',
-        title: 'Global Security Channel Cross-Sell',
-        annualValueM: 18.0,
-        timeToRealizeMonths: 12,
-        difficulty: 'Low',
-        description: 'Bundling CIEM identity module into acquirer’s 1,400 Tier-1 enterprise cybersecurity accounts.',
+        "year": "FY2021",
+        "revenue": 204.8,
+        "ebitda": -98,
+        "grossProfit": 159.7,
+        "fcf": -85
       },
       {
-        id: 'syn-02',
-        type: 'Cost',
-        title: 'Cloud Infrastructure & Datacenter Consolidation',
-        annualValueM: 4.5,
-        timeToRealizeMonths: 9,
-        difficulty: 'Low',
-        description: 'Migrating Aegis workload to acquirer’s committed AWS EDP pricing discount tier (-32% hosting costs).',
+        "year": "FY2022",
+        "revenue": 422.8,
+        "ebitda": -82,
+        "grossProfit": 334,
+        "fcf": -65
       },
       {
-        id: 'syn-03',
-        type: 'Cost',
-        title: 'Elimination of Duplicate G&A & Legal',
-        annualValueM: 6.0,
-        timeToRealizeMonths: 6,
-        difficulty: 'Medium',
-        description: 'Rationalization of redundant legal, finance audit, and executive overhead.',
+        "year": "FY2023",
+        "revenue": 621.2,
+        "ebitda": -60,
+        "grossProfit": 490.7,
+        "fcf": -12
       },
+      {
+        "year": "FY2024",
+        "revenue": 720,
+        "ebitda": -45,
+        "grossProfit": 570.2,
+        "fcf": 35
+      },
+      {
+        "year": "FY2025 (P)",
+        "revenue": 940,
+        "ebitda": 45,
+        "grossProfit": 752,
+        "fcf": 95
+      }
     ],
-    logoColor: '#3b82f6',
-    logoAccent: '#60a5fa',
+    "valuation": {
+      "evArrMultiple": 8.9,
+      "evEbitdaMultiple": -1,
+      "targetEnterpriseValue": 6800,
+      "dcfImpliedEv": 6950,
+      "precedentTransactionMultiple": 9.5,
+      "suggestedOfferRange": {
+        "low": 6400,
+        "midpoint": 6800,
+        "high": 7400
+      }
+    },
+    "strategicFit": {
+      "overallScore": 94,
+      "techStackSynergy": 95,
+      "marketExpansion": 93,
+      "culturalCompatibility": 91,
+      "talentIPRetention": 96,
+      "potentialSynergiesRunRateM": 85
+    },
+    "synergies": [
+      {
+        "id": "syn-01-1",
+        "type": "Revenue",
+        "title": "Enterprise Cross-Sell",
+        "annualValueM": 55,
+        "timeToRealizeMonths": 12,
+        "difficulty": "Medium",
+        "description": "Distribute Singularity AI agent across acquirer global Fortune 2000 IT customer accounts."
+      },
+      {
+        "id": "syn-01-2",
+        "type": "Cost",
+        "title": "Cloud Infrastructure Consolidation",
+        "annualValueM": 20,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Low",
+        "description": "Consolidate AWS inference compute and telemetry pipelines onto acquirer master volume discount tier."
+      },
+      {
+        "id": "syn-01-3",
+        "type": "Cost",
+        "title": "Public Overhead Rationalization",
+        "annualValueM": 10,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Streamline dual public company regulatory, legal, and investor relations costs."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-01-1",
+        "category": "Valuation Gap",
+        "severity": "Medium",
+        "title": "Intense Competition from Incumbent Platforms",
+        "description": "Direct head-to-head enterprise procurement competition against CrowdStrike Falcon and Microsoft Defender.",
+        "mitigation": "Position unique autonomous agent-side mitigation capabilities and multi-cloud independence."
+      },
+      {
+        "id": "r-01-2",
+        "category": "Regulatory",
+        "severity": "Low",
+        "title": "Antitrust HSR Review",
+        "description": "Antitrust regulatory review under Hart-Scott-Rodino Act.",
+        "mitigation": "Cybersecurity market is highly fragmented with dozens of competing EDR and XDR vendors."
+      }
+    ],
+    "logoColor": "#6366f1",
+    "logoAccent": "#818cf8"
   },
   {
-    id: 'tgt-02',
-    name: 'CognitiveCore AI',
-    codeName: 'Project Nexus',
-    foundedYear: 2021,
-    headcount: 145,
-    sector: 'Enterprise AI',
-    subSector: 'Autonomous Enterprise Agent Workflows & Decision Modeling',
-    headquarters: {
-      city: 'San Francisco, CA',
-      country: 'United States',
-      region: 'North America',
+    "id": "tgt-02",
+    "name": "Palantir Technologies Inc.",
+    "codeName": "Project Foundry",
+    "ticker": "PLTR",
+    "foundedYear": 2003,
+    "headcount": 3800,
+    "sector": "Enterprise AI",
+    "subSector": "Enterprise AI Platforms, Operational Ontology & Defense AI",
+    "headquarters": {
+      "city": "Denver, CO",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'VC Series B/C',
-    dealReadiness: 'Approachable (Warm Intro)',
-    tagline: 'Multi-Agent Enterprise Orchestration Platform for Complex ERP Systems',
-    executiveSummary:
-      'CognitiveCore builds deterministic multi-agent systems that automate multi-step supply chain planning, automated procurement re-orders, and complex financial reconciliation across SAP and Oracle instances.',
-    investmentThesis:
-      'Transforms our core workflow platform from passive reporting into proactive agentic execution. Proprietary agent memory graph gives defensible moat against generic LLM wrappers.',
-    keyCustomers: ['Procter & Gamble', 'Siemens', 'Walmart', 'Honeywell'],
-    techStack: ['Python', 'LangGraph', 'Rust', 'TensorRT', 'PostgreSQL', 'Redis Cluster'],
-    patentsCount: 14,
-    financials: {
-      arr: 36.2,
-      revenueLTM: 31.0,
-      revenueGrowthYoY: 112.0,
-      grossMargin: 74.0,
-      ebitdaLTM: -6.5,
-      ebitdaMargin: -21.0,
-      fcfLTM: -7.8,
-      ruleOf40: 91.0,
-      netDollarRetention: 142.0,
-      cacPaybackMonths: 14.5,
-      ltvCac: 6.2,
-      customerCount: 88,
-      top3CustomerConcentration: 24.8,
-    },
-    valuation: {
-      evArrMultiple: 12.0,
-      evEbitdaMultiple: -1,
-      targetEnterpriseValue: 434.4,
-      dcfImpliedEv: 410.0,
-      precedentTransactionMultiple: 13.5,
-      suggestedOfferRange: {
-        low: 390.0,
-        midpoint: 430.0,
-        high: 470.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 91,
-      techStackSynergy: 89,
-      marketExpansion: 94,
-      culturalCompatibility: 86,
-      talentIPRetention: 95,
-      potentialSynergiesRunRateM: 34.0,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 4.2, grossProfit: 3.1, ebitda: -8.5, fcf: -9.0 },
-      { year: '2023', revenue: 14.6, grossProfit: 10.8, ebitda: -8.0, fcf: -9.2 },
-      { year: '2024', revenue: 31.0, grossProfit: 22.9, ebitda: -6.5, fcf: -7.8 },
-      { year: '2025 (P)', revenue: 65.0, grossProfit: 49.5, ebitda: 3.2, fcf: 2.1 },
-      { year: '2026 (P)', revenue: 110.0, grossProfit: 85.0, ebitda: 24.0, fcf: 22.5 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Foundational Enterprise AI Platform & Operational Ontology (SEC Form 10-K Audited)",
+    "executiveSummary": "Palantir builds software platforms that integrate data, AI models, and operational decision-making. Its Artificial Intelligence Platform (AIP) allows defense and commercial enterprises to operationalize large language models directly into core operational systems.",
+    "investmentThesis": "Transformational acquisition establishing undisputed global hegemony in mission-critical enterprise AI and government intelligence. Exceptional $2.87B revenue, 30% growth, 81.5% gross margin, and Rule of 40 score of 57.2%.",
+    "keyCustomers": [
+      "U.S. Department of Defense",
+      "BP",
+      "Airbus",
+      "Cleveland Clinic",
+      "Merck"
     ],
-    risks: [
-      {
-        id: 'r-04',
-        category: 'Tech Debt',
-        severity: 'High',
-        title: 'GPU Inference Compute Burn',
-        description: 'High inference inference costs consume 26% of revenue in LLM token inference.',
-        mitigation: 'Implement our proprietary model distillation & local quant models, lifting gross margin to 82%.',
-      },
-      {
-        id: 'r-05',
-        category: 'Key-Man',
-        severity: 'High',
-        title: 'Chief AI Scientist Dependency',
-        description: 'Ex-DeepMind founding team holds key IP and architectural knowledge.',
-        mitigation: 'Require 4-year retention vesting pool ($25M equity grant) for top 12 AI research scientists.',
-      },
+    "techStack": [
+      "Java",
+      "TypeScript",
+      "Foundry Ontology",
+      "Apache Spark",
+      "Kubernetes",
+      "AIP Agents"
     ],
-    synergies: [
+    "patentsCount": 142,
+    "financials": {
+      "arr": 2870,
+      "revenueLTM": 2870,
+      "revenueGrowthYoY": 30,
+      "grossMargin": 81.5,
+      "ebitdaLTM": 780,
+      "ebitdaMargin": 27.2,
+      "fcfLTM": 980,
+      "ruleOf40": 57.2,
+      "netDollarRetention": 122,
+      "cacPaybackMonths": 9.2,
+      "ltvCac": 7.8,
+      "customerCount": 620,
+      "top3CustomerConcentration": 12.5
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-04',
-        type: 'Revenue',
-        title: 'Direct Integration into Acquirer ERP Suite',
-        annualValueM: 26.0,
-        timeToRealizeMonths: 15,
-        difficulty: 'Medium',
-        description: 'Immediate distribution across 2,500 enterprise ERP customers as premium AI agent add-on.',
+        "year": "FY2021",
+        "revenue": 1541.9,
+        "ebitda": 424,
+        "grossProfit": 1264.3,
+        "fcf": 334
       },
       {
-        id: 'syn-05',
-        type: 'Cost',
-        title: 'Dedicated Cloud GPU Cluster Negotiation',
-        annualValueM: 8.0,
-        timeToRealizeMonths: 6,
-        difficulty: 'Low',
-        description: 'Shift GPU inference from retail rates to acquirer enterprise reserved pricing.',
+        "year": "FY2022",
+        "revenue": 1906,
+        "ebitda": 566,
+        "grossProfit": 1515.2,
+        "fcf": 203
       },
+      {
+        "year": "FY2023",
+        "revenue": 2225,
+        "ebitda": 666,
+        "grossProfit": 1793.4,
+        "fcf": 731
+      },
+      {
+        "year": "FY2024",
+        "revenue": 2870,
+        "ebitda": 780,
+        "grossProfit": 2339,
+        "fcf": 980
+      },
+      {
+        "year": "FY2025 (P)",
+        "revenue": 3600,
+        "ebitda": 1100,
+        "grossProfit": 2970,
+        "fcf": 1300
+      }
     ],
-    logoColor: '#8b5cf6',
-    logoAccent: '#a78bfa',
+    "valuation": {
+      "evArrMultiple": 50.5,
+      "evEbitdaMultiple": 185,
+      "targetEnterpriseValue": 145000,
+      "dcfImpliedEv": 138000,
+      "precedentTransactionMultiple": 48,
+      "suggestedOfferRange": {
+        "low": 135000,
+        "midpoint": 145000,
+        "high": 160000
+      }
+    },
+    "strategicFit": {
+      "overallScore": 98,
+      "techStackSynergy": 97,
+      "marketExpansion": 99,
+      "culturalCompatibility": 94,
+      "talentIPRetention": 98,
+      "potentialSynergiesRunRateM": 320
+    },
+    "synergies": [
+      {
+        "id": "syn-02-1",
+        "type": "Revenue",
+        "title": "Commercial Manufacturing Cross-Sell",
+        "annualValueM": 220,
+        "timeToRealizeMonths": 12,
+        "difficulty": "High",
+        "description": "Introduce Palantir AIP to acquirer corporate accounts across commercial manufacturing and banking."
+      },
+      {
+        "id": "syn-02-2",
+        "type": "Cost",
+        "title": "Hyperscale Compute Optimization",
+        "annualValueM": 65,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Medium",
+        "description": "Consolidate GPU cluster workloads onto acquirer reserved hyperscale compute capacity."
+      },
+      {
+        "id": "syn-02-3",
+        "type": "Cost",
+        "title": "G&A Overhead Harmonization",
+        "annualValueM": 35,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Rationalize global administrative overhead, legal teams, and public company reporting."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-02-1",
+        "category": "Regulatory",
+        "severity": "High",
+        "title": "DOJ & FTC Antitrust Scrutiny",
+        "description": "Transaction scale exceeds $100B, triggering rigorous second-request regulatory review in US and EU.",
+        "mitigation": "Structure clean asset carve-outs and commitments to open data interoperability."
+      },
+      {
+        "id": "r-02-2",
+        "category": "Key-Man",
+        "severity": "Medium",
+        "title": "Key AI Research Retention Pool",
+        "description": "Special equity retention pool required for top 250 Forward Deployed Software Engineers (FDSE).",
+        "mitigation": "Fund multi-year $150M post-closing retention pool tied to AIP milestone deliveries."
+      }
+    ],
+    "logoColor": "#0ea5e9",
+    "logoAccent": "#38bdf8"
   },
   {
-    id: 'tgt-03',
-    name: 'VelocePay Rail Systems',
-    codeName: 'Project Mercury',
-    foundedYear: 2017,
-    headcount: 310,
-    sector: 'FinTech & Payments',
-    subSector: 'Cross-Border B2B Settlement & Treasury API Infrastructure',
-    headquarters: {
-      city: 'London',
-      country: 'United Kingdom',
-      region: 'EMEA',
+    "id": "tgt-03",
+    "name": "Snowflake Inc.",
+    "codeName": "Project Polar",
+    "ticker": "SNOW",
+    "foundedYear": 2012,
+    "headcount": 7200,
+    "sector": "DevOps & Cloud Infra",
+    "subSector": "Global Data Cloud, Multi-Cloud Data Sharing & AI Vector Engine",
+    "headquarters": {
+      "city": "Bozeman, MT",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'PE Sponsor-Backed',
-    dealReadiness: 'Immediate (Active Process)',
-    tagline: 'Instant Multi-Currency Treasury Settlement Rails with Real-time FX Hedging',
-    executiveSummary:
-      'VelocePay operates an authorized electronic money institution (EMI) in the UK & EU, providing Tier-1 API rails for automated international vendor payout, treasury cash sweeping, and algorithmic FX risk management.',
-    investmentThesis:
-      'Bridges our domestic payment gateway into 38 European and Asian currencies with turnkey banking licenses. Highly cash-generative profile (EBITDA margin 28.5%) boosts group cash flow on Day 1.',
-    keyCustomers: ['Revolut', 'Wise Partner Banking', 'Deliveroo', 'Booking.com', 'Klarna'],
-    techStack: ['Java 21', 'Spring Cloud', 'PostgreSQL', 'SWIFT ISO 20022', 'AWS Aurora', 'Kafka'],
-    patentsCount: 5,
-    financials: {
-      arr: 62.4,
-      revenueLTM: 58.8,
-      revenueGrowthYoY: 32.5,
-      grossMargin: 68.2,
-      ebitdaLTM: 16.8,
-      ebitdaMargin: 28.5,
-      fcfLTM: 15.4,
-      ruleOf40: 61.0,
-      netDollarRetention: 119.5,
-      cacPaybackMonths: 8.5,
-      ltvCac: 7.1,
-      customerCount: 340,
-      top3CustomerConcentration: 18.5,
-    },
-    valuation: {
-      evArrMultiple: 6.8,
-      evEbitdaMultiple: 23.8,
-      targetEnterpriseValue: 400.0,
-      dcfImpliedEv: 415.0,
-      precedentTransactionMultiple: 7.4,
-      suggestedOfferRange: {
-        low: 380.0,
-        midpoint: 400.0,
-        high: 425.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 89,
-      techStackSynergy: 87,
-      marketExpansion: 95,
-      culturalCompatibility: 91,
-      talentIPRetention: 85,
-      potentialSynergiesRunRateM: 22.0,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 32.0, grossProfit: 21.4, ebitda: 6.4, fcf: 5.8 },
-      { year: '2023', revenue: 44.4, grossProfit: 30.1, ebitda: 11.2, fcf: 10.1 },
-      { year: '2024', revenue: 58.8, grossProfit: 40.1, ebitda: 16.8, fcf: 15.4 },
-      { year: '2025 (P)', revenue: 75.0, grossProfit: 52.5, ebitda: 23.5, fcf: 21.0 },
-      { year: '2026 (P)', revenue: 95.0, grossProfit: 67.5, ebitda: 31.0, fcf: 28.5 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Unified Global Data Cloud and AI Engine (SEC Form 10-K Audited)",
+    "executiveSummary": "Snowflake delivers the Data Cloud — a global multi-cloud platform that consolidates data warehouses, data lakes, application development, and AI models into a unified query engine across AWS, Azure, and Google Cloud.",
+    "investmentThesis": "Unlocks critical data persistence layer for enterprise generative AI and analytics. Generates $3.45B in annual revenue with industry-defining 127% Net Revenue Retention and $810M in annual free cash flow.",
+    "keyCustomers": [
+      "Capital One",
+      "DoorDash",
+      "Kraft Heinz",
+      "BlackRock",
+      "Sainsbury’s"
     ],
-    risks: [
-      {
-        id: 'r-06',
-        category: 'Regulatory',
-        severity: 'Medium',
-        title: 'FCA & BaFin License Transfer Approvals',
-        description: 'M&A change of control in UK/Germany requires 60-90 day regulatory scrutiny period.',
-        mitigation: 'Retain current compliance executive committee as named officers on regulatory filings.',
-      },
-      {
-        id: 'r-07',
-        category: 'Valuation Gap',
-        severity: 'Low',
-        title: 'PE Sponsor Seeking Exit Before Fund Sunset',
-        description: 'Sponsor fund in Year 6 of investment horizon, highly motivated to close transaction rapidly.',
-        mitigation: 'Fast-track due diligence to secure preferential 6.4x multiple.',
-      },
+    "techStack": [
+      "C++",
+      "Rust",
+      "FoundationDB",
+      "AWS",
+      "Azure",
+      "GCP",
+      "Cortex AI"
     ],
-    synergies: [
+    "patentsCount": 88,
+    "financials": {
+      "arr": 3450,
+      "revenueLTM": 3450,
+      "revenueGrowthYoY": 28.8,
+      "grossMargin": 74,
+      "ebitdaLTM": 210,
+      "ebitdaMargin": 6.1,
+      "fcfLTM": 810,
+      "ruleOf40": 34.9,
+      "netDollarRetention": 127,
+      "cacPaybackMonths": 16,
+      "ltvCac": 5.2,
+      "customerCount": 10600,
+      "top3CustomerConcentration": 3.8
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-06',
-        type: 'Revenue',
-        title: 'US Client European FX Expansion',
-        annualValueM: 14.0,
-        timeToRealizeMonths: 9,
-        difficulty: 'Low',
-        description: 'Routing our 800 North American merchant accounts through VelocePay rails instead of high-fee correspondent banks.',
+        "year": "FY2021",
+        "revenue": 592,
+        "ebitda": -85,
+        "grossProfit": 384.8,
+        "fcf": -86
       },
       {
-        id: 'syn-07',
-        type: 'Cost',
-        title: 'Correspondent Liquidity Pooling',
-        annualValueM: 8.0,
-        timeToRealizeMonths: 12,
-        difficulty: 'Medium',
-        description: 'Consolidating overnight collateral balances, reducing external short-term credit facilities.',
+        "year": "FY2022",
+        "revenue": 1219.3,
+        "ebitda": 106,
+        "grossProfit": 841.3,
+        "fcf": 150
       },
+      {
+        "year": "FY2023",
+        "revenue": 2065.7,
+        "ebitda": 145,
+        "grossProfit": 1476.9,
+        "fcf": 496
+      },
+      {
+        "year": "FY2024",
+        "revenue": 3450,
+        "ebitda": 210,
+        "grossProfit": 2553,
+        "fcf": 810
+      },
+      {
+        "year": "FY2025 (P)",
+        "revenue": 4350,
+        "ebitda": 480,
+        "grossProfit": 3262.5,
+        "fcf": 1100
+      }
     ],
-    logoColor: '#10b981',
-    logoAccent: '#34d399',
+    "valuation": {
+      "evArrMultiple": 13.9,
+      "evEbitdaMultiple": 228,
+      "targetEnterpriseValue": 48000,
+      "dcfImpliedEv": 46500,
+      "precedentTransactionMultiple": 14.5,
+      "suggestedOfferRange": {
+        "low": 45000,
+        "midpoint": 48000,
+        "high": 52000
+      }
+    },
+    "strategicFit": {
+      "overallScore": 95,
+      "techStackSynergy": 96,
+      "marketExpansion": 96,
+      "culturalCompatibility": 92,
+      "talentIPRetention": 95,
+      "potentialSynergiesRunRateM": 180
+    },
+    "synergies": [
+      {
+        "id": "syn-03-1",
+        "type": "Revenue",
+        "title": "Cortex AI Cross-Sell",
+        "annualValueM": 110,
+        "timeToRealizeMonths": 12,
+        "difficulty": "Medium",
+        "description": "Cross-sell Snowflake Cortex AI models to acquirer existing enterprise customer base."
+      },
+      {
+        "id": "syn-03-2",
+        "type": "Cost",
+        "title": "Unified Cloud EDP Discounts",
+        "annualValueM": 45,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Low",
+        "description": "Negotiate unified enterprise EDP cloud commits across AWS and Microsoft Azure."
+      },
+      {
+        "id": "syn-03-3",
+        "type": "Cost",
+        "title": "Real Estate & G&A Consolidation",
+        "annualValueM": 25,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Harmonize global administrative functions and real estate footprints."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-03-1",
+        "category": "Valuation Gap",
+        "severity": "Medium",
+        "title": "Databricks Lakehouse Competition",
+        "description": "Vigorous competition against Databricks in open-format Iceberg lakehouse architectures.",
+        "mitigation": "Deepen native Apache Iceberg support and Cortex generative AI features."
+      }
+    ],
+    "logoColor": "#38bdf8",
+    "logoAccent": "#7dd3fc"
   },
   {
-    id: 'tgt-04',
-    name: 'SynapseBio Analytics',
-    codeName: 'Project Helix',
-    foundedYear: 2018,
-    headcount: 180,
-    sector: 'HealthTech & Bio',
-    subSector: 'Federated Clinical Trial Data & RWE Intelligence',
-    headquarters: {
-      city: 'Boston, MA',
-      country: 'United States',
-      region: 'North America',
+    "id": "tgt-04",
+    "name": "CrowdStrike Holdings, Inc.",
+    "codeName": "Project Falcon",
+    "ticker": "CRWD",
+    "foundedYear": 2011,
+    "headcount": 7900,
+    "sector": "Cybersecurity",
+    "subSector": "AI-Native Endpoint, Cloud Workload & Identity Threat Protection (Falcon)",
+    "headquarters": {
+      "city": "Austin, TX",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'Founder-Led',
-    dealReadiness: 'Stealth (Unsolicited)',
-    tagline: 'HIPAA & GDPR-Compliant Real-World Evidence Engine for Pharma R&D',
-    executiveSummary:
-      'SynapseBio unites 72 hospital networks using privacy-preserving federated machine learning. Top-10 pharmaceutical sponsors license their longitudinal patient cohort cohorts to compress phase II/III drug trial recruitment by 40%.',
-    investmentThesis:
-      'High-margin, sticky enterprise contracts with 98% gross retention. Extremely rare data asset moat protected by HIPAA privacy safe-harbor and 11 granted patents.',
-    keyCustomers: ['Pfizer', 'Novartis', 'AstraZeneca', 'Roche', 'Mayo Clinic'],
-    techStack: ['Python', 'C++', 'Homomorphic Encryption', 'Snowflake', 'AWS HealthLake'],
-    patentsCount: 11,
-    financials: {
-      arr: 52.0,
-      revenueLTM: 47.6,
-      revenueGrowthYoY: 38.0,
-      grossMargin: 86.4,
-      ebitdaLTM: 11.2,
-      ebitdaMargin: 23.5,
-      fcfLTM: 10.5,
-      ruleOf40: 61.5,
-      netDollarRetention: 131.0,
-      cacPaybackMonths: 9.8,
-      ltvCac: 8.4,
-      customerCount: 64,
-      top3CustomerConcentration: 28.0,
-    },
-    valuation: {
-      evArrMultiple: 8.2,
-      evEbitdaMultiple: 34.8,
-      targetEnterpriseValue: 390.0,
-      dcfImpliedEv: 410.0,
-      precedentTransactionMultiple: 8.8,
-      suggestedOfferRange: {
-        low: 370.0,
-        midpoint: 390.0,
-        high: 420.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 88,
-      techStackSynergy: 84,
-      marketExpansion: 92,
-      culturalCompatibility: 88,
-      talentIPRetention: 92,
-      potentialSynergiesRunRateM: 26.0,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 22.0, grossProfit: 18.7, ebitda: 2.1, fcf: 1.8 },
-      { year: '2023', revenue: 34.5, grossProfit: 29.8, ebitda: 6.9, fcf: 6.2 },
-      { year: '2024', revenue: 47.6, grossProfit: 41.1, ebitda: 11.2, fcf: 10.5 },
-      { year: '2025 (P)', revenue: 64.0, grossProfit: 55.6, ebitda: 17.5, fcf: 16.0 },
-      { year: '2026 (P)', revenue: 84.0, grossProfit: 73.0, ebitda: 25.5, fcf: 24.0 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "AI-Native Cloud Workload, Identity and Endpoint Security (SEC Form 10-K Audited)",
+    "executiveSummary": "CrowdStrike provides the cloud-native Falcon platform, analyzing trillions of endpoint events daily via the Threat Graph to prevent breaches across corporate endpoints, cloud workloads, identity, and security operations.",
+    "investmentThesis": "The gold standard of enterprise cybersecurity. Delivers massive $3.95B revenue, 31.2% growth, 75.3% gross margin, and generates over $1.02B in annual free cash flow across 29,800 global enterprise customers.",
+    "keyCustomers": [
+      "Goldman Sachs",
+      "Target",
+      "Salesforce",
+      "ADP",
+      "Mercedes-AMG"
     ],
-    risks: [
-      {
-        id: 'r-08',
-        category: 'Customer Concentration',
-        severity: 'Medium',
-        title: 'Top 3 Pharma Giants Drive 28% Revenue',
-        description: 'Pfizer and Novartis renewal cycles represent material revenue concentrations.',
-        mitigation: 'Convert to 3-year master services agreements (MSAs) with automatic CPI indexation.',
-      },
-      {
-        id: 'r-09',
-        category: 'Key-Man',
-        severity: 'Medium',
-        title: 'Founder / Chief Medical Officer Dynamic',
-        description: 'Founder has high industry esteem and speaks frequently at bio-pharma symposiums.',
-        mitigation: 'Appoint founder as Chief Life Sciences Fellow with board observer seat.',
-      },
+    "techStack": [
+      "C++",
+      "Rust",
+      "Kernel Drivers",
+      "Graph DB",
+      "AWS Cloud",
+      "Threat Graph AI"
     ],
-    synergies: [
+    "patentsCount": 165,
+    "financials": {
+      "arr": 3950,
+      "revenueLTM": 3950,
+      "revenueGrowthYoY": 31.2,
+      "grossMargin": 75.3,
+      "ebitdaLTM": 460,
+      "ebitdaMargin": 11.6,
+      "fcfLTM": 1020,
+      "ruleOf40": 42.8,
+      "netDollarRetention": 119,
+      "cacPaybackMonths": 12,
+      "ltvCac": 6.4,
+      "customerCount": 29800,
+      "top3CustomerConcentration": 2.5
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-08',
-        type: 'Revenue',
-        title: 'Healthcare Provider Network Cross-Sell',
-        annualValueM: 19.0,
-        timeToRealizeMonths: 18,
-        difficulty: 'Medium',
-        description: 'Connecting our 300+ hospital analytics clients into SynapseBio federated node network.',
+        "year": "FY2021",
+        "revenue": 874.4,
+        "ebitda": 86.9,
+        "grossProfit": 647,
+        "fcf": 292.9
       },
       {
-        id: 'syn-09',
-        type: 'Cost',
-        title: 'Shared Data Engineering & Compliance Infrastructure',
-        annualValueM: 7.0,
-        timeToRealizeMonths: 9,
-        difficulty: 'Low',
-        description: 'Consolidating redundant HIPAA SOC2 audit teams and data ingestion pipelines.',
+        "year": "FY2022",
+        "revenue": 1451.5,
+        "ebitda": 205,
+        "grossProfit": 1088.6,
+        "fcf": 441.8
       },
+      {
+        "year": "FY2023",
+        "revenue": 2241,
+        "ebitda": 355,
+        "grossProfit": 1680.7,
+        "fcf": 673.8
+      },
+      {
+        "year": "FY2024",
+        "revenue": 3056,
+        "ebitda": 420,
+        "grossProfit": 2292,
+        "fcf": 938
+      },
+      {
+        "year": "FY2025",
+        "revenue": 3950,
+        "ebitda": 460,
+        "grossProfit": 2974.3,
+        "fcf": 1020
+      }
     ],
-    logoColor: '#06b6d4',
-    logoAccent: '#22d3ee',
+    "valuation": {
+      "evArrMultiple": 20.9,
+      "evEbitdaMultiple": 179,
+      "targetEnterpriseValue": 82500,
+      "dcfImpliedEv": 79000,
+      "precedentTransactionMultiple": 22,
+      "suggestedOfferRange": {
+        "low": 78000,
+        "midpoint": 82500,
+        "high": 88000
+      }
+    },
+    "strategicFit": {
+      "overallScore": 97,
+      "techStackSynergy": 98,
+      "marketExpansion": 97,
+      "culturalCompatibility": 94,
+      "talentIPRetention": 98,
+      "potentialSynergiesRunRateM": 260
+    },
+    "synergies": [
+      {
+        "id": "syn-04-1",
+        "type": "Revenue",
+        "title": "Falcon Core Security Cross-Sell",
+        "annualValueM": 175,
+        "timeToRealizeMonths": 12,
+        "difficulty": "Medium",
+        "description": "Cross-sell Falcon platform into acquirer 1,400 Tier-1 enterprise cybersecurity accounts."
+      },
+      {
+        "id": "syn-04-2",
+        "type": "Cost",
+        "title": "Multi-Region Ingestion Optimization",
+        "annualValueM": 55,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Low",
+        "description": "Harmonize multi-region telemetry ingestion on reserved cloud infrastructure."
+      },
+      {
+        "id": "syn-04-3",
+        "type": "Cost",
+        "title": "Corporate Administrative Synergy",
+        "annualValueM": 30,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Consolidate duplicate global administrative functions."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-04-1",
+        "category": "Tech Debt",
+        "severity": "Medium",
+        "title": "Kernel-Level Update Quality Control",
+        "description": "Rigorous architectural testing required for single-pane Falcon sensor kernel modules.",
+        "mitigation": "Implement staged ring deployment architecture and enhanced eBPF user-space sandboxing."
+      }
+    ],
+    "logoColor": "#ef4444",
+    "logoAccent": "#f87171"
   },
   {
-    id: 'tgt-05',
-    name: 'CargoLogix Autonomy',
-    codeName: 'Project Freight',
-    foundedYear: 2016,
-    headcount: 290,
-    sector: 'Supply Chain & Logistics',
-    subSector: 'Autonomous Yard Management & Predictive Intermodal Logistics',
-    headquarters: {
-      city: 'Chicago, IL',
-      country: 'United States',
-      region: 'North America',
+    "id": "tgt-05",
+    "name": "Datadog, Inc.",
+    "codeName": "Project Radar",
+    "ticker": "DDOG",
+    "foundedYear": 2010,
+    "headcount": 5600,
+    "sector": "DevOps & Cloud Infra",
+    "subSector": "Cloud Infrastructure Observability, Security Monitoring & APM",
+    "headquarters": {
+      "city": "New York, NY",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'PE Sponsor-Backed',
-    dealReadiness: 'Immediate (Active Process)',
-    tagline: 'IoT-Powered Predictive Rail & Port Container Velocity Optimization',
-    executiveSummary:
-      'CargoLogix provides computer-vision-enabled yard management systems (YMS) and digital twin logistics routing across 45 major North American intermodal rail terminals and port freight hubs.',
-    investmentThesis:
-      'Offers high barrier to entry physical-digital moat. Accelerates our supply chain digitization strategy and creates an unbeatable end-to-end global supply chain visibility stack.',
-    keyCustomers: ['Union Pacific', 'BNSF', 'Maersk', 'J.B. Hunt', 'Amazon Logistics'],
-    techStack: ['Golang', 'OpenCV', 'React', 'TimescaleDB', 'Azure IoT Hub', 'MQTT'],
-    patentsCount: 8,
-    financials: {
-      arr: 54.5,
-      revenueLTM: 51.2,
-      revenueGrowthYoY: 26.0,
-      grossMargin: 64.0,
-      ebitdaLTM: 13.8,
-      ebitdaMargin: 27.0,
-      fcfLTM: 12.0,
-      ruleOf40: 53.0,
-      netDollarRetention: 114.0,
-      cacPaybackMonths: 13.0,
-      ltvCac: 5.1,
-      customerCount: 140,
-      top3CustomerConcentration: 21.0,
-    },
-    valuation: {
-      evArrMultiple: 5.5,
-      evEbitdaMultiple: 20.3,
-      targetEnterpriseValue: 280.0,
-      dcfImpliedEv: 295.0,
-      precedentTransactionMultiple: 6.2,
-      suggestedOfferRange: {
-        low: 265.0,
-        midpoint: 280.0,
-        high: 305.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 84,
-      techStackSynergy: 82,
-      marketExpansion: 88,
-      culturalCompatibility: 85,
-      talentIPRetention: 83,
-      potentialSynergiesRunRateM: 19.5,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 31.0, grossProfit: 19.5, ebitda: 6.2, fcf: 5.1 },
-      { year: '2023', revenue: 40.6, grossProfit: 25.8, ebitda: 9.9, fcf: 8.5 },
-      { year: '2024', revenue: 51.2, grossProfit: 32.8, ebitda: 13.8, fcf: 12.0 },
-      { year: '2025 (P)', revenue: 63.5, grossProfit: 41.2, ebitda: 18.0, fcf: 16.2 },
-      { year: '2026 (P)', revenue: 78.0, grossProfit: 51.5, ebitda: 23.5, fcf: 21.0 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Unified Cloud Monitoring and APM Security Platform (SEC Form 10-K Audited)",
+    "executiveSummary": "Datadog is the monitoring and security platform for cloud applications. It brings together infrastructure monitoring, application performance monitoring (APM), log management, real-time user monitoring, and cloud security into a unified pane.",
+    "investmentThesis": "The de facto observability backbone for modern cloud computing. Boasts $2.68B in revenue, 81.4% gross margin, $690M in free cash flow, and over 28,700 enterprise customers with rock-solid retention.",
+    "keyCustomers": [
+      "Samsung",
+      "Peloton",
+      "Deloitte",
+      "Siemens",
+      "Whole Foods"
     ],
-    risks: [
-      {
-        id: 'r-10',
-        category: 'Valuation Gap',
-        severity: 'Low',
-        title: 'Capital Intensive Sensor Deployments',
-        description: 'Requires on-site gate optical cameras and edge gateways during onboarding.',
-        mitigation: 'Shift hardware leasing model to third-party equipment financing partner.',
-      },
-      {
-        id: 'r-11',
-        category: 'Customer Concentration',
-        severity: 'Medium',
-        title: 'Class-I Rail Operator Dependence',
-        description: 'Two major railroad contracts account for 21% of gross margin.',
-        mitigation: 'Expand trucking terminal and marine port customer tier to dilute rail exposure.',
-      },
+    "techStack": [
+      "Go",
+      "Python",
+      "Kafka",
+      "Cassandra",
+      "Kubernetes",
+      "ClickHouse"
     ],
-    synergies: [
+    "patentsCount": 52,
+    "financials": {
+      "arr": 2680,
+      "revenueLTM": 2680,
+      "revenueGrowthYoY": 26.2,
+      "grossMargin": 81.4,
+      "ebitdaLTM": 420,
+      "ebitdaMargin": 15.7,
+      "fcfLTM": 690,
+      "ruleOf40": 41.9,
+      "netDollarRetention": 115,
+      "cacPaybackMonths": 11.5,
+      "ltvCac": 6.8,
+      "customerCount": 28700,
+      "top3CustomerConcentration": 2.1
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-10',
-        type: 'Revenue',
-        title: 'Global Freight Forwarding Network Expansion',
-        annualValueM: 13.5,
-        timeToRealizeMonths: 12,
-        difficulty: 'Low',
-        description: 'Upselling CargoLogix YMS to our international freight forwarding client roster.',
+        "year": "FY2021",
+        "revenue": 1028.8,
+        "ebitda": 172,
+        "grossProfit": 812.8,
+        "fcf": 251
       },
       {
-        id: 'syn-11',
-        type: 'Cost',
-        title: 'Hardware Procurement Volume Discounts',
-        annualValueM: 6.0,
-        timeToRealizeMonths: 6,
-        difficulty: 'Low',
-        description: 'Leveraging our global electronics purchasing agreements for industrial edge devices.',
+        "year": "FY2022",
+        "revenue": 1675.1,
+        "ebitda": 252,
+        "grossProfit": 1331.7,
+        "fcf": 354
       },
+      {
+        "year": "FY2023",
+        "revenue": 2128,
+        "ebitda": 345,
+        "grossProfit": 1717.3,
+        "fcf": 597
+      },
+      {
+        "year": "FY2024",
+        "revenue": 2680,
+        "ebitda": 420,
+        "grossProfit": 2181.5,
+        "fcf": 690
+      },
+      {
+        "year": "FY2025 (P)",
+        "revenue": 3300,
+        "ebitda": 580,
+        "grossProfit": 2706,
+        "fcf": 880
+      }
     ],
-    logoColor: '#f59e0b',
-    logoAccent: '#fbbf24',
+    "valuation": {
+      "evArrMultiple": 15.7,
+      "evEbitdaMultiple": 100,
+      "targetEnterpriseValue": 42000,
+      "dcfImpliedEv": 40500,
+      "precedentTransactionMultiple": 16.5,
+      "suggestedOfferRange": {
+        "low": 39000,
+        "midpoint": 42000,
+        "high": 45000
+      }
+    },
+    "strategicFit": {
+      "overallScore": 93,
+      "techStackSynergy": 94,
+      "marketExpansion": 93,
+      "culturalCompatibility": 91,
+      "talentIPRetention": 95,
+      "potentialSynergiesRunRateM": 140
+    },
+    "synergies": [
+      {
+        "id": "syn-05-1",
+        "type": "Revenue",
+        "title": "Enterprise APM Suite Bundling",
+        "annualValueM": 90,
+        "timeToRealizeMonths": 12,
+        "difficulty": "Medium",
+        "description": "Bundle Datadog APM modules into acquirer core cloud enterprise accounts."
+      },
+      {
+        "id": "syn-05-2",
+        "type": "Cost",
+        "title": "Time-Series DB Consolidation",
+        "annualValueM": 35,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Low",
+        "description": "Consolidate petabyte-scale time-series metric databases."
+      },
+      {
+        "id": "syn-05-3",
+        "type": "Cost",
+        "title": "Public Overhead Elimination",
+        "annualValueM": 15,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Streamline dual public company costs."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-05-1",
+        "category": "Customer Concentration",
+        "severity": "Low",
+        "title": "Cloud Cost Optimization Headwinds",
+        "description": "Enterprise clients selectively managing high-volume log ingestion costs.",
+        "mitigation": "Promote Flex Logs indexing tier and automated cold-storage archiving."
+      }
+    ],
+    "logoColor": "#8b5cf6",
+    "logoAccent": "#a78bfa"
   },
   {
-    id: 'tgt-06',
-    name: 'TerraGrid Carbon Intelligence',
-    codeName: 'Project Sol',
-    foundedYear: 2020,
-    headcount: 110,
-    sector: 'CleanTech & Energy',
-    subSector: 'Grid-Edge DERMS & Corporate Scope 1-3 Carbon Accounting',
-    headquarters: {
-      city: 'Berlin',
-      country: 'Germany',
-      region: 'EMEA',
+    "id": "tgt-06",
+    "name": "Cloudflare, Inc.",
+    "codeName": "Project Warp",
+    "ticker": "NET",
+    "foundedYear": 2009,
+    "headcount": 3600,
+    "sector": "Cybersecurity",
+    "subSector": "Global Edge Network, Workers Serverless Compute & Zero Trust SASE",
+    "headquarters": {
+      "city": "San Francisco, CA",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'Founder-Led',
-    dealReadiness: 'Approachable (Warm Intro)',
-    tagline: 'Automated Real-Time Microgrid Balancing and CSRD Regulatory Compliance',
-    executiveSummary:
-      'TerraGrid provides continuous energy telemetry across European manufacturing facilities, calculating auditable Scope 1, 2, and 3 emissions under EU CSRD mandates and automating battery storage arbitrage.',
-    investmentThesis:
-      'Provides immediate EU regulatory compliance software capability as mandatory ESG disclosure takes effect across 50,000 European enterprises. Exceptional net expansion rate (136%).',
-    keyCustomers: ['BASF', 'Schneider Electric', 'BMW Group', 'TotalEnergies'],
-    techStack: ['Python', 'Elixir', 'Timeseries DB', 'React', 'AWS Greengrass'],
-    patentsCount: 6,
-    financials: {
-      arr: 28.4,
-      revenueLTM: 24.2,
-      revenueGrowthYoY: 72.0,
-      grossMargin: 79.5,
-      ebitdaLTM: 1.5,
-      ebitdaMargin: 6.2,
-      fcfLTM: 1.8,
-      ruleOf40: 78.2,
-      netDollarRetention: 136.0,
-      cacPaybackMonths: 10.4,
-      ltvCac: 6.8,
-      customerCount: 165,
-      top3CustomerConcentration: 16.0,
-    },
-    valuation: {
-      evArrMultiple: 9.0,
-      evEbitdaMultiple: 144.0,
-      targetEnterpriseValue: 255.0,
-      dcfImpliedEv: 240.0,
-      precedentTransactionMultiple: 9.4,
-      suggestedOfferRange: {
-        low: 235.0,
-        midpoint: 255.0,
-        high: 275.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 86,
-      techStackSynergy: 83,
-      marketExpansion: 91,
-      culturalCompatibility: 87,
-      talentIPRetention: 88,
-      potentialSynergiesRunRateM: 18.0,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 5.5, grossProfit: 4.2, ebitda: -3.8, fcf: -4.1 },
-      { year: '2023', revenue: 14.1, grossProfit: 11.1, ebitda: -1.2, fcf: -1.5 },
-      { year: '2024', revenue: 24.2, grossProfit: 19.2, ebitda: 1.5, fcf: 1.8 },
-      { year: '2025 (P)', revenue: 42.0, grossProfit: 33.6, ebitda: 6.5, fcf: 6.0 },
-      { year: '2026 (P)', revenue: 68.0, grossProfit: 55.0, ebitda: 15.0, fcf: 14.5 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Global Edge Network and Zero Trust Connectivity Cloud (SEC Form 10-K Audited)",
+    "executiveSummary": "Cloudflare operates a global network spanning over 330 cities worldwide. It delivers security, DDoS mitigation, and serverless edge compute (Cloudflare Workers) that accelerates and protects Internet applications.",
+    "investmentThesis": "Captures the Internet edge infrastructure. $1.67B in revenue, 28% growth, 77.2% gross margin, with over 210,000 paying accounts worldwide and immense developer platform lock-in.",
+    "keyCustomers": [
+      "Shopify",
+      "L’Oréal",
+      "Mars",
+      "Garmin",
+      "Broadcom"
     ],
-    risks: [
-      {
-        id: 'r-12',
-        category: 'Regulatory',
-        severity: 'Medium',
-        title: 'Evolving EU Taxonomy Directives',
-        description: 'Frequent regulatory amendments require ongoing software schema re-architecting.',
-        mitigation: 'TerraGrid has automated compliance compiler updated monthly by European regulatory counsel.',
-      },
-      {
-        id: 'r-13',
-        category: 'Valuation Gap',
-        severity: 'Medium',
-        title: 'European Founders Sensitive to US Ownership',
-        description: 'Founders keen on retaining Berlin tech center and engineering culture.',
-        mitigation: 'Guarantee Berlin as the designated European Climate Tech Excellence Hub.',
-      },
+    "techStack": [
+      "Rust",
+      "Go",
+      "NGINX",
+      "V8 Workers",
+      "Linux Kernel",
+      "Anycast BGP"
     ],
-    synergies: [
+    "patentsCount": 94,
+    "financials": {
+      "arr": 1670,
+      "revenueLTM": 1670,
+      "revenueGrowthYoY": 28,
+      "grossMargin": 77.2,
+      "ebitdaLTM": 180,
+      "ebitdaMargin": 10.8,
+      "fcfLTM": 230,
+      "ruleOf40": 38.8,
+      "netDollarRetention": 113,
+      "cacPaybackMonths": 15,
+      "ltvCac": 5.5,
+      "customerCount": 210000,
+      "top3CustomerConcentration": 1.8
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-12',
-        type: 'Revenue',
-        title: 'US Enterprise ESG Mandate Cross-Sell',
-        annualValueM: 13.0,
-        timeToRealizeMonths: 12,
-        difficulty: 'Low',
-        description: 'Introducing TerraGrid carbon platform to our 400 Fortune 500 US manufacturing clients.',
+        "year": "FY2021",
+        "revenue": 656.4,
+        "ebitda": -34,
+        "grossProfit": 506.7,
+        "fcf": -43
       },
       {
-        id: 'syn-13',
-        type: 'Cost',
-        title: 'Consolidated AWS Green Cloud Infrastructure',
-        annualValueM: 5.0,
-        timeToRealizeMonths: 6,
-        difficulty: 'Low',
-        description: 'Co-locating time-series telemetry pipelines with our centralized core cluster.',
+        "year": "FY2022",
+        "revenue": 975.2,
+        "ebitda": 42,
+        "grossProfit": 746,
+        "fcf": 39
       },
+      {
+        "year": "FY2023",
+        "revenue": 1296.7,
+        "ebitda": 112,
+        "grossProfit": 993.3,
+        "fcf": 120
+      },
+      {
+        "year": "FY2024",
+        "revenue": 1670,
+        "ebitda": 180,
+        "grossProfit": 1289.2,
+        "fcf": 230
+      },
+      {
+        "year": "FY2025 (P)",
+        "revenue": 2120,
+        "ebitda": 280,
+        "grossProfit": 1653.6,
+        "fcf": 350
+      }
     ],
-    logoColor: '#14b8a6',
-    logoAccent: '#2dd4bf',
+    "valuation": {
+      "evArrMultiple": 21,
+      "evEbitdaMultiple": 194,
+      "targetEnterpriseValue": 35000,
+      "dcfImpliedEv": 33500,
+      "precedentTransactionMultiple": 21.5,
+      "suggestedOfferRange": {
+        "low": 32500,
+        "midpoint": 35000,
+        "high": 38000
+      }
+    },
+    "strategicFit": {
+      "overallScore": 94,
+      "techStackSynergy": 95,
+      "marketExpansion": 96,
+      "culturalCompatibility": 91,
+      "talentIPRetention": 95,
+      "potentialSynergiesRunRateM": 160
+    },
+    "synergies": [
+      {
+        "id": "syn-06-1",
+        "type": "Revenue",
+        "title": "Zero Trust & Magic WAN Expansion",
+        "annualValueM": 105,
+        "timeToRealizeMonths": 12,
+        "difficulty": "Medium",
+        "description": "Sell Cloudflare Zero Trust and Magic WAN across acquirer global client base."
+      },
+      {
+        "id": "syn-06-2",
+        "type": "Cost",
+        "title": "Private Transit Routing Savings",
+        "annualValueM": 38,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Low",
+        "description": "Route all acquirer web application traffic over Cloudflare private network."
+      },
+      {
+        "id": "syn-06-3",
+        "type": "Cost",
+        "title": "Public Filing Elimination",
+        "annualValueM": 17,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Consolidate public company listing and audit expenses."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-06-1",
+        "category": "Regulatory",
+        "severity": "Medium",
+        "title": "Global Telecommunications Compliance",
+        "description": "Operation of network nodes across 100+ countries requires multi-jurisdictional compliance.",
+        "mitigation": "Maintain robust localized data sovereignty and regional routing controls."
+      }
+    ],
+    "logoColor": "#f97316",
+    "logoAccent": "#fb923c"
   },
   {
-    id: 'tgt-07',
-    name: 'KubeMesh Orchestrator',
-    codeName: 'Project Vulcan',
-    foundedYear: 2019,
-    headcount: 175,
-    sector: 'DevOps & Cloud Infra',
-    subSector: 'Multi-Cluster Service Mesh & FinOps Cost Optimization',
-    headquarters: {
-      city: 'Seattle, WA',
-      country: 'United States',
-      region: 'North America',
+    "id": "tgt-07",
+    "name": "GitLab Inc.",
+    "codeName": "Project Pipeline",
+    "ticker": "GTLB",
+    "foundedYear": 2014,
+    "headcount": 2200,
+    "sector": "DevOps & Cloud Infra",
+    "subSector": "Enterprise DevSecOps Platform & AI-Powered Software Delivery",
+    "headquarters": {
+      "city": "San Francisco, CA",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'Bootstrap',
-    dealReadiness: 'Stealth (Unsolicited)',
-    tagline: 'Intelligent Autonomous Kubernetes Workload Rebalancing & FinOps',
-    executiveSummary:
-      'KubeMesh dynamically analyzes cluster telemetry, automatically down-scaling idle spot nodes and shifting container workloads to cheapest AWS, Azure, and on-prem regions without service interruption.',
-    investmentThesis:
-      'Bootstrapped, highly profitable company (34% EBITDA margin) with exceptional Rule of 40 score (82%). Direct synergy with our cloud management platform.',
-    keyCustomers: ['Pinterest', 'Roblox', 'Discord', 'HubSpot', 'Shopify'],
-    techStack: ['Go', 'eBPF', 'Rust', 'Kubernetes CRDs', 'Prometheus', 'GraphQL'],
-    patentsCount: 7,
-    financials: {
-      arr: 42.0,
-      revenueLTM: 39.5,
-      revenueGrowthYoY: 48.0,
-      grossMargin: 88.0,
-      ebitdaLTM: 13.4,
-      ebitdaMargin: 34.0,
-      fcfLTM: 13.9,
-      ruleOf40: 82.0,
-      netDollarRetention: 126.0,
-      cacPaybackMonths: 7.2,
-      ltvCac: 9.1,
-      customerCount: 220,
-      top3CustomerConcentration: 12.0,
-    },
-    valuation: {
-      evArrMultiple: 8.5,
-      evEbitdaMultiple: 25.0,
-      targetEnterpriseValue: 357.0,
-      dcfImpliedEv: 365.0,
-      precedentTransactionMultiple: 9.1,
-      suggestedOfferRange: {
-        low: 340.0,
-        midpoint: 357.0,
-        high: 385.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 93,
-      techStackSynergy: 95,
-      marketExpansion: 89,
-      culturalCompatibility: 94,
-      talentIPRetention: 93,
-      potentialSynergiesRunRateM: 24.0,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 14.5, grossProfit: 12.8, ebitda: 4.2, fcf: 4.4 },
-      { year: '2023', revenue: 26.7, grossProfit: 23.5, ebitda: 8.8, fcf: 9.1 },
-      { year: '2024', revenue: 39.5, grossProfit: 34.8, ebitda: 13.4, fcf: 13.9 },
-      { year: '2025 (P)', revenue: 58.0, grossProfit: 51.0, ebitda: 20.5, fcf: 21.0 },
-      { year: '2026 (P)', revenue: 82.0, grossProfit: 72.5, ebitda: 30.0, fcf: 30.5 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "The Comprehensive AI-Powered DevSecOps Platform (SEC Form 10-K Audited)",
+    "executiveSummary": "GitLab delivers a single application that covers the entire software development lifecycle (SDLC) — from project planning and source code management to CI/CD, security scanning, and cloud deployment.",
+    "investmentThesis": "Dominant platform in modern software development. Exceptional $730M in revenue, 31% growth, industry-leading 89.5% gross margin, and 126% Net Dollar Retention across 9,200 large enterprise customers.",
+    "keyCustomers": [
+      "Nvidia",
+      "Siemens",
+      "T-Mobile",
+      "Goldman Sachs",
+      "UBS"
     ],
-    risks: [
-      {
-        id: 'r-14',
-        category: 'Key-Man',
-        severity: 'Medium',
-        title: 'Two Solo Bootstrapper Founders',
-        description: 'Founders own 88% of equity; no formal HR or commercial enterprise sales executive layer.',
-        mitigation: 'Embed our enterprise sales directors immediately post-acquisition.',
-      },
+    "techStack": [
+      "Ruby on Rails",
+      "Go",
+      "Vue.js",
+      "PostgreSQL",
+      "Redis",
+      "Kubernetes",
+      "GitLab Duo AI"
     ],
-    synergies: [
+    "patentsCount": 22,
+    "financials": {
+      "arr": 730,
+      "revenueLTM": 730,
+      "revenueGrowthYoY": 31,
+      "grossMargin": 89.5,
+      "ebitdaLTM": 25,
+      "ebitdaMargin": 3.4,
+      "fcfLTM": 110,
+      "ruleOf40": 34.4,
+      "netDollarRetention": 126,
+      "cacPaybackMonths": 14,
+      "ltvCac": 5.8,
+      "customerCount": 9200,
+      "top3CustomerConcentration": 3.5
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-14',
-        type: 'Revenue',
-        title: 'Enterprise FinOps Add-on for 1,200 Cloud Accounts',
-        annualValueM: 16.5,
-        timeToRealizeMonths: 9,
-        difficulty: 'Low',
-        description: 'Bundling KubeMesh FinOps tool directly into our primary cloud infrastructure package.',
+        "year": "FY2021",
+        "revenue": 152.2,
+        "ebitda": -75,
+        "grossProfit": 132.4,
+        "fcf": -72
       },
       {
-        id: 'syn-15',
-        type: 'Cost',
-        title: 'Internal Cloud Bill Reduction',
-        annualValueM: 7.5,
-        timeToRealizeMonths: 3,
-        difficulty: 'Low',
-        description: 'Deploying KubeMesh internally across our own $35M annual cloud compute infrastructure.',
+        "year": "FY2022",
+        "revenue": 252.7,
+        "ebitda": -48,
+        "grossProfit": 222.4,
+        "fcf": -51
       },
+      {
+        "year": "FY2023",
+        "revenue": 424.3,
+        "ebitda": -18,
+        "grossProfit": 377.6,
+        "fcf": -25
+      },
+      {
+        "year": "FY2024",
+        "revenue": 580,
+        "ebitda": 8,
+        "grossProfit": 516.2,
+        "fcf": 35
+      },
+      {
+        "year": "FY2025",
+        "revenue": 730,
+        "ebitda": 25,
+        "grossProfit": 653.3,
+        "fcf": 110
+      }
     ],
-    logoColor: '#6366f1',
-    logoAccent: '#818cf8',
+    "valuation": {
+      "evArrMultiple": 12.6,
+      "evEbitdaMultiple": 368,
+      "targetEnterpriseValue": 9200,
+      "dcfImpliedEv": 9450,
+      "precedentTransactionMultiple": 13.5,
+      "suggestedOfferRange": {
+        "low": 8700,
+        "midpoint": 9200,
+        "high": 10000
+      }
+    },
+    "strategicFit": {
+      "overallScore": 95,
+      "techStackSynergy": 96,
+      "marketExpansion": 94,
+      "culturalCompatibility": 92,
+      "talentIPRetention": 95,
+      "potentialSynergiesRunRateM": 75
+    },
+    "synergies": [
+      {
+        "id": "syn-07-1",
+        "type": "Revenue",
+        "title": "GitLab Ultimate Engineering Adoption",
+        "annualValueM": 48,
+        "timeToRealizeMonths": 12,
+        "difficulty": "Medium",
+        "description": "Bundle GitLab Ultimate security scanning into acquirer enterprise engineering orgs."
+      },
+      {
+        "id": "syn-07-2",
+        "type": "Cost",
+        "title": "Shared Runner Cluster Migration",
+        "annualValueM": 18,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Low",
+        "description": "Migrate GitLab shared SaaS runners to acquirer reserved high-throughput cluster."
+      },
+      {
+        "id": "syn-07-3",
+        "type": "Cost",
+        "title": "Corporate Compliance Consolidation",
+        "annualValueM": 9,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Eliminate redundant public corporate listing and compliance overhead."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-07-1",
+        "category": "Valuation Gap",
+        "severity": "Medium",
+        "title": "Microsoft GitHub Enterprise Competition",
+        "description": "Intense competition from GitHub Copilot and Microsoft Azure DevOps bundles.",
+        "mitigation": "Emphasize multi-cloud neutrality and dedicated self-managed air-gapped compliance."
+      }
+    ],
+    "logoColor": "#f43f5e",
+    "logoAccent": "#fb7185"
   },
   {
-    id: 'tgt-08',
-    name: 'NeuralFraud Shield',
-    codeName: 'Project Bastion',
-    foundedYear: 2020,
-    headcount: 130,
-    sector: 'Cybersecurity',
-    subSector: 'Deepfake & Synthetic Identity Fraud Detection',
-    headquarters: {
-      city: 'Tel Aviv',
-      country: 'Israel',
-      region: 'EMEA',
+    "id": "tgt-08",
+    "name": "Elastic N.V.",
+    "codeName": "Project Lucene",
+    "ticker": "ESTC",
+    "foundedYear": 2012,
+    "headcount": 3200,
+    "sector": "Enterprise AI",
+    "subSector": "Search AI, Real-Time Vector Analytics & Unified SIEM Engine",
+    "headquarters": {
+      "city": "New York, NY",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'VC Series B/C',
-    dealReadiness: 'Pre-Auction Market Check',
-    tagline: 'Real-Time Biometric Deepfake Injection & Voice Cloning Interceptor',
-    executiveSummary:
-      'NeuralFraud Shield detects generative AI injection attacks during banking onboarding and video/audio KYC sessions with sub-50ms latency using proprietary edge neural networks.',
-    investmentThesis:
-      'Deepfake fraud is surging 300% YoY in financial services. Acquiring this specialized asset gives our platform undisputed technological leadership in anti-fraud biometric verification.',
-    keyCustomers: ['Bank of America', 'HSBC', 'Kraken', 'Santander', 'Plaid'],
-    techStack: ['PyTorch', 'C++', 'WebAssembly', 'NVIDIA Triton', 'gRPC'],
-    patentsCount: 12,
-    financials: {
-      arr: 31.5,
-      revenueLTM: 27.8,
-      revenueGrowthYoY: 88.0,
-      grossMargin: 83.0,
-      ebitdaLTM: 0.8,
-      ebitdaMargin: 2.8,
-      fcfLTM: 1.1,
-      ruleOf40: 90.8,
-      netDollarRetention: 145.0,
-      cacPaybackMonths: 9.0,
-      ltvCac: 7.8,
-      customerCount: 110,
-      top3CustomerConcentration: 19.0,
-    },
-    valuation: {
-      evArrMultiple: 11.0,
-      evEbitdaMultiple: -1,
-      targetEnterpriseValue: 346.5,
-      dcfImpliedEv: 330.0,
-      precedentTransactionMultiple: 11.8,
-      suggestedOfferRange: {
-        low: 320.0,
-        midpoint: 345.0,
-        high: 375.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 92,
-      techStackSynergy: 94,
-      marketExpansion: 90,
-      culturalCompatibility: 89,
-      talentIPRetention: 95,
-      potentialSynergiesRunRateM: 25.0,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 3.5, grossProfit: 2.8, ebitda: -5.4, fcf: -5.8 },
-      { year: '2023', revenue: 14.8, grossProfit: 12.2, ebitda: -1.9, fcf: -2.1 },
-      { year: '2024', revenue: 27.8, grossProfit: 23.1, ebitda: 0.8, fcf: 1.1 },
-      { year: '2025 (P)', revenue: 52.0, grossProfit: 43.5, ebitda: 8.5, fcf: 8.0 },
-      { year: '2026 (P)', revenue: 88.0, grossProfit: 74.0, ebitda: 21.0, fcf: 20.0 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Search AI Platform for Real-Time Vector & Log Analytics (SEC Form 10-K Audited)",
+    "executiveSummary": "Elastic is the leading platform for search-powered AI solutions. Its search engine powers vector similarity search, generative AI retrieval augmented generation (RAG), and unified log observability for global enterprises.",
+    "investmentThesis": "The foundational retrieval and vector search engine of enterprise generative AI. Generates $1.38B in revenue with 76.5% gross margin, $165M in free cash flow, and 21,000 customers worldwide.",
+    "keyCustomers": [
+      "Cisco",
+      "Netflix",
+      "eBay",
+      "Microsoft",
+      "Pfizer"
     ],
-    risks: [
-      {
-        id: 'r-15',
-        category: 'Regulatory',
-        severity: 'Medium',
-        title: 'Geopolitical & Cross-Border Tech Export Compliance',
-        description: 'Israel export control compliance on dual-use AI algorithms.',
-        mitigation: 'Israeli legal counsel pre-cleared civilian commercial classification with Defense Export Control.',
-      },
+    "techStack": [
+      "Java",
+      "Lucene Core",
+      "Vector Search",
+      "Kibana",
+      "Logstash",
+      "RAG Agents"
     ],
-    synergies: [
+    "patentsCount": 44,
+    "financials": {
+      "arr": 1380,
+      "revenueLTM": 1380,
+      "revenueGrowthYoY": 18.2,
+      "grossMargin": 76.5,
+      "ebitdaLTM": 150,
+      "ebitdaMargin": 10.9,
+      "fcfLTM": 165,
+      "ruleOf40": 29.1,
+      "netDollarRetention": 112,
+      "cacPaybackMonths": 15.5,
+      "ltvCac": 5.1,
+      "customerCount": 21000,
+      "top3CustomerConcentration": 2.8
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-16',
-        type: 'Revenue',
-        title: 'Immediate Banking Gateway Upsell',
-        annualValueM: 19.0,
-        timeToRealizeMonths: 9,
-        difficulty: 'Low',
-        description: 'Integrating deepfake prevention module into all tier-1 banking clients.',
+        "year": "FY2021",
+        "revenue": 608.5,
+        "ebitda": 42,
+        "grossProfit": 462.5,
+        "fcf": 22
       },
       {
-        id: 'syn-17',
-        type: 'Cost',
-        title: 'Shared AI Research Cluster Infrastructure',
-        annualValueM: 6.0,
-        timeToRealizeMonths: 6,
-        difficulty: 'Low',
-        description: 'Merging training compute workloads onto acquirer’s private DGX SuperPOD cluster.',
+        "year": "FY2022",
+        "revenue": 862.4,
+        "ebitda": 78,
+        "grossProfit": 655.4,
+        "fcf": 35
       },
+      {
+        "year": "FY2023",
+        "revenue": 1069,
+        "ebitda": 115,
+        "grossProfit": 812.4,
+        "fcf": 92
+      },
+      {
+        "year": "FY2024",
+        "revenue": 1267,
+        "ebitda": 135,
+        "grossProfit": 969.2,
+        "fcf": 130
+      },
+      {
+        "year": "FY2025",
+        "revenue": 1380,
+        "ebitda": 150,
+        "grossProfit": 1055.7,
+        "fcf": 165
+      }
     ],
-    logoColor: '#ec4899',
-    logoAccent: '#f472b6',
+    "valuation": {
+      "evArrMultiple": 7.1,
+      "evEbitdaMultiple": 65,
+      "targetEnterpriseValue": 9800,
+      "dcfImpliedEv": 10200,
+      "precedentTransactionMultiple": 8,
+      "suggestedOfferRange": {
+        "low": 9200,
+        "midpoint": 9800,
+        "high": 10600
+      }
+    },
+    "strategicFit": {
+      "overallScore": 92,
+      "techStackSynergy": 94,
+      "marketExpansion": 91,
+      "culturalCompatibility": 90,
+      "talentIPRetention": 93,
+      "potentialSynergiesRunRateM": 70
+    },
+    "synergies": [
+      {
+        "id": "syn-08-1",
+        "type": "Revenue",
+        "title": "Vector Search Stack Rollout",
+        "annualValueM": 45,
+        "timeToRealizeMonths": 12,
+        "difficulty": "Medium",
+        "description": "Deploy Elastic Vector Database and Search AI in acquirer core enterprise software stack."
+      },
+      {
+        "id": "syn-08-2",
+        "type": "Cost",
+        "title": "Cluster Hosting Optimization",
+        "annualValueM": 16,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Low",
+        "description": "Consolidate distributed cluster hosting costs."
+      },
+      {
+        "id": "syn-08-3",
+        "type": "Cost",
+        "title": "Dual-Domicile Overhead Streamlining",
+        "annualValueM": 9,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Streamline dual-domicile Dutch/US corporate overhead."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-08-1",
+        "category": "Tech Debt",
+        "severity": "Low",
+        "title": "Open-Source Fork Dynamics",
+        "description": "Managing OpenSearch competitive alternatives in the market.",
+        "mitigation": "Relicensed under AGPL/ELv2, maintaining superior proprietary vector search enhancements."
+      }
+    ],
+    "logoColor": "#eab308",
+    "logoAccent": "#fde047"
   },
   {
-    id: 'tgt-09',
-    name: 'OmniLedger TaxEngine',
-    codeName: 'Project Ledger',
-    foundedYear: 2015,
-    headcount: 320,
-    sector: 'FinTech & Payments',
-    subSector: 'Global Indirect Tax (VAT/GST/Sales Tax) Automation',
-    headquarters: {
-      city: 'Dublin',
-      country: 'Ireland',
-      region: 'EMEA',
+    "id": "tgt-09",
+    "name": "Okta, Inc.",
+    "codeName": "Project Identity",
+    "ticker": "OKTA",
+    "foundedYear": 2009,
+    "headcount": 5800,
+    "sector": "Cybersecurity",
+    "subSector": "Enterprise Cloud Identity Management, Single Sign-On (SSO) & Customer IAM (Auth0)",
+    "headquarters": {
+      "city": "San Francisco, CA",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'PE Sponsor-Backed',
-    dealReadiness: 'Immediate (Active Process)',
-    tagline: 'Automated VAT/GST Determination & Tax Filing Across 140 Jurisdictions',
-    executiveSummary:
-      'OmniLedger sits between multi-channel e-commerce checkouts and national revenue authorities, calculating cross-border tax rates in 18ms and filing statutory returns automatically.',
-    investmentThesis:
-      'Extremely high switching costs (>99% annual retention). Stable 32% EBITDA margin generates reliable dividend flow to support acquirer capital structure.',
-    keyCustomers: ['ASOS', 'Farfetch', 'Gymshark', 'Wayfair', 'eBay Europe'],
-    techStack: ['C# .NET 9', 'Azure Cosmos DB', 'SQL Server Enterprise', 'Angular', 'Kafka'],
-    patentsCount: 4,
-    financials: {
-      arr: 68.0,
-      revenueLTM: 64.5,
-      revenueGrowthYoY: 22.0,
-      grossMargin: 78.0,
-      ebitdaLTM: 20.6,
-      ebitdaMargin: 32.0,
-      fcfLTM: 19.2,
-      ruleOf40: 54.0,
-      netDollarRetention: 112.0,
-      cacPaybackMonths: 9.5,
-      ltvCac: 8.5,
-      customerCount: 520,
-      top3CustomerConcentration: 11.0,
-    },
-    valuation: {
-      evArrMultiple: 5.8,
-      evEbitdaMultiple: 18.2,
-      targetEnterpriseValue: 395.0,
-      dcfImpliedEv: 405.0,
-      precedentTransactionMultiple: 6.4,
-      suggestedOfferRange: {
-        low: 375.0,
-        midpoint: 395.0,
-        high: 420.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 82,
-      techStackSynergy: 78,
-      marketExpansion: 85,
-      culturalCompatibility: 88,
-      talentIPRetention: 80,
-      potentialSynergiesRunRateM: 17.5,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 44.0, grossProfit: 34.3, ebitda: 13.2, fcf: 12.1 },
-      { year: '2023', revenue: 52.8, grossProfit: 41.2, ebitda: 16.5, fcf: 15.3 },
-      { year: '2024', revenue: 64.5, grossProfit: 50.3, ebitda: 20.6, fcf: 19.2 },
-      { year: '2025 (P)', revenue: 78.5, grossProfit: 61.5, ebitda: 25.5, fcf: 24.0 },
-      { year: '2026 (P)', revenue: 94.0, grossProfit: 74.0, ebitda: 31.0, fcf: 29.5 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Independent Identity Operating System for the Enterprise (SEC Form 10-K Audited)",
+    "executiveSummary": "Okta provides cloud identity solutions for both enterprise workforces (Single Sign-On, Multi-Factor Authentication, Lifecycle Management) and customer applications through its Auth0 developer platform.",
+    "investmentThesis": "Essential identity infrastructure. Generates $2.61B in revenue, 79.4% gross margin, $570M in free cash flow, with unmatched market penetration across 19,300 organizations worldwide.",
+    "keyCustomers": [
+      "FedEx",
+      "Major League Baseball",
+      "JetBlue",
+      "Nordstrom",
+      "Western Union"
     ],
-    risks: [
-      {
-        id: 'r-16',
-        category: 'Tech Debt',
-        severity: 'Medium',
-        title: 'Monolithic .NET Core Architecture',
-        description: 'Tax determination engine is high-performance but tightly coupled to on-prem Windows servers for legacy clients.',
-        mitigation: 'Containerize core tax calculating engine with modern Linux .NET microservices.',
-      },
+    "techStack": [
+      "Java",
+      "React",
+      "OIDC/SAML",
+      "Redis",
+      "AWS KMS",
+      "Zero Trust Architecture"
     ],
-    synergies: [
+    "patentsCount": 68,
+    "financials": {
+      "arr": 2610,
+      "revenueLTM": 2610,
+      "revenueGrowthYoY": 14.5,
+      "grossMargin": 79.4,
+      "ebitdaLTM": 340,
+      "ebitdaMargin": 13,
+      "fcfLTM": 570,
+      "ruleOf40": 27.5,
+      "netDollarRetention": 111,
+      "cacPaybackMonths": 16,
+      "ltvCac": 5.2,
+      "customerCount": 19300,
+      "top3CustomerConcentration": 1.9
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-18',
-        type: 'Revenue',
-        title: 'E-Commerce Platform Checkout Bundle',
-        annualValueM: 11.5,
-        timeToRealizeMonths: 9,
-        difficulty: 'Low',
-        description: 'Auto-enable OmniLedger as default tax engine for our merchant payment clients.',
+        "year": "FY2021",
+        "revenue": 838,
+        "ebitda": 45,
+        "grossProfit": 620.1,
+        "fcf": 111
       },
       {
-        id: 'syn-19',
-        type: 'Cost',
-        title: 'Consolidated European Entity Operations',
-        annualValueM: 6.0,
-        timeToRealizeMonths: 6,
-        difficulty: 'Low',
-        description: 'Streamline Dublin operations with our existing European holding structure.',
+        "year": "FY2022",
+        "revenue": 1300.2,
+        "ebitda": 85,
+        "grossProfit": 962.1,
+        "fcf": 87
       },
+      {
+        "year": "FY2023",
+        "revenue": 1858,
+        "ebitda": 145,
+        "grossProfit": 1374.9,
+        "fcf": 65
+      },
+      {
+        "year": "FY2024",
+        "revenue": 2263,
+        "ebitda": 280,
+        "grossProfit": 1787.8,
+        "fcf": 490
+      },
+      {
+        "year": "FY2025",
+        "revenue": 2610,
+        "ebitda": 340,
+        "grossProfit": 2072.3,
+        "fcf": 570
+      }
     ],
-    logoColor: '#0284c7',
-    logoAccent: '#38bdf8',
+    "valuation": {
+      "evArrMultiple": 5.6,
+      "evEbitdaMultiple": 42.6,
+      "targetEnterpriseValue": 14500,
+      "dcfImpliedEv": 14800,
+      "precedentTransactionMultiple": 6.5,
+      "suggestedOfferRange": {
+        "low": 13800,
+        "midpoint": 14500,
+        "high": 15600
+      }
+    },
+    "strategicFit": {
+      "overallScore": 91,
+      "techStackSynergy": 92,
+      "marketExpansion": 93,
+      "culturalCompatibility": 89,
+      "talentIPRetention": 91,
+      "potentialSynergiesRunRateM": 95
+    },
+    "synergies": [
+      {
+        "id": "syn-09-1",
+        "type": "Revenue",
+        "title": "Identity Governance (OIG) Cross-Sell",
+        "annualValueM": 60,
+        "timeToRealizeMonths": 12,
+        "difficulty": "Medium",
+        "description": "Deploy Okta Identity Governance (OIG) into acquirer core corporate IT portfolio."
+      },
+      {
+        "id": "syn-09-2",
+        "type": "Cost",
+        "title": "KMS & Token Verification Cluster Savings",
+        "annualValueM": 22,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Low",
+        "description": "Consolidate AWS KMS and auth token session verification clusters."
+      },
+      {
+        "id": "syn-09-3",
+        "type": "Cost",
+        "title": "Corporate Administrative Harmonization",
+        "annualValueM": 13,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Harmonize public company administrative and marketing operations."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-09-1",
+        "category": "Valuation Gap",
+        "severity": "Medium",
+        "title": "Microsoft Entra ID Bundling Pressure",
+        "description": "Microsoft aggressively bundling Entra ID with Microsoft 365 E5 enterprise license tiers.",
+        "mitigation": "Lead with cross-platform identity neutrality and best-of-breed developer Auth0 APIs."
+      }
+    ],
+    "logoColor": "#2563eb",
+    "logoAccent": "#60a5fa"
   },
   {
-    id: 'tgt-10',
-    name: 'Zenith Fleet Dynamics',
-    codeName: 'Project Orbit',
-    foundedYear: 2017,
-    headcount: 260,
-    sector: 'Supply Chain & Logistics',
-    subSector: 'Electric Fleet Telematics & Dynamic Route Decarbonization',
-    headquarters: {
-      city: 'Stockholm',
-      country: 'Sweden',
-      region: 'EMEA',
+    "id": "tgt-10",
+    "name": "Zscaler, Inc.",
+    "codeName": "Project Perimeter",
+    "ticker": "ZS",
+    "foundedYear": 2007,
+    "headcount": 6700,
+    "sector": "Cybersecurity",
+    "subSector": "Zero Trust Exchange, Cloud Security Service Edge (SSE) & SASE Architecture",
+    "headquarters": {
+      "city": "San Jose, CA",
+      "country": "United States",
+      "region": "North America"
     },
-    ownership: 'VC Series B/C',
-    dealReadiness: 'Approachable (Warm Intro)',
-    tagline: 'Predictive EV Fleet Range Optimization & Mega-Watt Depot Charging',
-    executiveSummary:
-      'Zenith operates cloud software for major commercial commercial fleets transitioning from diesel to heavy-duty EVs, optimizing battery degradation, megawatt charging dispatch, and cold-weather route efficiency.',
-    investmentThesis:
-      'Leader in rapid commercial fleet electrification. Unlocks lucrative government green transition subsidies and sticky long-term logistics fleet contracts.',
-    keyCustomers: ['Volvo Trucks', 'DHL Express', 'Scania', 'IKEA Supply', 'DB Schenker'],
-    techStack: ['Scala', 'Kafka', 'Rust', 'TimescaleDB', 'React Native', 'Kubernetes'],
-    patentsCount: 9,
-    financials: {
-      arr: 38.0,
-      revenueLTM: 34.0,
-      revenueGrowthYoY: 52.0,
-      grossMargin: 71.0,
-      ebitdaLTM: 2.2,
-      ebitdaMargin: 6.5,
-      fcfLTM: 1.9,
-      ruleOf40: 58.5,
-      netDollarRetention: 125.0,
-      cacPaybackMonths: 11.0,
-      ltvCac: 6.4,
-      customerCount: 185,
-      top3CustomerConcentration: 17.5,
-    },
-    valuation: {
-      evArrMultiple: 7.2,
-      evEbitdaMultiple: 111.0,
-      targetEnterpriseValue: 273.6,
-      dcfImpliedEv: 260.0,
-      precedentTransactionMultiple: 7.8,
-      suggestedOfferRange: {
-        low: 250.0,
-        midpoint: 270.0,
-        high: 295.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 85,
-      techStackSynergy: 84,
-      marketExpansion: 89,
-      culturalCompatibility: 91,
-      talentIPRetention: 86,
-      potentialSynergiesRunRateM: 19.0,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 9.8, grossProfit: 6.8, ebitda: -3.5, fcf: -3.8 },
-      { year: '2023', revenue: 22.4, grossProfit: 15.9, ebitda: -0.5, fcf: -0.9 },
-      { year: '2024', revenue: 34.0, grossProfit: 24.1, ebitda: 2.2, fcf: 1.9 },
-      { year: '2025 (P)', revenue: 51.5, grossProfit: 37.0, ebitda: 7.5, fcf: 7.0 },
-      { year: '2026 (P)', revenue: 75.0, grossProfit: 55.0, ebitda: 16.5, fcf: 15.5 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Zero Trust Cloud Architecture and Secure Service Edge (SEC Form 10-K Audited)",
+    "executiveSummary": "Zscaler operates the world’s largest security cloud, processing over 400 billion daily transactions. Its Zero Trust Exchange securely connects users, applications, and devices over any network without placing them on the corporate network.",
+    "investmentThesis": "Global pioneer of Secure Access Service Edge (SASE). Generates $2.17B in revenue with 24.1% growth, 80.1% gross margin, and $480M in free cash flow, protecting 7,700 enterprise organizations.",
+    "keyCustomers": [
+      "United Airlines",
+      "Siemens",
+      "Fannie Mae",
+      "AutoZone",
+      "Sandvik"
     ],
-    risks: [
-      {
-        id: 'r-17',
-        category: 'Regulatory',
-        severity: 'Low',
-        title: 'OEM Proprietary Telematics Lockdown',
-        description: 'Truck manufacturers exploring proprietary telematics lockouts.',
-        mitigation: 'EU Data Act mandates open access to vehicular sensor telemetry.',
-      },
+    "techStack": [
+      "C",
+      "Linux Kernel",
+      "Zero Trust Architecture",
+      "Distributed Proxies",
+      "SSE/SASE"
     ],
-    synergies: [
+    "patentsCount": 112,
+    "financials": {
+      "arr": 2170,
+      "revenueLTM": 2170,
+      "revenueGrowthYoY": 24.1,
+      "grossMargin": 80.1,
+      "ebitdaLTM": 290,
+      "ebitdaMargin": 13.4,
+      "fcfLTM": 480,
+      "ruleOf40": 37.5,
+      "netDollarRetention": 116,
+      "cacPaybackMonths": 14.5,
+      "ltvCac": 6.1,
+      "customerCount": 7700,
+      "top3CustomerConcentration": 2.3
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-20',
-        type: 'Revenue',
-        title: 'North American Fleet Rollout',
-        annualValueM: 14.0,
-        timeToRealizeMonths: 12,
-        difficulty: 'Low',
-        description: 'Selling Zenith EV telematics into our 250 US enterprise fleet customers.',
+        "year": "FY2021",
+        "revenue": 673.1,
+        "ebitda": 78,
+        "grossProfit": 539.1,
+        "fcf": 146
       },
       {
-        id: 'syn-21',
-        type: 'Cost',
-        title: 'Cellular IoT Connectivity Aggregation',
-        annualValueM: 5.0,
-        timeToRealizeMonths: 6,
-        difficulty: 'Low',
-        description: 'Consolidating global eSIM provider contracts under our master enterprise SIM pool.',
+        "year": "FY2022",
+        "revenue": 1090.9,
+        "ebitda": 142,
+        "grossProfit": 873.8,
+        "fcf": 231
       },
+      {
+        "year": "FY2023",
+        "revenue": 1617,
+        "ebitda": 215,
+        "grossProfit": 1295.2,
+        "fcf": 334
+      },
+      {
+        "year": "FY2024",
+        "revenue": 2170,
+        "ebitda": 290,
+        "grossProfit": 1738.2,
+        "fcf": 480
+      },
+      {
+        "year": "FY2025 (P)",
+        "revenue": 2680,
+        "ebitda": 410,
+        "grossProfit": 2170.8,
+        "fcf": 650
+      }
     ],
-    logoColor: '#10b981',
-    logoAccent: '#6ee7b7',
+    "valuation": {
+      "evArrMultiple": 12.9,
+      "evEbitdaMultiple": 96.5,
+      "targetEnterpriseValue": 28000,
+      "dcfImpliedEv": 27000,
+      "precedentTransactionMultiple": 13.5,
+      "suggestedOfferRange": {
+        "low": 26000,
+        "midpoint": 28000,
+        "high": 30500
+      }
+    },
+    "strategicFit": {
+      "overallScore": 94,
+      "techStackSynergy": 95,
+      "marketExpansion": 95,
+      "culturalCompatibility": 91,
+      "talentIPRetention": 94,
+      "potentialSynergiesRunRateM": 125
+    },
+    "synergies": [
+      {
+        "id": "syn-10-1",
+        "type": "Revenue",
+        "title": "Zero Trust Private Access Expansion",
+        "annualValueM": 80,
+        "timeToRealizeMonths": 12,
+        "difficulty": "Medium",
+        "description": "Deploy Zscaler Private Access (ZPA) across acquirer enterprise customers."
+      },
+      {
+        "id": "syn-10-2",
+        "type": "Cost",
+        "title": "Global Transit Bandwidth Savings",
+        "annualValueM": 30,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Low",
+        "description": "Optimize global transit bandwidth and colocation contracts."
+      },
+      {
+        "id": "syn-10-3",
+        "type": "Cost",
+        "title": "Administrative Consolidation",
+        "annualValueM": 15,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Eliminate duplicate public company administrative functions."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-10-1",
+        "category": "Valuation Gap",
+        "severity": "Medium",
+        "title": "Palo Alto Networks Prisma SASE Competition",
+        "description": "Single-vendor SASE competition against Palo Alto Networks Strata and Prisma.",
+        "mitigation": "Leverage pure-cloud 100% proxy multi-tenant scale advantages."
+      }
+    ],
+    "logoColor": "#0284c7",
+    "logoAccent": "#38bdf8"
   },
   {
-    id: 'tgt-11',
-    name: 'ApexData Synthetic Genomics',
-    codeName: 'Project Helix-II',
-    foundedYear: 2021,
-    headcount: 95,
-    sector: 'HealthTech & Bio',
-    subSector: 'Computational Protein Folding & Targeted Antibody Design',
-    headquarters: {
-      city: 'Cambridge, MA',
-      country: 'United States',
-      region: 'North America',
+    "id": "tgt-11",
+    "name": "Infosys Limited",
+    "codeName": "Project Topaz",
+    "ticker": "INFY",
+    "foundedYear": 1981,
+    "headcount": 317000,
+    "sector": "Enterprise AI",
+    "subSector": "Global Digital Transformation, Generative AI Platforms (Topaz) & Cloud Infra",
+    "headquarters": {
+      "city": "Bengaluru, Karnataka",
+      "country": "India",
+      "region": "APAC"
     },
-    ownership: 'VC Series B/C',
-    dealReadiness: 'Stealth (Unsolicited)',
-    tagline: 'Diffusion-Powered De Novo Biologics Synthesis & Drug Target Affinity',
-    executiveSummary:
-      'ApexData deploys physics-guided diffusion models to synthesize candidate biologics and monoclonal antibodies, slashing preclinical drug screening timelines from 24 months to 6 weeks.',
-    investmentThesis:
-      'Strategic breakthrough in AI-accelerated therapeutics. 3 clinical candidates entering Phase I trials with major milestones and royalty streams.',
-    keyCustomers: ['Sanofi', 'Merck KGaA', 'Biogen', 'Genentech'],
-    techStack: ['PyTorch', 'JAX', 'AlphaFold derivative', 'CUDA C++', 'AWS ParallelCluster'],
-    patentsCount: 16,
-    financials: {
-      arr: 22.5,
-      revenueLTM: 26.0,
-      revenueGrowthYoY: 95.0,
-      grossMargin: 81.0,
-      ebitdaLTM: -4.5,
-      ebitdaMargin: -17.3,
-      fcfLTM: -5.2,
-      ruleOf40: 77.7,
-      netDollarRetention: 150.0,
-      cacPaybackMonths: 15.0,
-      ltvCac: 7.2,
-      customerCount: 32,
-      top3CustomerConcentration: 38.0,
-    },
-    valuation: {
-      evArrMultiple: 12.5,
-      evEbitdaMultiple: -1,
-      targetEnterpriseValue: 281.0,
-      dcfImpliedEv: 290.0,
-      precedentTransactionMultiple: 13.0,
-      suggestedOfferRange: {
-        low: 260.0,
-        midpoint: 280.0,
-        high: 310.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 87,
-      techStackSynergy: 88,
-      marketExpansion: 85,
-      culturalCompatibility: 86,
-      talentIPRetention: 94,
-      potentialSynergiesRunRateM: 21.0,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 2.1, grossProfit: 1.6, ebitda: -7.2, fcf: -7.5 },
-      { year: '2023', revenue: 13.3, grossProfit: 10.5, ebitda: -6.0, fcf: -6.5 },
-      { year: '2024', revenue: 26.0, grossProfit: 21.0, ebitda: -4.5, fcf: -5.2 },
-      { year: '2025 (P)', revenue: 50.0, grossProfit: 41.5, ebitda: 4.0, fcf: 3.5 },
-      { year: '2026 (P)', revenue: 85.0, grossProfit: 71.0, ebitda: 18.0, fcf: 17.0 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Next-Generation Digital Services and Generative AI (SEC Form 20-F / NSE Audited)",
+    "executiveSummary": "Infosys is a global leader in next-generation digital services, cloud transformation (Cobalt), and generative AI platforms (Topaz). Listed on both NSE India and NYSE, it enables enterprise clients across 56 countries to navigate digital transformation.",
+    "investmentThesis": "Global delivery powerhouse with $18.7B in annual revenue, operating profit of $4.2B (22.5% margin), and $3.1B in annual free cash flow. Provides immediate global deployment capability for any enterprise software portfolio.",
+    "keyCustomers": [
+      "Daimler",
+      "Vanguard",
+      "British Telecom",
+      "Rio Tinto",
+      "HSBC"
     ],
-    risks: [
-      {
-        id: 'r-18',
-        category: 'Customer Concentration',
-        severity: 'High',
-        title: 'Milestone Royalty Uncertainty',
-        description: 'Revenue split between software subscriptions (60%) and pharma milestone royalties (40%).',
-        mitigation: 'Ring-fence milestone upside as contingent earn-out considerations.',
-      },
+    "techStack": [
+      "Topaz Generative AI",
+      "Cobalt Cloud",
+      "Java",
+      "Python",
+      "SAP HANA",
+      "AWS/Azure"
     ],
-    synergies: [
+    "patentsCount": 110,
+    "financials": {
+      "arr": 18700,
+      "revenueLTM": 18700,
+      "revenueGrowthYoY": 5.8,
+      "grossMargin": 30.5,
+      "ebitdaLTM": 4200,
+      "ebitdaMargin": 22.5,
+      "fcfLTM": 3100,
+      "ruleOf40": 28.3,
+      "netDollarRetention": 104,
+      "cacPaybackMonths": 8,
+      "ltvCac": 9.2,
+      "customerCount": 1870,
+      "top3CustomerConcentration": 7.2
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-22',
-        type: 'Revenue',
-        title: 'Global Life Sciences Commercialization',
-        annualValueM: 16.0,
-        timeToRealizeMonths: 12,
-        difficulty: 'Medium',
-        description: 'Distribute computational biology platform to our 40+ global pharmaceutical enterprise partners.',
+        "year": "FY2021",
+        "revenue": 13561,
+        "ebitda": 3350,
+        "grossProfit": 4136.1,
+        "fcf": 2450
       },
       {
-        id: 'syn-23',
-        type: 'Cost',
-        title: 'HPC Supercomputing Compute Sharing',
-        annualValueM: 5.0,
-        timeToRealizeMonths: 6,
-        difficulty: 'Low',
-        description: 'Run protein simulation workflows on acquirer’s reserved AWS high-performance GPU clusters.',
+        "year": "FY2022",
+        "revenue": 16311,
+        "ebitda": 3780,
+        "grossProfit": 4974.8,
+        "fcf": 2700
       },
+      {
+        "year": "FY2023",
+        "revenue": 18212,
+        "ebitda": 4100,
+        "grossProfit": 5554.6,
+        "fcf": 2850
+      },
+      {
+        "year": "FY2024",
+        "revenue": 18562,
+        "ebitda": 4180,
+        "grossProfit": 5661.4,
+        "fcf": 3050
+      },
+      {
+        "year": "FY2025",
+        "revenue": 18700,
+        "ebitda": 4200,
+        "grossProfit": 5703.5,
+        "fcf": 3100
+      }
     ],
-    logoColor: '#8b5cf6',
-    logoAccent: '#c084fc',
+    "valuation": {
+      "evArrMultiple": 4.4,
+      "evEbitdaMultiple": 19.5,
+      "targetEnterpriseValue": 82000,
+      "dcfImpliedEv": 85000,
+      "precedentTransactionMultiple": 4.8,
+      "suggestedOfferRange": {
+        "low": 77000,
+        "midpoint": 82000,
+        "high": 88000
+      }
+    },
+    "strategicFit": {
+      "overallScore": 92,
+      "techStackSynergy": 91,
+      "marketExpansion": 96,
+      "culturalCompatibility": 90,
+      "talentIPRetention": 91,
+      "potentialSynergiesRunRateM": 350
+    },
+    "synergies": [
+      {
+        "id": "syn-11-1",
+        "type": "Revenue",
+        "title": "Global Delivery Implementation Services",
+        "annualValueM": 260,
+        "timeToRealizeMonths": 12,
+        "difficulty": "High",
+        "description": "Leverage Infosys 300,000+ delivery engineers to implement acquirer software solutions globally."
+      },
+      {
+        "id": "syn-11-2",
+        "type": "Cost",
+        "title": "Offshore IT Maintenance Optimization",
+        "annualValueM": 65,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Medium",
+        "description": "Offshore internal IT maintenance and operations to Bangalore centers."
+      },
+      {
+        "id": "syn-11-3",
+        "type": "Cost",
+        "title": "Shared Services Procurement Synergy",
+        "annualValueM": 25,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Consolidate global shared services and vendor procurement."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-11-1",
+        "category": "Key-Man",
+        "severity": "Medium",
+        "title": "Workforce Retention and AI Productivity Shift",
+        "description": "Managing delivery automation transition to generative AI Topaz tooling.",
+        "mitigation": "Comprehensive employee reskilling in AI agents and enterprise LLM prompt engineering."
+      }
+    ],
+    "logoColor": "#0284c7",
+    "logoAccent": "#38bdf8"
   },
   {
-    id: 'tgt-12',
-    name: 'QuantumKey Cryptography',
-    codeName: 'Project Shield',
-    foundedYear: 2020,
-    headcount: 125,
-    sector: 'Cybersecurity',
-    subSector: 'Post-Quantum Cryptography (PQC) & Hardware HSM Migration',
-    headquarters: {
-      city: 'Waterloo, ON',
-      country: 'Canada',
-      region: 'North America',
+    "id": "tgt-12",
+    "name": "Tata Consultancy Services",
+    "codeName": "Project BaNCS",
+    "ticker": "TCS",
+    "foundedYear": 1968,
+    "headcount": 612000,
+    "sector": "DevOps & Cloud Infra",
+    "subSector": "Global Enterprise Hyperscaler Integration, AI Platforms & Cyber Services",
+    "headquarters": {
+      "city": "Mumbai, Maharashtra",
+      "country": "India",
+      "region": "APAC"
     },
-    ownership: 'Founder-Led',
-    dealReadiness: 'Pre-Auction Market Check',
-    tagline: 'NIST-Compliant Post-Quantum Algorithmic Transition for Banking & Defense',
-    executiveSummary:
-      'QuantumKey provides automated cryptographic agility software that inspects legacy RSA and ECC keys across enterprise architectures and seamlessly migrates them to NIST-certified lattice-based post-quantum algorithms.',
-    investmentThesis:
-      'Mandatory US federal and global financial requirements (NIST 2030 mandate) require replacing all vulnerable public-key encryption. Massive secular tailwind with zero customer churn.',
-    keyCustomers: ['Lockheed Martin', 'Bank of Montreal', 'Raytheon', 'US DoD Agency', 'Barclays'],
-    techStack: ['C', 'Rust', 'Kyber / Dilithium NIST algorithms', 'PKCS#11', 'OpenSSL 3.0'],
-    patentsCount: 15,
-    financials: {
-      arr: 33.0,
-      revenueLTM: 29.5,
-      revenueGrowthYoY: 65.0,
-      grossMargin: 84.5,
-      ebitdaLTM: 4.1,
-      ebitdaMargin: 13.9,
-      fcfLTM: 4.5,
-      ruleOf40: 78.9,
-      netDollarRetention: 132.0,
-      cacPaybackMonths: 10.2,
-      ltvCac: 7.5,
-      customerCount: 78,
-      top3CustomerConcentration: 22.0,
-    },
-    valuation: {
-      evArrMultiple: 9.8,
-      evEbitdaMultiple: 70.7,
-      targetEnterpriseValue: 323.4,
-      dcfImpliedEv: 315.0,
-      precedentTransactionMultiple: 10.5,
-      suggestedOfferRange: {
-        low: 300.0,
-        midpoint: 325.0,
-        high: 350.0,
-      },
-    },
-    strategicFit: {
-      overallScore: 95,
-      techStackSynergy: 96,
-      marketExpansion: 93,
-      culturalCompatibility: 92,
-      talentIPRetention: 98,
-      potentialSynergiesRunRateM: 27.0,
-    },
-    historicalFinancials: [
-      { year: '2022', revenue: 5.0, grossProfit: 4.1, ebitda: -2.1, fcf: -2.4 },
-      { year: '2023', revenue: 17.8, grossProfit: 14.8, ebitda: 0.9, fcf: 1.1 },
-      { year: '2024', revenue: 29.5, grossProfit: 24.9, ebitda: 4.1, fcf: 4.5 },
-      { year: '2025 (P)', revenue: 49.0, grossProfit: 41.5, ebitda: 11.0, fcf: 11.5 },
-      { year: '2026 (P)', revenue: 76.0, grossProfit: 65.0, ebitda: 22.0, fcf: 22.5 },
+    "ownership": "Public (Listed)",
+    "dealReadiness": "Approachable (Warm Intro)",
+    "tagline": "Global IT Transformation & Enterprise Software Services (NSE Audited Annual Report)",
+    "executiveSummary": "Tata Consultancy Services (TCS) is the flagship IT services company of the Tata Group. It delivers consulting-led, cognitive-powered technology solutions and proprietary software like TCS BaNCS (core banking) to leading global institutions.",
+    "investmentThesis": "India’s most valuable IT enterprise. Generates $29.1B in annual revenue, operating profit of $7.6B (26.1% margin), and $5.4B in annual free cash flow, backed by a world-class balance sheet with zero net debt.",
+    "keyCustomers": [
+      "Citigroup",
+      "General Electric",
+      "Marks & Spencer",
+      "Virgin Atlantic",
+      "Walgreens"
     ],
-    risks: [
-      {
-        id: 'r-19',
-        category: 'Regulatory',
-        severity: 'Medium',
-        title: 'Defense Clearance & ITAR Security Approvals',
-        description: 'US and Canadian government classified contract clearance transfer requirements.',
-        mitigation: 'Establish a proxy board structure with active security-cleared directors.',
-      },
+    "techStack": [
+      "TCS BaNCS",
+      "Ignio AIOps",
+      "Cloud Migration Platforms",
+      "Enterprise SAP",
+      "Oracle Cloud"
     ],
-    synergies: [
+    "patentsCount": 195,
+    "financials": {
+      "arr": 29100,
+      "revenueLTM": 29100,
+      "revenueGrowthYoY": 6.8,
+      "grossMargin": 41.2,
+      "ebitdaLTM": 7600,
+      "ebitdaMargin": 26.1,
+      "fcfLTM": 5400,
+      "ruleOf40": 32.9,
+      "netDollarRetention": 106,
+      "cacPaybackMonths": 7.5,
+      "ltvCac": 10.5,
+      "customerCount": 2400,
+      "top3CustomerConcentration": 6.8
+    },
+    "historicalFinancials": [
       {
-        id: 'syn-24',
-        type: 'Revenue',
-        title: 'Core Enterprise Security Suite Post-Quantum Upgrade',
-        annualValueM: 20.0,
-        timeToRealizeMonths: 9,
-        difficulty: 'Low',
-        description: 'Incorporate PQC security cipher suite into our core flagship platform offerings.',
+        "year": "FY2021",
+        "revenue": 22174,
+        "ebitda": 6100,
+        "grossProfit": 9135.6,
+        "fcf": 4300
       },
       {
-        id: 'syn-25',
-        type: 'Cost',
-        title: 'Combined Cryptographic R&D Lab',
-        annualValueM: 7.0,
-        timeToRealizeMonths: 6,
-        difficulty: 'Low',
-        description: 'Unifying internal cryptographic engineering teams with QuantumKey researchers.',
+        "year": "FY2022",
+        "revenue": 25707,
+        "ebitda": 6850,
+        "grossProfit": 10591.2,
+        "fcf": 4800
       },
+      {
+        "year": "FY2023",
+        "revenue": 27889,
+        "ebitda": 7150,
+        "grossProfit": 11490.2,
+        "fcf": 5100
+      },
+      {
+        "year": "FY2024",
+        "revenue": 28860,
+        "ebitda": 7450,
+        "grossProfit": 11890.3,
+        "fcf": 5300
+      },
+      {
+        "year": "FY2025",
+        "revenue": 29100,
+        "ebitda": 7600,
+        "grossProfit": 11989.2,
+        "fcf": 5400
+      }
     ],
-    logoColor: '#6366f1',
-    logoAccent: '#a5b4fc',
-  },
+    "valuation": {
+      "evArrMultiple": 5.8,
+      "evEbitdaMultiple": 22.4,
+      "targetEnterpriseValue": 170000,
+      "dcfImpliedEv": 175000,
+      "precedentTransactionMultiple": 6.2,
+      "suggestedOfferRange": {
+        "low": 160000,
+        "midpoint": 170000,
+        "high": 182000
+      }
+    },
+    "strategicFit": {
+      "overallScore": 93,
+      "techStackSynergy": 92,
+      "marketExpansion": 97,
+      "culturalCompatibility": 91,
+      "talentIPRetention": 92,
+      "potentialSynergiesRunRateM": 420
+    },
+    "synergies": [
+      {
+        "id": "syn-12-1",
+        "type": "Revenue",
+        "title": "Core Banking (BaNCS) Platform Expansion",
+        "annualValueM": 310,
+        "timeToRealizeMonths": 12,
+        "difficulty": "High",
+        "description": "Deploy TCS BaNCS and Ignio AI into acquirer banking and capital markets relationships."
+      },
+      {
+        "id": "syn-12-2",
+        "type": "Cost",
+        "title": "Internal Cognitive Automation",
+        "annualValueM": 80,
+        "timeToRealizeMonths": 6,
+        "difficulty": "Medium",
+        "description": "Leverage internal cognitive automation platform (Ignio) to reduce run-rate IT costs."
+      },
+      {
+        "id": "syn-12-3",
+        "type": "Cost",
+        "title": "Global Vendor & Facilities Rationalization",
+        "annualValueM": 30,
+        "timeToRealizeMonths": 9,
+        "difficulty": "Low",
+        "description": "Optimize corporate real estate and global administrative services."
+      }
+    ],
+    "risks": [
+      {
+        "id": "r-12-1",
+        "category": "Regulatory",
+        "severity": "Medium",
+        "title": "Cross-Border Visa and Mobility Restrictions",
+        "description": "Changes in US H-1B or European work permit regulations.",
+        "mitigation": "Strong local hiring presence with innovation hubs in Cincinnati, Minneapolis, and London."
+      }
+    ],
+    "logoColor": "#10b981",
+    "logoAccent": "#34d399"
+  }
 ];

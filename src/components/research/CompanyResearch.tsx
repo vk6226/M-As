@@ -44,10 +44,8 @@ import { FinancialBars } from './FinancialBars';
 import { downloadTextFile } from '../../utils/exportUtils';
 import { generateCompanyWithAi } from '../../utils/aiCompanyGenerator';
 import { IndiaResearch } from './IndiaResearch';
-import { IndiaPrivate } from './IndiaPrivate';
 import type { ResearchMarket } from '../../context/DealflowContext';
 
-/* ---------- formatting ---------- */
 const SYMBOL: Record<string, string> = { USD: '$', EUR: '€', GBP: '£', JPY: '¥', INR: '₹', CNY: '¥', CAD: 'C$', AUD: 'A$', CHF: 'CHF ' };
 export const fmtMoney = (n: number | undefined, ccy = 'USD') => {
   if (n === undefined || Number.isNaN(n)) return '—';
@@ -79,7 +77,10 @@ export const CompanyResearch: React.FC = () => {
   useEffect(() => {
     if (market !== 'us' || directory) return;
     loadDirectory()
-      .then(setDirectory)
+      .then((dir) => {
+        setDirectory(dir);
+        setDirError('');
+      })
       .catch((e: Error) => setDirError(e.message));
   }, [market, directory]);
 
@@ -97,7 +98,6 @@ export const CompanyResearch: React.FC = () => {
   const MARKET_COPY: Record<ResearchMarket, { eyebrow: string; desc: string }> = {
     us: { eyebrow: 'Live data · SEC EDGAR', desc: 'Search any SEC-registered company for live financial statements, M&A metrics, valuation, filings and deal agreements, straight from the regulator.' },
     in: { eyebrow: 'Live data · NSE India', desc: 'Search any NSE-listed company for live price and market cap, quarterly results, shareholding, exchange filings and M&A disclosures.' },
-    'in-private': { eyebrow: 'India · unlisted companies', desc: 'Analyse unlisted Indian companies from their MCA (AOC-4) financial statements and track the ROC filings needed for diligence.' },
   };
 
   return (
@@ -110,15 +110,13 @@ export const CompanyResearch: React.FC = () => {
           onChange={setResearchMarket}
           layoutId="research-market"
           options={[
-            { value: 'us', label: 'United States · listed' },
+            { value: 'us', label: 'United States · listed (SEC)' },
             { value: 'in', label: 'India · listed (NSE)' },
-            { value: 'in-private', label: 'India · unlisted (MCA)' },
           ]}
         />
       </div>
 
       {researchMarket === 'in' && <IndiaResearch />}
-      {researchMarket === 'in-private' && <IndiaPrivate />}
       {researchMarket === 'us' && (
       <>
       <div className="research-search">
@@ -222,7 +220,6 @@ const PrivateCompanyNotice: React.FC<{ name: string }> = ({ name }) => {
   );
 };
 
-/* ======================================================================== */
 
 const CompanyWorkspace: React.FC<{ cik: string }> = ({ cik }) => {
   const { addTarget, showToast, setCurrentView, targets } = useDealflow();
@@ -313,7 +310,6 @@ const CompanyWorkspace: React.FC<{ cik: string }> = ({ cik }) => {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }} style={{ marginTop: 24 }}>
-      {/* Company header */}
       <div className="glass-panel research-head" data-no-reveal>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 0 }}>
           <span className="tcard__logo" style={{ width: 54, height: 54, borderRadius: 14, background: 'linear-gradient(140deg, #6d78f5, #b48cff 130%)' }}>
@@ -394,7 +390,6 @@ const FinUnavailable: React.FC<{ msg: string }> = ({ msg }) => (
   <EmptyState icon={<AlertTriangle size={22} />} title="Financial data unavailable" description={msg} />
 );
 
-/* ---------- Overview ---------- */
 const OverviewTab: React.FC<{ profile: CompanyProfile; fin: FinancialStatements | null; finError: string }> = ({ profile, fin, finError }) => {
   const signals = useMemo(() => maSignals(profile), [profile]);
   if (finError && !fin)
@@ -520,7 +515,6 @@ const SignalsPanel: React.FC<{ signals: Signal[] }> = ({ signals }) => (
   </Panel>
 );
 
-/* ---------- Statements ---------- */
 type Row = { label: string; get: (p: FinancialStatements['annual'][number]) => number | undefined; kind?: 'money' | 'pct' | 'x' | 'eps'; strong?: boolean };
 
 const STATEMENTS: { title: string; rows: Row[] }[] = [
@@ -665,7 +659,6 @@ const StatementsTab: React.FC<{ profile: CompanyProfile; fin: FinancialStatement
   );
 };
 
-/* ---------- Valuation ---------- */
 const ValuationTab: React.FC<{ ticker: string; fin: FinancialStatements | null; finError: string }> = ({ ticker, fin, finError }) => {
   const [key, setKey] = useState(getMarketKey());
   const [keyDraft, setKeyDraft] = useState('');
@@ -786,7 +779,6 @@ const ValuationTab: React.FC<{ ticker: string; fin: FinancialStatements | null; 
   );
 };
 
-/* ---------- Filings ---------- */
 const CATEGORIES: (FilingCategory | 'All')[] = ['All', 'Financial reports', 'Deal & merger', 'Material events', 'Ownership & control', 'Governance', 'Capital raising'];
 
 function documentPack(profile: CompanyProfile): { title: string; items: Filing[] }[] {
@@ -911,7 +903,6 @@ const FilingsTab: React.FC<{ profile: CompanyProfile; fin: FinancialStatements |
   );
 };
 
-/* ---------- Deal history ---------- */
 const DealsTab: React.FC<{ profile: CompanyProfile }> = ({ profile }) => {
   const [hits, setHits] = useState<FtsHit[] | null>(null);
   const [err, setErr] = useState('');

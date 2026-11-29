@@ -12,7 +12,6 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      {/* 5-Year Historical & Projected Growth Bar Visualizer */}
       <div style={{
         background: 'rgba(var(--surface-rgb), 0.7)',
         padding: '20px',
@@ -38,7 +37,6 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
           </div>
         </div>
 
-        {/* Dynamic Visual Bars */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: `repeat(${target.historicalFinancials.length}, 1fr)`,
@@ -65,7 +63,6 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
                   gap: '6px',
                 }}
               >
-                {/* Metrics label on top */}
                 <span style={{
                   fontSize: '0.725rem',
                   fontFamily: 'var(--font-mono)',
@@ -75,7 +72,6 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
                   ${f.revenue}M
                 </span>
 
-                {/* Bars Container */}
                 <div style={{
                   display: 'flex',
                   alignItems: 'flex-end',
@@ -84,7 +80,6 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
                   height: '100%',
                   justifyContent: 'center',
                 }}>
-                  {/* Revenue Bar */}
                   <div
                     style={{
                       width: '45%',
@@ -98,7 +93,6 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
                     title={`Revenue: $${f.revenue}M`}
                   />
 
-                  {/* EBITDA Bar */}
                   <div
                     style={{
                       width: '45%',
@@ -112,7 +106,6 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
                   />
                 </div>
 
-                {/* Year Label */}
                 <div style={{
                   fontSize: '0.75rem',
                   fontWeight: 600,
@@ -126,7 +119,6 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
           })}
         </div>
 
-        {/* Detailed Table underneath */}
         <div style={{ overflowX: 'auto', marginTop: '16px' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
             <thead>
@@ -175,13 +167,11 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
         </div>
       </div>
 
-      {/* SaaS & Enterprise Operational Unit Economics */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
         gap: '16px',
       }}>
-        {/* Retention & CAC */}
         <div style={{
           background: 'rgba(var(--surface-rgb), 0.7)',
           padding: '16px',
@@ -214,7 +204,6 @@ export const FinancialTeardownChart: React.FC<FinancialTeardownChartProps> = ({ 
           </div>
         </div>
 
-        {/* Customer Base & Concentration */}
         <div style={{
           background: 'rgba(var(--surface-rgb), 0.7)',
           padding: '16px',

@@ -20,9 +20,6 @@ Conditions:
   CreateCloudFront: !Equals [!Ref EnableCloudFront, 'true']
 
 Resources:
-  # ============================================================================
-  # SERVICE 1: Amazon S3 (Static Web App Hosting with Direct Website Endpoint)
-  # ============================================================================
   WebAppBucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -49,9 +46,6 @@ Resources:
             Action: 's3:GetObject'
             Resource: !Sub '${WebAppBucket.Arn}/*'
 
-  # ============================================================================
-  # SERVICE 2: Amazon S3 Virtual Data Room + Glacier Lifecycle (Archival)
-  # ============================================================================
   DealDocumentsBucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -69,9 +63,6 @@ Resources:
               - TransitionInDays: 90
                 StorageClass: GLACIER
 
-  # ============================================================================
-  # SERVICE 3 & 4: Amazon CloudFront (Global CDN) + Origin Access Control
-  # ============================================================================
   CloudFrontOriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
     Condition: CreateCloudFront
@@ -108,9 +99,6 @@ Resources:
             Cookies:
               Forward: none
 
-  # ============================================================================
-  # SERVICE 5: AWS KMS (Customer Managed Encryption Keys - CMEK)
-  # ============================================================================
   DealDataKmsKey:
     Type: AWS::KMS::Key
     Properties:
@@ -132,9 +120,6 @@ Resources:
       AliasName: !Sub 'alias/${ProjectName}-key'
       TargetKeyId: !Ref DealDataKmsKey
 
-  # ============================================================================
-  # SERVICE 6 & 7: Amazon DynamoDB (Targets & Pipeline Deals - On-Demand $0 Idle)
-  # ============================================================================
   TargetsMasterTable:
     Type: AWS::DynamoDB::Table
     Properties:
@@ -177,9 +162,6 @@ Resources:
           Projection:
             ProjectionType: ALL
 
-  # ============================================================================
-  # SERVICE 8: Amazon Cognito (User Authentication & Deal Team Roles)
-  # ============================================================================
   CognitoUserPool:
     Type: AWS::Cognito::UserPool
     Properties:
@@ -201,9 +183,6 @@ Resources:
         - ALLOW_USER_SRP_AUTH
         - ALLOW_REFRESH_TOKEN_AUTH
 
-  # ============================================================================
-  # SERVICE 9 & 10: AWS IAM & AWS Lambda (Serverless M&A Engine)
-  # ============================================================================
   LambdaExecutionRole:
     Type: AWS::IAM::Role
     Properties:
@@ -260,9 +239,6 @@ Resources:
                   'body': json.dumps({'status': 'online', 'service': 'AURA M&A Intelligence Platform Engine v3.4'})
               }
 
-  # ============================================================================
-  # SERVICE 11: Amazon API Gateway (Serverless REST API)
-  # ============================================================================
   ApiGatewayRestApi:
     Type: AWS::ApiGateway::RestApi
     Properties:
@@ -303,9 +279,6 @@ Resources:
       Principal: apigateway.amazonaws.com
       SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ApiGatewayRestApi}/*/*/*'
 
-  # ============================================================================
-  # SERVICE 12: Amazon SNS (Deal Milestone Notifications)
-  # ============================================================================
   DealAlertsTopic:
     Type: AWS::SNS::Topic
     Properties:
@@ -318,9 +291,6 @@ Resources:
       Protocol: email
       Endpoint: !Ref AdminAlertEmail
 
-  # ============================================================================
-  # SERVICE 13: Amazon EventBridge (Daily Market Check Cron)
-  # ============================================================================
   DailyMarketCheckRule:
     Type: AWS::Events::Rule
     Properties:
@@ -332,18 +302,12 @@ Resources:
         - Arn: !GetAtt MnaEngineLambda.Arn
           Id: 'MnaEngineTarget'
 
-  # ============================================================================
-  # SERVICE 14: Amazon CloudWatch (Audit Logging & Performance)
-  # ============================================================================
   ApiLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub '/aws/lambda/${ProjectName}-engine'
       RetentionInDays: 14
 
-  # ============================================================================
-  # SERVICE 15: Amazon SQS (CIM Ingestion Buffer & Dead-Letter Queue)
-  # ============================================================================
   CimDeadLetterQueue:
     Type: AWS::SQS::Queue
     Properties:
@@ -359,9 +323,6 @@ Resources:
         deadLetterTargetArn: !GetAtt CimDeadLetterQueue.Arn
         maxReceiveCount: 3
 
-  # ============================================================================
-  # SERVICE 16: AWS Step Functions (Due Diligence State Machine)
-  # ============================================================================
   StepFunctionsExecutionRole:
     Type: AWS::IAM::Role
     Properties:
@@ -411,9 +372,6 @@ Resources:
           }
         }
 
-  # ============================================================================
-  # SERVICE 17: AWS Secrets Manager (Financial API Credentials)
-  # ============================================================================
   SecEdgarApiSecret:
     Type: AWS::SecretsManager::Secret
     Properties:
@@ -421,9 +379,6 @@ Resources:
       Description: 'API keys for SEC EDGAR, market multiples, and PitchBook feeds'
       SecretString: '{"status": "configured", "provider": "sec-edgar"}'
 
-  # ============================================================================
-  # SERVICE 18: AWS Budgets ($20 Early Credit Safety Alarm)
-  # ============================================================================
   CreditProtectionBudget:
     Type: AWS::Budgets::Budget
     Properties:

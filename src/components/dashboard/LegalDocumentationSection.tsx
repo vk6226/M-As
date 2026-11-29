@@ -14,7 +14,6 @@ export const LegalDocumentationSection: React.FC = () => {
   const [selectedDoc, setSelectedDoc] = useState<LegalDocument | null>(null);
   const [isDraftModalOpen, setIsDraftModalOpen] = useState(false);
 
-  // Filters
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedTargetId, setSelectedTargetId] = useState<string>('all');
@@ -66,7 +65,6 @@ ${documents.map((d) => generateLegalAgreementMarkdown(d)).join('\n\n============
     try {
       confetti({ particleCount: 60, spread: 80, origin: { y: 0.7 } });
     } catch (e) {
-      // ignore
     }
   };
 
