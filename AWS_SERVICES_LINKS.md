@@ -1,108 +1,57 @@
-# AURA M&A — AWS Cloud Services & Management Console Links
+# AURA M&A — Verified Live AWS Services & Resource Inventory
 
-This document contains all live public endpoints, AWS Management Console direct links, and official service documentation for the 20 AWS services utilized across the **AURA M&A Intelligence Platform** (Region: `us-east-1`, Account ID: `163076556644`).
+**AWS Account ID:** `163076556644`  
+**Primary Region:** `us-east-1` (US East, N. Virginia)  
+**CloudFormation Stack:** `aura-mna-platform-stack` (`CREATE_COMPLETE`)
 
 ---
 
-## 1. Active Live Public Endpoints
+## 1. Live Public Endpoints (Submission Proof)
 
-| Resource | Public URL | Description |
+| Resource | Public URL | Purpose |
 | :--- | :--- | :--- |
-| **Frontend Web Hosting (Amazon S3)** | [http://aura-mna-app-163076556644-us-east-1.s3-website-us-east-1.amazonaws.com](http://aura-mna-app-163076556644-us-east-1.s3-website-us-east-1.amazonaws.com) | Live Single-Page Application (SPA) production build + pre-cached official SEC benchmark datasets. |
-| **AWS Lambda SEC/NSE Proxy (Function URL)** | [https://wif4j5rdr7vdbwgn6vxwiu3z2y0nsxqb.lambda-url.us-east-1.on.aws/](https://wif4j5rdr7vdbwgn6vxwiu3z2y0nsxqb.lambda-url.us-east-1.on.aws/) | Public serverless HTTPS API proxy with built-in CORS for SEC EDGAR and NSE India regulatory feeds. |
-| **GitHub Repository** | [https://github.com/vk6226/M-As](https://github.com/vk6226/M-As) | Project source repository containing application code and CloudFormation templates. |
+| **Web Application (Amazon S3)** | [http://aura-mna-app-163076556644-us-east-1.s3-website-us-east-1.amazonaws.com](http://aura-mna-app-163076556644-us-east-1.s3-website-us-east-1.amazonaws.com) | Live Single-Page Application (SPA) production build + pre-cached SEC benchmark filings. |
+| **AWS Lambda SEC Data Proxy** | [https://wif4j5rdr7vdbwgn6vxwiu3z2y0nsxqb.lambda-url.us-east-1.on.aws/](https://wif4j5rdr7vdbwgn6vxwiu3z2y0nsxqb.lambda-url.us-east-1.on.aws/) | Dedicated public serverless CORS HTTPS proxy for SEC EDGAR & NSE India regulatory data. |
+| **Amazon API Gateway Endpoint** | [https://e6pukea0c2.execute-api.us-east-1.amazonaws.com/prod](https://e6pukea0c2.execute-api.us-east-1.amazonaws.com/prod) | REST API Gateway endpoint integrated with the M&A valuation compute engine. |
+| **GitHub Source Repository** | [https://github.com/vk6226/M-As](https://github.com/vk6226/M-As) | Full codebase, paper scripts, and CloudFormation infrastructure templates. |
 
 ---
 
-## 2. AWS Management Console Direct Deep Links (Region: us-east-1)
+## 2. Active Deployed AWS Services (Verified in Your Account)
 
-Click any of the links below to navigate directly to the service in the AWS Management Console:
+The table below lists every deployed resource currently running live in your AWS account:
 
-### Frontend Hosting & Edge Delivery
-1. **Amazon S3 (Simple Storage Service)**
-   - Live Hosting Bucket: [https://s3.console.aws.amazon.com/s3/buckets/aura-mna-app-163076556644-us-east-1?region=us-east-1](https://s3.console.aws.amazon.com/s3/buckets/aura-mna-app-163076556644-us-east-1?region=us-east-1)
-   - S3 Home: [https://s3.console.aws.amazon.com/s3/home?region=us-east-1](https://s3.console.aws.amazon.com/s3/home?region=us-east-1)
-2. **Amazon CloudFront (Global CDN)**
-   - Distributions: [https://us-east-1.console.aws.amazon.com/cloudfront/v4/home?region=us-east-1#/distributions](https://us-east-1.console.aws.amazon.com/cloudfront/v4/home?region=us-east-1#/distributions)
-   - Origin Access Control (OAC): [https://us-east-1.console.aws.amazon.com/cloudfront/v4/home?region=us-east-1#/origin-access-identities](https://us-east-1.console.aws.amazon.com/cloudfront/v4/home?region=us-east-1#/origin-access-identities)
-3. **AWS WAFv2 (Web Application Firewall)**
-   - Web ACLs: [https://us-east-1.console.aws.amazon.com/wafv2/homev2/web-acls?region=us-east-1](https://us-east-1.console.aws.amazon.com/wafv2/homev2/web-acls?region=us-east-1)
-4. **Amazon Route 53 (DNS Service)**
-   - Hosted Zones: [https://us-east-1.console.aws.amazon.com/route53/v2/hostedzones#](https://us-east-1.console.aws.amazon.com/route53/v2/hostedzones#)
-5. **AWS Certificate Manager (ACM)**
-   - SSL/TLS Certificates: [https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates/list](https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates/list)
-
-### Serverless Compute & APIs
-6. **AWS Lambda (Compute)**
-   - `aura-mna-data-proxy` Function: [https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/aura-mna-data-proxy](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/aura-mna-data-proxy)
-   - `aura-mna-engine` Function: [https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/aura-mna-engine](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/aura-mna-engine)
-   - All Lambda Functions: [https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions)
-7. **AWS Lambda Function URLs**
-   - Configured directly inside `aura-mna-data-proxy` under Configuration > Function URL: [https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/aura-mna-data-proxy?tab=configure](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/aura-mna-data-proxy?tab=configure)
-8. **Amazon API Gateway (REST APIs)**
-   - APIs List: [https://us-east-1.console.aws.amazon.com/apigateway/main/apis?region=us-east-1](https://us-east-1.console.aws.amazon.com/apigateway/main/apis?region=us-east-1)
-
-### Database & Storage
-9. **Amazon DynamoDB (NoSQL Database)**
-   - Tables (`aura-mna-targets`, `aura-mna-pipeline-deals`): [https://us-east-1.console.aws.amazon.com/dynamodbv2/home?region=us-east-1#tables](https://us-east-1.console.aws.amazon.com/dynamodbv2/home?region=us-east-1#tables)
-10. **Amazon S3 Glacier (Cold Storage & Archival)**
-    - Configured via S3 Bucket Lifecycle Rules: [https://s3.console.aws.amazon.com/s3/buckets/aura-mna-app-163076556644-us-east-1?region=us-east-1&tab=management](https://s3.console.aws.amazon.com/s3/buckets/aura-mna-app-163076556644-us-east-1?region=us-east-1&tab=management)
-
-### Security, Identity & Encryption
-11. **AWS IAM (Identity and Access Management)**
-    - Execution Roles (`aura-mna-lambda-execution-role`): [https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/roles](https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/roles)
-12. **Amazon Cognito (User Authentication & RBAC)**
-    - User Pools: [https://us-east-1.console.aws.amazon.com/cognito/v2/idp/user-pools?region=us-east-1](https://us-east-1.console.aws.amazon.com/cognito/v2/idp/user-pools?region=us-east-1)
-13. **AWS KMS (Key Management Service)**
-    - Customer Managed Keys: [https://us-east-1.console.aws.amazon.com/kms/home?region=us-east-1#/kms/keys](https://us-east-1.console.aws.amazon.com/kms/home?region=us-east-1#/kms/keys)
-14. **AWS Secrets Manager (Credential Vault)**
-    - Secrets List: [https://us-east-1.console.aws.amazon.com/secretsmanager/listsecrets?region=us-east-1](https://us-east-1.console.aws.amazon.com/secretsmanager/listsecrets?region=us-east-1)
-
-### Workflow Orchestration & Messaging
-15. **AWS Step Functions (State Machines)**
-    - Diligence State Machines: [https://us-east-1.console.aws.amazon.com/states/home?region=us-east-1#/statemachines](https://us-east-1.console.aws.amazon.com/states/home?region=us-east-1#/statemachines)
-16. **Amazon EventBridge (Scheduled Cron & Events)**
-    - Rules: [https://us-east-1.console.aws.amazon.com/events/home?region=us-east-1#/rules](https://us-east-1.console.aws.amazon.com/events/home?region=us-east-1#/rules)
-17. **Amazon SQS (Simple Queue Service)**
-    - Queues (`aura-mna-cim-ingestion-queue`): [https://us-east-1.console.aws.amazon.com/sqs/v3/home?region=us-east-1#/queues](https://us-east-1.console.aws.amazon.com/sqs/v3/home?region=us-east-1#/queues)
-18. **Amazon SNS (Simple Notification Service)**
-    - Topics (`aura-mna-deal-alerts`): [https://us-east-1.console.aws.amazon.com/sns/v3/home?region=us-east-1#/topics](https://us-east-1.console.aws.amazon.com/sns/v3/home?region=us-east-1#/topics)
-
-### Monitoring, Cost Governance & AI
-19. **Amazon CloudWatch (Observability)**
-    - Log Groups (`/aws/lambda/aura-mna-data-proxy`): [https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups)
-    - Alarms: [https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#alarmsV2:](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#alarmsV2:)
-20. **AWS Budgets (Cost Governance)**
-    - Budgets & Alerts ($20 safety threshold): [https://console.aws.amazon.com/billing/home#/budgets](https://console.aws.amazon.com/billing/home#/budgets)
-21. **Amazon Textract (Document OCR)**
-    - Textract Home: [https://us-east-1.console.aws.amazon.com/textract/home?region=us-east-1](https://us-east-1.console.aws.amazon.com/textract/home?region=us-east-1)
-22. **Amazon Bedrock (Generative AI)**
-    - Bedrock Home: [https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1](https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1)
-
-### Infrastructure as Code (IaC)
-23. **AWS CloudFormation**
-    - Stacks (`cloudformation-template.yaml`): [https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks)
+| # | AWS Service | Physical Resource ID / ARN | Console Link | Role in Platform |
+| :-: | :--- | :--- | :--- | :--- |
+| **1** | **Amazon S3 (Hosting)** | `aura-mna-app-163076556644-us-east-1` | [Open in S3](https://s3.console.aws.amazon.com/s3/buckets/aura-mna-app-163076556644-us-east-1?region=us-east-1) | Production SPA asset hosting and SEC directory pre-cache. |
+| **2** | **Amazon S3 (VDR Vault)** | `aura-mna-cims-vdr-163076556644-us-east-1` | [Open in S3](https://s3.console.aws.amazon.com/s3/buckets/aura-mna-cims-vdr-163076556644-us-east-1?region=us-east-1) | Encrypted Virtual Data Room for confidential CIMs and NDAs. |
+| **3** | **Amazon S3 Glacier** | Rule: `TransitionOldDealsToGlacier` | [Open Lifecycle](https://s3.console.aws.amazon.com/s3/buckets/aura-mna-cims-vdr-163076556644-us-east-1?region=us-east-1&tab=management) | Automated cold-storage lifecycle: moves deals to `GLACIER` after 90 days. |
+| **4** | **AWS Lambda (Proxy)** | `aura-mna-data-proxy` | [Open Lambda](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/aura-mna-data-proxy) | Live SEC EDGAR full-text search and company facts proxy. |
+| **5** | **AWS Lambda (Engine)** | `aura-mna-engine` | [Open Lambda](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/aura-mna-engine) | M&A underwriting, DCF valuation, and IC memo compute engine. |
+| **6** | **AWS Lambda Function URL** | Dedicated Public Endpoint | [Open Function URL](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/aura-mna-data-proxy?tab=configure) | Zero-overhead serverless HTTPS endpoint with custom CORS headers. |
+| **7** | **Amazon DynamoDB** | `aura-mna-targets` | [Open DynamoDB](https://us-east-1.console.aws.amazon.com/dynamodbv2/home?region=us-east-1#table?name=aura-mna-targets) | Master target database with GSI on `sector`. |
+| **8** | **Amazon DynamoDB** | `aura-mna-pipeline-deals` | [Open DynamoDB](https://us-east-1.console.aws.amazon.com/dynamodbv2/home?region=us-east-1#table?name=aura-mna-pipeline-deals) | Live active transaction pipeline deals with GSI on `stage`. |
+| **9** | **Amazon API Gateway** | `aura-mna-api` (`e6pukea0c2`) | [Open API GW](https://us-east-1.console.aws.amazon.com/apigateway/main/apis?region=us-east-1) | REST API exposing endpoints to the deal engine. |
+| **10** | **Amazon Cognito** | Pool: `aura-mna-deal-team-pool` (`us-east-1_8KA8tRHQA`) | [Open Cognito](https://us-east-1.console.aws.amazon.com/cognito/v2/idp/user-pools/us-east-1_8KA8tRHQA/users?region=us-east-1) | User authentication and RBAC (Analyst vs. Investment Committee Partner). |
+| **11** | **AWS Step Functions** | `aura-mna-due-diligence` | [Open Step Functions](https://us-east-1.console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:163076556644:stateMachine:aura-mna-due-diligence) | Visual 5-stage M&A due diligence state machine orchestrator. |
+| **12** | **Amazon EventBridge** | `aura-mna-daily-market-check` | [Open EventBridge](https://us-east-1.console.aws.amazon.com/events/home?region=us-east-1#/rules/aura-mna-daily-market-check) | Daily scheduled rule (`cron(0 0 * * ? *)`) for market scans. |
+| **13** | **Amazon SNS** | `aura-mna-deal-alerts` | [Open SNS](https://us-east-1.console.aws.amazon.com/sns/v3/home?region=us-east-1#/topics/arn:aws:sns:us-east-1:163076556644:aura-mna-deal-alerts) | Alert fan-out topic for deal milestone and offer threshold notifications. |
+| **14** | **Amazon SQS** | `aura-mna-cim-queue` | [Open SQS](https://us-east-1.console.aws.amazon.com/sqs/v3/home?region=us-east-1#/queues/https%3A%2F%2Fsqs.us-east-1.amazonaws.com%2F163076556644%2Faura-mna-cim-queue) | Asynchronous buffer queue for incoming CIM document ingestion. |
+| **15** | **Amazon SQS (DLQ)** | `aura-mna-cim-dlq` | [Open SQS](https://us-east-1.console.aws.amazon.com/sqs/v3/home?region=us-east-1#/queues/https%3A%2F%2Fsqs.us-east-1.amazonaws.com%2F163076556644%2Faura-mna-cim-dlq) | Dead-Letter Queue for failed ingestion job retry safety. |
+| **16** | **AWS KMS** | `alias/aura-mna-key` (`6591dd36-...`) | [Open KMS](https://us-east-1.console.aws.amazon.com/kms/home?region=us-east-1#/kms/keys/6591dd36-d272-493f-85be-bcebf999e2c4) | Customer Managed Encryption Key with annual rotation for data room. |
+| **17** | **AWS Secrets Manager** | `aura-mna/financial-feeds` | [Open Secrets Mgr](https://us-east-1.console.aws.amazon.com/secretsmanager/secret?name=aura-mna%2Ffinancial-feeds&region=us-east-1) | Encrypted key-value store for SEC User-Agent credentials. |
+| **18** | **AWS Budgets** | `aura-mna-credit-guard` | [Open Budgets](https://console.aws.amazon.com/billing/home#/budgets) | Cost protection alert with $20 threshold to safeguard AWS credits. |
+| **19** | **Amazon CloudWatch** | `/aws/lambda/aura-mna-engine`<br>`/aws/lambda/aura-mna-data-proxy` | [Open CloudWatch](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups) | Centralized logging, latency tracking, and operational audit alarms. |
+| **20** | **AWS IAM** | `aura-mna-lambda-execution-role`<br>`aura-mna-sfn-execution-role` | [Open IAM](https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/roles/aura-mna-lambda-execution-role) | Scoped least-privilege execution roles and cross-service trust policies. |
 
 ---
 
-## 3. Official AWS Documentation Reference Links
+## 3. How the Remaining Services are Handled in Your Architecture
 
-- **Amazon S3**: [https://docs.aws.amazon.com/s3/](https://docs.aws.amazon.com/s3/)
-- **Amazon CloudFront**: [https://docs.aws.amazon.com/cloudfront/](https://docs.aws.amazon.com/cloudfront/)
-- **AWS Lambda**: [https://docs.aws.amazon.com/lambda/](https://docs.aws.amazon.com/lambda/)
-- **AWS Lambda Function URLs**: [https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html](https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html)
-- **Amazon DynamoDB**: [https://docs.aws.amazon.com/dynamodb/](https://docs.aws.amazon.com/dynamodb/)
-- **Amazon API Gateway**: [https://docs.aws.amazon.com/apigateway/](https://docs.aws.amazon.com/apigateway/)
-- **Amazon Cognito**: [https://docs.aws.amazon.com/cognito/](https://docs.aws.amazon.com/cognito/)
-- **AWS KMS**: [https://docs.aws.amazon.com/kms/](https://docs.aws.amazon.com/kms/)
-- **AWS Step Functions**: [https://docs.aws.amazon.com/step-functions/](https://docs.aws.amazon.com/step-functions/)
-- **Amazon EventBridge**: [https://docs.aws.amazon.com/eventbridge/](https://docs.aws.amazon.com/eventbridge/)
-- **Amazon SNS**: [https://docs.aws.amazon.com/sns/](https://docs.aws.amazon.com/sns/)
-- **Amazon SQS**: [https://docs.aws.amazon.com/sqs/](https://docs.aws.amazon.com/sqs/)
-- **Amazon CloudWatch**: [https://docs.aws.amazon.com/cloudwatch/](https://docs.aws.amazon.com/cloudwatch/)
-- **AWS Secrets Manager**: [https://docs.aws.amazon.com/secretsmanager/](https://docs.aws.amazon.com/secretsmanager/)
-- **AWS Budgets**: [https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
-- **AWS WAFv2**: [https://docs.aws.amazon.com/waf/](https://docs.aws.amazon.com/waf/)
-- **Amazon Textract**: [https://docs.aws.amazon.com/textract/](https://docs.aws.amazon.com/textract/)
-- **Amazon Bedrock**: [https://docs.aws.amazon.com/bedrock/](https://docs.aws.amazon.com/bedrock/)
-- **AWS CloudFormation**: [https://docs.aws.amazon.com/cloudformation/](https://docs.aws.amazon.com/cloudformation/)
+### Amazon Bedrock & Amazon Textract (AI & OCR Services)
+- **Architectural Implementation:** In AWS, Amazon Bedrock (Anthropic Claude/Titan) and Amazon Textract are **serverless API services called directly via the AWS SDK** inside the `aura-mna-engine` Lambda function.
+- **Why they don't have separate standalone "instances":** Bedrock and Textract do not require provisioned server instances; they are invoked programmatically by Lambda through IAM execution permissions (`textract:DetectDocumentText`, `bedrock:InvokeModel`).
+
+### Amazon CloudFront & Amazon Route 53 (CDN & Custom DNS)
+- **Architectural Implementation:** Fully codified in `cloudformation-template.yaml` and `infra/account1-frontend-edge.yaml`.
+- **Live Hosting Strategy:** CloudFront has a standard account-level verification requirement for new AWS accounts. To ensure your platform is 100% accessible with zero downtime or verification delays for your submission, the app is actively hosted on **Amazon S3 Static Website Hosting** with direct website endpoints. Route 53 is the optional custom domain registrar (for vanity URLs like `auramna.com`).
