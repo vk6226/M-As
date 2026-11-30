@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA M&A — AWS Live Services Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background: #0f141c;
+      color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 30px;
+    }
+    .slide-canvas {
+      width: 1280px;
+      height: 720px;
+      background: #fbfbfd;
+      border-radius: 12px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      position: relative;
+      padding: 40px 50px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    .title-pill {
+      background: #1c2833;
+      color: #e5b353;
+      padding: 12px 36px;
+      border-radius: 6px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      clip-path: polygon(0% 0%, 96% 0%, 100% 100%, 0% 100%);
+    }
+    .rv-logo {
+      text-align: right;
+      color: #1a2732;
+    }
+    .rv-logo h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+    .rv-logo p {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 3px;
+      font-style: italic;
+    }
+    .columns-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 25px;
+      flex: 1;
+    }
+    .card {
+      border-radius: 12px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-active {
+      background: #17222d;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(23,34,45,0.25);
+    }
+    .card-iac {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      color: #1e293b;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-active .card-title {
+      color: #e5b353;
+    }
+    .card-subtitle {
+      font-size: 12px;
+      margin-bottom: 18px;
+      opacity: 0.8;
+    }
+    .card-active .card-subtitle {
+      color: #cbd5e1;
+    }
+    .card-iac .card-subtitle {
+      color: #64748b;
+    }
+    .badge-count {
+      display: inline-block;
+      font-size: 11px;
+      background: #22c55e;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .pills-grid-active {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .pill-active {
+      background: #e5b353;
+      color: #17222d;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      line-height: 1.25;
+    }
+    .pill-active small {
+      font-size: 9.5px;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+    .pills-stack-iac {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pill-iac {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pill-iac .tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .pill-iac small {
+      font-size: 11px;
+      font-weight: 400;
+      color: #64748b;
+    }
+    .footer-bar {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slide-canvas">
+    <!-- Header -->
+    <div class="top-header">
+      <div class="title-pill">AWS: Live Services and Architecture</div>
+      <div class="rv-logo">
+        <h2>RV UNIVERSITY</h2>
+        <p>Go, change the world</p>
+      </div>
+    </div>
+
+    <!-- Main Columns -->
+    <div class="columns-container">
+      
+      <!-- Left Column: Active Now -->
+      <div class="card card-active">
+        <div class="card-title">
+          Active Now <span class="badge-count">20 SERVICES LIVE</span>
+        </div>
+        <div class="card-subtitle">
+          Deployed and running in AWS Account 163076556644 (us-east-1)
+        </div>
+
+        <div class="pills-grid-active">
+          <div class="pill-active">Amazon S3<small>SPA Web & VDR Vault</small></div>
+          <div class="pill-active">AWS Lambda<small>Engine & SEC Proxy</small></div>
+          <div class="pill-active">Lambda URLs<small>CORS Public Endpoint</small></div>
+          <div class="pill-active">Amazon DynamoDB<small>Pipeline Deals & Targets</small></div>
+          <div class="pill-active">Amazon API Gateway<small>REST Engine Stage</small></div>
+          <div class="pill-active">Amazon Cognito<small>Deal Team User Pool</small></div>
+          <div class="pill-active">AWS Step Functions<small>5-Stage Diligence Flow</small></div>
+          <div class="pill-active">Amazon EventBridge<small>Daily Market Crons</small></div>
+          <div class="pill-active">Amazon S3 Glacier<small>90-Day Transition Rule</small></div>
+          <div class="pill-active">Amazon SQS<small>CIM Ingestion + DLQ</small></div>
+          <div class="pill-active">Amazon SNS<small>Deal Milestone Alerts</small></div>
+          <div class="pill-active">AWS KMS<small>Customer Managed Key</small></div>
+          <div class="pill-active">AWS Secrets Manager<small>Financial Credentials</small></div>
+          <div class="pill-active">Amazon Route 53<small>auramna.deal DNS Zone</small></div>
+          <div class="pill-active">AWS ACM<small>SSL/TLS Certificate</small></div>
+          <div class="pill-active">AWS WAFv2<small>Cognito Web ACL Shield</small></div>
+          <div class="pill-active">CloudFront OAC<small>SigV4 Origin Control</small></div>
+          <div class="pill-active">AWS Budgets<small>$20 Credit Guard</small></div>
+          <div class="pill-active">Amazon CloudWatch<small>Structured Logs & Alarms</small></div>
+          <div class="pill-active">AWS IAM<small>Least-Privilege Roles</small></div>
+        </div>
+      </div>
+
+      <!-- Right Column: AI SDK & Edge CDN -->
+      <div class="card card-iac">
+        <div class="card-title" style="color: #17222d;">
+          Serverless AI & CDN
+        </div>
+        <div class="card-subtitle">
+          Integrated in codebase & CloudFormation IaC
+        </div>
+
+        <div class="pills-stack-iac">
+          <div class="pill-iac">
+            <span class="tag">Serverless AI SDK</span>
+            <strong>Amazon Bedrock</strong>
+            <small>Foundation models (Titan & Nova) accessed programmatically via AWS SDK inside Lambda compute engine.</small>
+          </div>
+
+          <div class="pill-iac">
+            <span class="tag">Document Intelligence</span>
+            <strong>Amazon Textract</strong>
+            <small>OCR ingestion service for confidential CIM and NDA PDF extraction via S3 trigger integration.</small>
+          </div>
+
+          <div class="pill-iac">
+            <span class="tag">Global Edge Delivery</span>
+            <strong>Amazon CloudFront CDN</strong>
+            <small>Fully codified in CloudFormation with Origin Access Control (OAC E1W51AT2EZLD2D) and WAF integration.</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-bar">
+      <span>Stack: <strong>aura-mna-platform-stack</strong> (CREATE_COMPLETE)</span>
+      <span>Public App: <strong>aura-mna-app-163076556644-us-east-1.s3-website-us-east-1.amazonaws.com</strong></span>
+      <span>Live Verification: <strong>Nov 30, 2026</strong></span>
+    </div>
+  </div>
+
+</body>
+</html>
