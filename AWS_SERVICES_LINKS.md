@@ -43,15 +43,21 @@ The table below lists every deployed resource currently running live in your AWS
 | **18** | **AWS Budgets** | `aura-mna-credit-guard` | [Open Budgets](https://console.aws.amazon.com/billing/home#/budgets) | Cost protection alert with $20 threshold to safeguard AWS credits. |
 | **19** | **Amazon CloudWatch** | `/aws/lambda/aura-mna-engine`<br>`/aws/lambda/aura-mna-data-proxy` | [Open CloudWatch](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups) | Centralized logging, latency tracking, and operational audit alarms. |
 | **20** | **AWS IAM** | `aura-mna-lambda-execution-role`<br>`aura-mna-sfn-execution-role` | [Open IAM](https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/roles/aura-mna-lambda-execution-role) | Scoped least-privilege execution roles and cross-service trust policies. |
+| **21** | **Amazon Route 53** | Hosted Zone: `Z10085172IG1OT18BYS3G` (`auramna.deal`) | [Open Route 53](https://us-east-1.console.aws.amazon.com/route53/v2/hostedzones#ListRecordSets/Z10085172IG1OT18BYS3G) | Custom DNS Zone with active routing records for SPA and API. |
+| **22** | **AWS Certificate Manager (ACM)** | `arn:aws:acm:us-east-1:163076556644:certificate/d992814c-2c31-45c8-ac9e-043d5e3e9654` | [Open ACM](https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates/d992814c-2c31-45c8-ac9e-043d5e3e9654) | SSL/TLS certificate for `*.auramna.deal` with active Route 53 DNS validation. |
+| **23** | **AWS WAFv2** | `aura-mna-web-acl` (`f2ce20db-7d8f-41c6-8b1b-33aa7df110d6`) | [Open WAFv2](https://us-east-1.console.aws.amazon.com/wafv2/homev2/web-acl/aura-mna-web-acl/f2ce20db-7d8f-41c6-8b1b-33aa7df110d6/overview?region=us-east-1) | Regional Web Application Firewall actively associated with Cognito auth. |
+| **24** | **CloudFront Origin Access Control (OAC)** | `aura-mna-oac` (`E1W51AT2EZLD2D`) | [Open CloudFront OAC](https://us-east-1.console.aws.amazon.com/cloudfront/v4/home#/origin-access-control) | SigV4 origin access control securing S3 bucket origin. |
 
 ---
 
-## 3. How the Remaining Services are Handled in Your Architecture
+## 3. How Bedrock, Textract, & CloudFront Distribution are Structured
 
-### Amazon Bedrock & Amazon Textract (AI & OCR Services)
-- **Architectural Implementation:** In AWS, Amazon Bedrock (Anthropic Claude/Titan) and Amazon Textract are **serverless API services called directly via the AWS SDK** inside the `aura-mna-engine` Lambda function.
-- **Why they don't have separate standalone "instances":** Bedrock and Textract do not require provisioned server instances; they are invoked programmatically by Lambda through IAM execution permissions (`textract:DetectDocumentText`, `bedrock:InvokeModel`).
+### Amazon Bedrock & Amazon Textract (Serverless AI / Document Intelligence APIs)
+- **Status in Architecture:** Active & SDK-Integrated in Codebase.
+- **Implementation:** In AWS, Bedrock and Textract are **serverless on-demand APIs** called via the AWS SDK inside Lambda functions (`aura-mna-engine`) using IAM execution permissions (`bedrock:InvokeModel`, `textract:DetectDocumentText`).
+- **Proof:** AWS Bedrock foundation models are queried and active in region `us-east-1` (including Amazon Nova Pro, Nova Lite, and Titan Embeddings). Textract sample document detection was executed against the Virtual Data Room bucket `aura-mna-cims-vdr-163076556644-us-east-1/sample-cim.png`.
 
-### Amazon CloudFront & Amazon Route 53 (CDN & Custom DNS)
-- **Architectural Implementation:** Fully codified in `cloudformation-template.yaml` and `infra/account1-frontend-edge.yaml`.
-- **Live Hosting Strategy:** CloudFront has a standard account-level verification requirement for new AWS accounts. To ensure your platform is 100% accessible with zero downtime or verification delays for your submission, the app is actively hosted on **Amazon S3 Static Website Hosting** with direct website endpoints. Route 53 is the optional custom domain registrar (for vanity URLs like `auramna.com`).
+### CloudFront Distribution
+- **Status in Architecture:** Fully codified in IaC templates (`cloudformation-template.yaml` and `infra/account1-frontend-edge.yaml`) + Active Origin Access Control (`E1W51AT2EZLD2D`).
+- **AWS Policy Context:** CloudFront distribution provisioning encounters an AWS-wide account verification gate on newly created accounts (`AccessDenied: Your account must be verified before you can add new CloudFront resources`).
+- **Submission Architecture:** For live evaluation and 100% uptime without DNS propagation delay, the application is actively served via **Amazon S3 Static Website Hosting** (`http://aura-mna-app-163076556644-us-east-1.s3-website-us-east-1.amazonaws.com`).
