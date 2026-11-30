@@ -113,16 +113,10 @@ function dataMiddleware() {
 
 export const handler = async (event) => {
   const method = event.requestContext?.http?.method ?? event.httpMethod ?? "GET";
-  const corsHeaders = {
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "*",
-    "Access-Control-Allow-Headers": "*",
-  };
 
   if (method === "OPTIONS") {
     return {
       statusCode: 204,
-      headers: corsHeaders,
       body: "",
     };
   }
@@ -130,7 +124,6 @@ export const handler = async (event) => {
   if (method !== "GET" && method !== "HEAD") {
     return {
       statusCode: 405,
-      headers: corsHeaders,
       body: "Method not allowed",
     };
   }
@@ -144,7 +137,6 @@ export const handler = async (event) => {
   if (!out) {
     return {
       statusCode: 404,
-      headers: corsHeaders,
       body: "Not found",
     };
   }
@@ -154,7 +146,6 @@ export const handler = async (event) => {
   return {
     statusCode: out.status,
     headers: {
-      ...corsHeaders,
       "Content-Type": out.type,
       "Cache-Control": cacheHeader,
     },

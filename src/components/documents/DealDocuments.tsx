@@ -387,7 +387,7 @@ const PrecedentSearch: React.FC = () => {
     setError('');
     try {
       const res = await fullTextSearch({ q: `${phrase}${q.trim() ? ` ${q.trim()}` : ''}`, forms: ['8-K', '8-K/A'], startdt: isoDaysAgo(365 * 3) });
-      const ex = res.hits.filter((h) => /ex-?2|ex-?10|ex2|ex10/i.test(h.fileName) || /EX-2|EX-10/i.test(h.description));
+      const ex = res.hits.filter((h) => /ex-?2|ex-?10|ex2|ex10/i.test(h.fileName ?? '') || /EX-2|EX-10/i.test(h.description));
       setHits(ex.length ? ex : res.hits);
       setTotal(res.total);
     } catch (e) {
