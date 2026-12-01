@@ -78,9 +78,6 @@ export const ICMemoTeaser: React.FC<ICMemoTeaserProps> = ({ target }) => {
             <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-strong)' }}>
               Preliminary IC Memorandum // {target.codeName.toUpperCase()}
             </h4>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-              Auto-generated executive synthesis for Investment Committee review
-            </span>
           </div>
         </div>
 
